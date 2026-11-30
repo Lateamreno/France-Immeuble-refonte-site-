@@ -54,6 +54,22 @@ type Payload = Record<string, unknown> & Partial<Dossier> & { type?: string };
 /** Les formulaires publics. Les types du compte (§9.4) passent par /api/compte/. */
 const TYPES = new Set(["estimation", "recherche_acquereur", "contact"]);
 
+/**
+ * La page où le formulaire a été rempli, pour l'alerte de l'agence (MAV, 30/11/2026). Le navigateur
+ * l'envoie de lui-même dans l'en-tête Referer ; seules nos adresses sont gardées, sans paramètres.
+ */
+function pageOrigine(req: Request): string | undefined {
+  const ref = req.headers.get("referer");
+  if (!ref) return undefined;
+  try {
+    const u = new URL(ref);
+    if (!/(^|\.)france-immeuble\.fr$|\.vercel\.app$|^localhost$/.test(u.hostname)) return undefined;
+    return `https://www.france-immeuble.fr${u.pathname}`;
+  } catch {
+    return undefined;
+  }
+}
+
 function nombreOuNull(v: unknown): number | null {
   if (v === null || v === undefined || v === "") return null;
   const n = Number(String(v).replace(/[^\d.-]/g, ""));
@@ -120,9 +136,10 @@ export async function POST(req: Request) {
   const lead = { ...propre, ...(compte ? { compte } : {}), ref, verdict, recuLe: new Date().toISOString() };
   const u = compte ? session?.utilisateur : undefined;
   const issue = await deposerLead(lead, {
-    contexte: u
-      ? { email: u.email, prenom: u.user_metadata?.prenom, nom: u.user_metadata?.nom, telephone: u.user_metadata?.telephone }
-      : {},
+    contexte: {
+      ...(u ? { email: u.email, prenom: u.user_metadata?.prenom, nom: u.user_metadata?.nom, telephone: u.user_metadata?.telephone } : {}),
+      page: pageOrigine(req),
+    },
   });
 
   // Connecté : l'immeuble apparaît tout de suite dans « Mes immeubles »
