@@ -1127,6 +1127,17 @@ ne voit que ses lignes. Toujours du dépôt, jamais de la lecture.
   le mot seul « immeuble » (jusqu'à 940 impressions par semaine sans clic, presque plus montrées depuis le 16/11).
   À suivre : l'article « Comment vendre un immeuble de rapport » sans ce mot, 7 à 9 en octobre, 11,5 du 16 au 22/11.
   Vérification : https://claude.ai/artifact/2TQ8xQwJ6Y1VshkHrqvgPH. Le rapport du lundi applique cette méthode.
+- **Plan SEO du 26/11, go de MAV le 30/11/2026** (« GO 1,2,3 et le titre de la page d'accueil »), sur la branche :
+  article « Quelle agence choisir pour vendre un immeuble » réécrit (adresse, title et H1 gardés : agence de vente
+  d'immeubles contre agence de quartier, cinq questions à lui poser, ce qu'elle doit demander pour estimer) ; intertitres
+  « L'estimation du prix d'un immeuble » (article « estimer ») et « Comment se préparer à la vente d'un immeuble de
+  rapport ? » (article « vendre ») ; liens entre articles. **Title de l'accueil changé** (le gel est levé par MAV) :
+  « Agence de vente d'immeubles de rapport, Paris et France | France Immeuble », meta et H1 inchangés. **Page
+  d'origine dans l'e-mail d'alerte** (MAV : « tu peux voir de quelle page il venait ») : `/api/lead/` lit l'en-tête
+  Referer (`pageOrigine`), seulement dans l'alerte, rien de plus au BO. Avant cela, la page d'un formulaire ne se
+  lisait que dans Google Analytics. Page Île-de-France à faire avec les pages des communes (MAV). Liens externes : pas
+  encore. Quatre favoris du 05/11 bloqués dans `leads_outbox` (BO 503), à trancher. Rapport :
+  https://claude.ai/artifact/CBiSV9oH2DK63PNgXgt14i. En attente du go prod.
 - **Faux formulaires de robots** (MAV, 23/11/2026 : « je reçois des faux formulaires », puis « je veux pas que le
   formulaire devienne dur à remplir […] pas de code par email ») : **rien de visible pour le visiteur**, ni code, ni
   case à cocher, ni question. Trois couches (`src/lib/anti-robots.ts`, `src/components/antiRobots.tsx`) : champ piège
