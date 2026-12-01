@@ -1144,6 +1144,9 @@ ne voit que ses lignes. Toujours du dépôt, jamais de la lecture.
   bureaux », position 8,2) ; Estimer des bureaux se cherche « valorisation » ; local commercial « loué / occupé » ;
   entrepôt : viser « local d'activité » (« vente entrepôt » = déstockage). Titles proposés, en attente de MAV. Rapport :
   https://claude.ai/artifact/R7d8DXumQE8i9jc9gBJzJW.
+  Même jour : « Le bail (les baux) » avec plusieurs lots (MAV). **Volumes de recherche** : 14 outils gratuits essayés,
+  aucun ne donne la France sans compte ni captcha ; à obtenir par le Planificateur de mots-clés de Google Ads de MAV
+  (liste de 74 formulations) ou Google Trends. Rapport : https://claude.ai/artifact/TtZrVXonysEvZUhwPC2yGo.
 - **Pages des annonces, point du 24/11/2026** : https://claude.ai/artifact/VECUTTfriftn1fjP95kYhz. Conseil donné pour
   600 € par mois : A (estimer) et B (vendre), D en lien annexe, C plus tard. En attente du choix de MAV, puis mise en
   production des pages choisies, puis document des liens pour la campagne.
