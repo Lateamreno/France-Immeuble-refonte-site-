@@ -1128,6 +1128,18 @@ ne voit que ses lignes. Toujours du dépôt, jamais de la lecture.
   sans « sous 48 h ». **BO** : rien à demander, local commercial, entrepôt et bureaux existent déjà (MAV).
   **Bouton du menu du téléphone** : 16 → 54 px de haut, toute la largeur (immeubles compris). Section toujours hors
   index. Rapport : https://claude.ai/artifact/TvreZvEW5uFEP5CeRDX1mv.
+- **Murs, retours de MAV (01/12/2026, suite), sur la branche** : plusieurs lots à l'adresse → « Le(s) locataire(s) » et
+  « Les baux » à choix multiples (`ChoixPlusieurs`), « Bail précaire » ajouté ; le BO reçoit « Locataires : … » et
+  « Baux : … ». **Phrases des bureaux au mot près** (`BUREAUX_AVANT`, `BUREAUX_APRES`, `BUREAUX_HORS_PARIS`) ; Estimer un
+  immeuble de bureaux : hors de Paris, « rendements plutôt de l'ordre de 8 à 10 % ». **Nos biens** : `biens-vendus/`
+  (ventes du BO filtrées par `estDesMurs` : murs, local commercial ou d'activité, entrepôt, bureaux, sans mixte ni
+  immeuble de rapport ; 4 ventes) et `biens-a-vendre/` (annonces du BO filtrées pareil ; aucune aujourd'hui), vignette
+  off-market sans chiffre (`CarteOffMarket murs`). **Acheter** `/murs-commerciaux/acheter/` : quatre types, comment ça
+  marche, ligne des murs à vendre, dépôt de recherche avec Commerce, Bureau et Logistique cochés (`destinations` de
+  `RechercheForm`, `MURS_DESTINATIONS`). Retail park : pas de page Estimer (MAV ok) ; aucune enseigne citée (MAV ok).
+  **Photos** : une par type, libres **sans crédit à afficher** (MAV : « ça fait pas sérieux ») ; la boulangerie
+  CC BY-SA reste tant qu'aucune remplaçante n'est trouvée (Wikimedia et Openverse refusaient les requêtes, 429). Pas
+  dans Google tant que les textes ne sont pas relus par MAV dans l'aperçu.
 - **Pages des annonces, point du 24/11/2026** : https://claude.ai/artifact/VECUTTfriftn1fjP95kYhz. Conseil donné pour
   600 € par mois : A (estimer) et B (vendre), D en lien annexe, C plus tard. En attente du choix de MAV, puis mise en
   production des pages choisies, puis document des liens pour la campagne.
