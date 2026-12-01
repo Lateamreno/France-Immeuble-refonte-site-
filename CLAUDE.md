@@ -1112,6 +1112,22 @@ ne voit que ses lignes. Toujours du dépôt, jamais de la lecture.
   investisseurs ». Page d'attente `/murs-commerciaux/bureaux-paris/`. Proposition des quatre pages filles :
   https://claude.ai/artifact/XkKTboSSXTYMeLQscTzAsU (à trancher : étages de bureaux, enseignes citées, adresse de la
   page bureaux, types de recherche au BO).
+- **Murs, pages filles, sur la branche** (MAV, 01/12/2026 : « Tu peux construire les pages je modifierai au besoin »).
+  Quatre pages Vendre (`/murs-commerciaux/local-commercial/`, `retail-park/`, `entrepot/`, **`immeuble-de-bureaux/`**,
+  qui remplace `bureaux-paris/`) et trois pages Estimer (`/murs-commerciaux/estimation/local-commercial/`, `entrepot/`,
+  `immeuble-de-bureaux/`) ; **pas de page Estimer pour le retail park** (sa page Vendre porte la requête). Gabarit
+  `PageTypeMurs` (`src/components/murs/`), textes dans `src/lib/murs-pages.tsx` : local commercial jugé sur
+  l'emplacement, le locataire, le local et le bail ; loué au rendement, libre sur son potentiel ; **droit de
+  préférence** : l'offre d'un investisseur notifiée au locataire, honoraires à la charge du vendeur **réduits de
+  20 % si le locataire achète** ; retail park : un lot ou le parc entier, du petit porteur aux investisseurs de
+  plusieurs centaines de millions ; entrepôts : petits (privés et pros) et grands (pros seulement), réversibilité ;
+  bureaux : pas d'étages, un avertissement. Aucune enseigne citée. **Logo en deux liens** : « France Immeuble » vers
+  `/`, « Commerces » vers `/murs-commerciaux/`. **Formulaire** : ni « en rue ou en retail park » ni « immeuble entier
+  ou étages » ; avertissement sous « Bureaux » ; deuxième partie : lots concernés à cette adresse (dans le champ du
+  type), locataire, bail pour tous (sauf libre) ; fin des bureaux hors Paris : « Nous étudions votre demande »,
+  sans « sous 48 h ». **BO** : rien à demander, local commercial, entrepôt et bureaux existent déjà (MAV).
+  **Bouton du menu du téléphone** : 16 → 54 px de haut, toute la largeur (immeubles compris). Section toujours hors
+  index. Rapport : https://claude.ai/artifact/TvreZvEW5uFEP5CeRDX1mv.
 - **Pages des annonces, point du 24/11/2026** : https://claude.ai/artifact/VECUTTfriftn1fjP95kYhz. Conseil donné pour
   600 € par mois : A (estimer) et B (vendre), D en lien annexe, C plus tard. En attente du choix de MAV, puis mise en
   production des pages choisies, puis document des liens pour la campagne.
