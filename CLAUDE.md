@@ -1139,7 +1139,11 @@ ne voit que ses lignes. Toujours du dépôt, jamais de la lecture.
   `RechercheForm`, `MURS_DESTINATIONS`). Retail park : pas de page Estimer (MAV ok) ; aucune enseigne citée (MAV ok).
   **Photos** : une par type, libres **sans crédit à afficher** (MAV : « ça fait pas sérieux ») ; la boulangerie
   CC BY-SA reste tant qu'aucune remplaçante n'est trouvée (Wikimedia et Openverse refusaient les requêtes, 429). Pas
-  dans Google tant que les textes ne sont pas relus par MAV dans l'aperçu.
+  dans Google tant que les textes ne sont pas relus par MAV dans l'aperçu. **Audit SEO** (01/12/2026, Search Console,
+  autocomplétion, concurrents ; aucun volume public) : bureaux = seule demande mesurée (« vendre un immeuble de
+  bureaux », position 8,2) ; Estimer des bureaux se cherche « valorisation » ; local commercial « loué / occupé » ;
+  entrepôt : viser « local d'activité » (« vente entrepôt » = déstockage). Titles proposés, en attente de MAV. Rapport :
+  https://claude.ai/artifact/R7d8DXumQE8i9jc9gBJzJW.
 - **Pages des annonces, point du 24/11/2026** : https://claude.ai/artifact/VECUTTfriftn1fjP95kYhz. Conseil donné pour
   600 € par mois : A (estimer) et B (vendre), D en lien annexe, C plus tard. En attente du choix de MAV, puis mise en
   production des pages choisies, puis document des liens pour la campagne.
