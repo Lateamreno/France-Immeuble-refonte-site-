@@ -1137,7 +1137,10 @@ ne voit que ses lignes. Toujours du dépôt, jamais de la lecture.
   Referer (`pageOrigine`), seulement dans l'alerte, rien de plus au BO. Avant cela, la page d'un formulaire ne se
   lisait que dans Google Analytics. Page Île-de-France à faire avec les pages des communes (MAV). Liens externes : pas
   encore. Quatre favoris du 05/11 bloqués dans `leads_outbox` (BO 503), à trancher. Rapport :
-  https://claude.ai/artifact/CBiSV9oH2DK63PNgXgt14i. En attente du go prod.
+  https://claude.ai/artifact/CBiSV9oH2DK63PNgXgt14i. **En production le 01/12/2026** (« Go prod », MAV) : article agence,
+  intertitres et liens, title de l'accueil, page d'origine dans l'alerte ; IndexNow envoyé. Les quatre favoris en file :
+  question au BO dans `docs/PROMPT-BO-FAVORIS-503.md` (le contrat du 31/10 disait « 503 tant que vous ne le lisez pas » ;
+  aucun favori n'a jamais été accepté, les autres dépôts passent).
 - **Faux formulaires de robots** (MAV, 23/11/2026 : « je reçois des faux formulaires », puis « je veux pas que le
   formulaire devienne dur à remplir […] pas de code par email ») : **rien de visible pour le visiteur**, ni code, ni
   case à cocher, ni question. Trois couches (`src/lib/anti-robots.ts`, `src/components/antiRobots.tsx`) : champ piège
