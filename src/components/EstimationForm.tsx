@@ -484,7 +484,7 @@ export function EstimationForm({
 
             {murs && <ChoixPlusieurs label={plusieursLots ? "Le(s) locataire(s)" : "Le locataire"} options={LOCATAIRES}
               valeurs={locataires} onChange={(v) => setLocataires((l) => choisir(l, v))} plusieurs={plusieursLots} />}
-            {murs && !toutLibre && <ChoixPlusieurs label={plusieursLots ? "Les baux" : "Le bail"} options={BAUX}
+            {murs && !toutLibre && <ChoixPlusieurs label={plusieursLots ? "Le bail (les baux)" : "Le bail"} options={BAUX}
               valeurs={baux} onChange={(v) => setBaux((l) => choisir(l, v))} plusieurs={plusieursLots} />}
             <Choix label="Travaux à prévoir" options={TRAVAUX} valeur={d.travaux} onChange={(v) => set("travaux", v)} />
             <Choix label="Je veux vendre" options={ECHEANCES} valeur={d.echeance} onChange={(v) => set("echeance", v)} />
