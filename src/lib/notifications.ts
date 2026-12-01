@@ -23,7 +23,12 @@ import { COULEURS, echap, gabarit, piedTexte } from "./courriel";
 import { COLONNES_LOT, lotEnClair } from "./dossier/modele";
 
 type Lead = Record<string, unknown>;
-export type Contexte = { email?: string; prenom?: string; nom?: string; telephone?: string };
+/**
+ * `page` : l'adresse de la page où le formulaire a été rempli, lue par le serveur dans l'en-tête
+ * Referer (MAV, 30/11/2026 : « tu peux voir de quelle page il venait »). Elle n'est écrite que dans
+ * l'alerte de l'agence : rien de plus ne part au BO.
+ */
+export type Contexte = { email?: string; prenom?: string; nom?: string; telephone?: string; page?: string };
 
 /**
  * Ce qui accompagne une alerte sans partir au BO : l'agent attitré en copie
@@ -270,6 +275,7 @@ function corps(l: Lead, issue: Issue, historique: NonNullable<OptionsAlerte["his
   const piste = v?.piste ? (enAttente ? "à préciser, le loyer arrive avec le complément" : v.piste) : undefined;
   const notes = [
     piste ? `Orientation calculée par le site : ${piste}` : "",
+    texte(l.pageOrigine) ? `Envoyé depuis la page ${texte(l.pageOrigine)}` : "",
     l.compte ? "Envoyé depuis un compte client vérifié." : "",
     issue === "file" ? "Le BO n'a pas répondu : la demande attend dans la file du site et sera transmise automatiquement." : "",
     issue === "perdu" ? "La demande n'a pu être enregistrée ni par le BO ni dans la file du site. Cet e-mail en est la seule trace : à saisir à la main." : "",
@@ -328,6 +334,7 @@ export async function alerter(lead: Lead, issue: Issue, contexte: Contexte = {},
     nom: (piece ? "" : texte(lead.nom)) || contexte.nom,
     email: texte(lead.email) || contexte.email,
     telephone: texte(lead.telephone) || contexte.telephone,
+    pageOrigine: contexte.page,
   };
   const { html, text } = corps(l, issue, options.historique);
   const repondreA = texte(l.email);
