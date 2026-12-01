@@ -20,7 +20,10 @@ export function BoutonRecherche({
   titre = "Déposer ma recherche",
   sous = "Décrivez votre recherche : les immeubles qui y correspondent vous sont envoyés avant toute diffusion, y compris les confidentiels.",
   children = "Déposer ma recherche",
+  destinations,
 }: {
+  /** Les destinations déjà cochées dans le formulaire (murs commerciaux). */
+  destinations?: string[];
   className?: string;
   titre?: string;
   sous?: string;
@@ -39,7 +42,7 @@ export function BoutonRecherche({
           <button type="button" className="modale-compte__fermer" aria-label="Fermer" onClick={() => dialog.current?.close()}>×</button>
           <p className="modale-compte__titre">{titre}</p>
           <p className="modale-compte__sous">{sous}</p>
-          {ouverte > 0 && <RechercheForm key={ouverte} />}
+          {ouverte > 0 && <RechercheForm key={ouverte} destinations={destinations} />}
         </div>
       </dialog>
     </>

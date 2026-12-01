@@ -165,9 +165,6 @@ export const NAV_MURS: readonly LienNav[] = [
 
 /** Les pages de la section qui ne sont pas encore écrites : une page d'attente, hors index. */
 export const MURS_A_VENIR: Record<string, { titre: string; accent: string; texte: string }> = {
-  "biens-vendus": { titre: "Nos murs commerciaux vendus", accent: "vendus", texte: "Nos ventes de murs commerciaux et de locaux d’activité." },
-  "biens-a-vendre": { titre: "Nos murs commerciaux à vendre", accent: "à vendre", texte: "Les murs commerciaux que nous vendons en ce moment." },
-  acheter: { titre: "Acheter des murs commerciaux", accent: "murs commerciaux", texte: "Déposez votre recherche de murs commerciaux." },
 };
 
 /** Départements d'Île-de-France — sert au routage du tunnel d'estimation. */
@@ -193,6 +190,8 @@ export const PAGES_ANNONCES = [
   "/prix-immeuble-paris/",
   "/confier-son-immeuble-paris/",
 ] as const;
+/** Pages des murs sans formulaire d'estimation : le dépôt de recherche y tient la place. */
+const MURS_SANS_ESTIMATION = ["biens-a-vendre", "acheter", ...Object.keys(MURS_A_VENIR)];
 export const formulaireSurPlace = (chemin: string) =>
   chemin === "/vendre-un-immeuble/paris/" || PAGES_ANNONCES.some((p) => chemin.startsWith(p)) ||
-  (estMurs(chemin) && !Object.keys(MURS_A_VENIR).some((p) => chemin.startsWith(`${MURS}${p}/`)));
+  (estMurs(chemin) && !MURS_SANS_ESTIMATION.some((p) => chemin.startsWith(`${MURS}${p}/`)));

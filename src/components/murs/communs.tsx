@@ -68,8 +68,10 @@ export function CarteMurs({ picto, titre, children, lien }: {
 }
 
 /** Hero des pages de la section : la photo du haut et son crédit. */
-export function HeroMurs({ surtitre, children, lead, chiffres }: {
+export function HeroMurs({ surtitre, children, lead, chiffres, bouton = { href: "#estimer", libelle: "Estimer mes murs" } }: {
   surtitre: string; children: ReactNode; lead: ReactNode; chiffres: Chiffres;
+  /** Acheter, Murs à vendre : le bouton mène au dépôt de recherche. */
+  bouton?: { href: string; libelle: string };
 }) {
   return (
     <HeroMedia image={PHOTO_MURS.src} alt={PHOTO_MURS.alt} className="hero-murs" credit={PHOTO_MURS.credit}>
@@ -78,7 +80,7 @@ export function HeroMurs({ surtitre, children, lead, chiffres }: {
         <h1>{children}</h1>
         <p className="lead">{lead}</p>
         <div className="btn-row">
-          <Button href="#estimer" icone>Estimer mes murs</Button>
+          <Button href={bouton.href} icone>{bouton.libelle}</Button>
         </div>
         <div className="hero-proof">
           {/* Le chiffre des acheteurs de murs vient du BO (`acheteurs_murs`) : rien d'affiché tant qu'il manque. */}
@@ -94,8 +96,13 @@ export function HeroMurs({ surtitre, children, lead, chiffres }: {
 }
 
 /** Les ventes publiées qui sont des murs (Hagondange compris, MAV, 22/11/2026). */
-export const estUneVenteDeMurs = (v: Vente) =>
-  /murs|local d.activit|local commercial|entrep/i.test(`${v.type ?? ""} ${v.titre ?? ""}`);
+export const estUneVenteDeMurs = (v: Vente) => estDesMurs(`${v.type ?? ""} ${v.titre ?? ""}`);
+/**
+ * Des murs, et non un immeuble de rapport ou mixte (MAV, 01/12/2026 : « qui ne concerne que les biens
+ * commerciaux, entrepôts etc. ») : murs, local commercial ou d'activité, entrepôt, bureaux.
+ */
+export const estDesMurs = (texte: string) =>
+  /murs|local d.activit|local commercial|entrep|bureau/i.test(texte) && !/mixte|de rapport/i.test(texte);
 
 /** Le formulaire, en fin de page, comme sur Vendre et Estimer : un seul formulaire par page (§9). */
 export function SectionEstimationMurs({ titre, texte, typeInitial }: {

@@ -6348,3 +6348,4 @@ section.lex-groupe[id]{scroll-margin-top:12px;}
 .lots--murs .lot{max-width:240px;}
 .murs-note{max-width:70ch;margin:var(--space-m) auto 0;padding-left:14px;border-left:2px solid var(--color-bronze);font-size:.92rem;line-height:1.55;}
 .section--creme .murs-note{border-left-color:var(--color-bronze-profond);}
+.choices__aide{margin:-4px 0 8px;font-size:.8rem;color:var(--color-gris);}

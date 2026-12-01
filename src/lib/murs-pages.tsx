@@ -14,6 +14,9 @@ import type { PageMursDef } from "@/components/murs/PageTypeMurs";
  * d'activité, et la réversibilité du bâtiment.
  */
 
+/** MAV, 01/12/2026, au mot près. */
+const BUREAUX_HORS_PARIS = "Hors de Paris, nous ne vendons les immeubles de bureaux que s’ils sont loués à de grandes sociétés avec idéalement des baux fermes. Nous pouvons tout de même étudier votre dossier s’il sort de ce cadre et revenir vers vous.";
+
 const PIECES_MURS = [
   { picto: "bail", titre: "Le bail", texte: "Le bail commercial et ses avenants, avec la date de fin et les clauses de révision du loyer." },
   { picto: "rendement", titre: "Le loyer", texte: "Le dernier avis d’échéance ou la dernière quittance, et ce qui est refacturé au locataire." },
@@ -172,14 +175,14 @@ export const PAGES_VENDRE_MURS: Record<string, PageMursDef> = {
     metaDesc: "Immeuble de bureaux à Paris, à garder en bureaux ou à transformer en hôtel ou en logements : nous le vendons sans annonce à des investisseurs.",
     surtitre: "Vendre un immeuble de bureaux",
     h1: <>Vendre un <span className="accent">immeuble de bureaux</span> à Paris</>,
-    lead: <>Immeuble entier à garder en bureaux ou à transformer en hôtel ou en logements. Hors de Paris, nous vendons les bureaux loués à une grande société, de préférence sur un bail ferme.</>,
+    lead: <>Immeuble entier à garder en bureaux ou à transformer en hôtel ou en logements. Hors de Paris, nous vendons les immeubles de bureaux loués à de grandes sociétés, idéalement sur des baux fermes.</>,
     type: "bureaux",
     sections: [
       {
         surtitre: "Ce que nous vendons",
         titre: <>Trois cas, <span className="accent">Paris d’abord</span></>,
         colonnes: 3,
-        note: "Nous vendons surtout des immeubles de bureaux à Paris, et ailleurs des bureaux loués à une grande société, de préférence sur un bail ferme. Si les vôtres n’entrent pas dans ce cadre, vous pouvez nous les présenter quand même : nous regarderons votre demande, sans pouvoir promettre de la prendre.",
+        note: BUREAUX_HORS_PARIS,
         cartes: [
           { picto: "bureaux", titre: "Un immeuble de bureaux à Paris", texte: "Loué ou vide, présenté aux investisseurs qui achètent des bureaux parisiens." },
           { picto: "transformation", titre: "Un immeuble à transformer", texte: "Vendu pour devenir un hôtel ou des logements, à des acheteurs qui savent chiffrer ce que permettent le PLU et les travaux." },
@@ -206,7 +209,7 @@ export const PAGES_VENDRE_MURS: Record<string, PageMursDef> = {
     formTexte: "L’adresse et quelques mots sur l’immeuble et ses baux suffisent. L’estimation est gratuite et confidentielle.",
     faqTitre: <>Vendre un immeuble de bureaux : <span className="accent">vos questions</span></>,
     faq: [
-      { question: "Vendez-vous des immeubles de bureaux hors de Paris ?", texte: "Oui, quand ils sont loués à une grande société, de préférence sur un bail ferme. Hors de ce cadre, vous pouvez nous présenter votre immeuble : nous étudions la demande, sans pouvoir promettre de la prendre." },
+      { question: "Vendez-vous des immeubles de bureaux hors de Paris ?", texte: BUREAUX_HORS_PARIS },
       { question: "Un immeuble de bureaux vide peut-il se vendre à Paris ?", texte: "Oui. Il se vend sur ce qu’un acheteur peut en faire : des bureaux à relouer, des logements ou un hôtel. Le prix tient compte des travaux et de ce que permet le PLU." },
       { question: "Comment se calcule le prix d’un immeuble de bureaux loué ?", texte: "Il part du loyer annuel, hors charges et hors taxes, et du rendement que les investisseurs demandent pour cette adresse, ce locataire et ce bail. Un bail ferme long et un locataire solide font baisser le rendement demandé, donc monter le prix." },
     ],
@@ -318,13 +321,14 @@ export const PAGES_ESTIMER_MURS: Record<string, PageMursDef> = {
     sections: [
       {
         surtitre: "Comment nous estimons",
-        titre: <>Trois lectures <span className="accent">d’un même immeuble</span></>,
-        colonnes: 3,
-        note: "Nous vendons surtout des immeubles de bureaux à Paris, et ailleurs des bureaux loués à une grande société, de préférence sur un bail ferme. Si les vôtres n’entrent pas dans ce cadre, vous pouvez nous les présenter quand même : nous regarderons votre demande, sans pouvoir promettre de la prendre.",
+        titre: <>Quatre lectures <span className="accent">d’un même immeuble</span></>,
+        colonnes: 2,
+        note: BUREAUX_HORS_PARIS,
         cartes: [
           { picto: "bail", titre: "En bureaux loués", texte: "Le loyer, la durée ferme du bail, la solidité du locataire, et le rendement que les investisseurs demandent à cette adresse." },
           { picto: "bureaux", titre: "En bureaux à relouer", texte: "Le loyer de marché du quartier, le temps et les travaux pour trouver un locataire." },
           { picto: "transformation", titre: "À transformer", texte: "Ce que vaudraient des logements ou un hôtel, ce que permet le PLU, et le coût des travaux." },
+          { picto: "rendement", titre: "Hors de Paris", texte: "Le prix dépend surtout de la durée du bail, des valeurs du secteur et de la qualité du locataire. Les rendements que nous voyons sont plutôt de l’ordre de 8 à 10 % : c’est une bonne base pour se faire une idée." },
         ],
       },
       {
@@ -340,7 +344,7 @@ export const PAGES_ESTIMER_MURS: Record<string, PageMursDef> = {
     faqTitre: <>Estimer un immeuble de bureaux : <span className="accent">vos questions</span></>,
     faq: [
       { question: "Mon immeuble vaut-il plus en bureaux ou en logements ?", texte: "Cela dépend de l’adresse, des plateaux, du PLU et du coût des travaux. Nous comparons les deux lectures et vous présentons celle qui tire le meilleur prix des acheteurs." },
-      { question: "Estimez-vous des bureaux hors de Paris ?", texte: "Oui, surtout quand ils sont loués à une grande société, de préférence sur un bail ferme. Hors de ce cadre, nous étudions la demande, sans pouvoir promettre de la prendre." },
+      { question: "Estimez-vous des bureaux hors de Paris ?", texte: "Oui. Le prix dépend surtout de la durée du bail, des valeurs du secteur et de la qualité du locataire. Les rendements que nous voyons hors de Paris sont plutôt de l’ordre de 8 à 10 % : c’est une bonne base pour se faire une idée. Nous ne vendons les immeubles de bureaux hors de Paris que s’ils sont loués à de grandes sociétés avec idéalement des baux fermes, mais nous pouvons étudier votre dossier s’il sort de ce cadre." },
       { question: "L’estimation est-elle gratuite ?", texte: "Oui. Elle est gratuite, confidentielle et ne vous engage pas à vendre." },
     ],
   },

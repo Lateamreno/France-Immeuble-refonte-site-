@@ -98,7 +98,9 @@ function versBO(r: Recherche, societe: string) {
 /** Une recherche à deux types d'opération devient deux recherches, tout le reste à l'identique (retour #88). */
 const deplier = (rs: Recherche[]) => rs.flatMap((r) => (r.cibles.length > 1 ? r.cibles.map((c) => ({ ...r, cibles: [c] })) : [r]));
 
-export function RechercheForm({ contact, commentaire, refContact }: {
+export function RechercheForm({ contact, commentaire, refContact, destinations }: {
+  /** Murs commerciaux (MAV, 01/12/2026) : les destinations déjà cochées (Commerce, Bureau, Logistique). */
+  destinations?: string[];
   /** Suite d'un message de contact (retour #120) : coordonnées et message déjà saisis. */
   contact?: Partial<Contact>;
   commentaire?: string;
@@ -108,7 +110,7 @@ export function RechercheForm({ contact, commentaire, refContact }: {
   const uid = useId();
   const antiRobots = useAntiRobots();
   const [c, setC] = useState<Contact>(() => ({ ...CONTACT_VIDE, ...contact }));
-  const [rs, setRs] = useState<Recherche[]>(() => [{ ...RECHERCHE_VIDE, commentaire: commentaire?.trim() ?? "" }]);
+  const [rs, setRs] = useState<Recherche[]>(() => [{ ...RECHERCHE_VIDE, commentaire: commentaire?.trim() ?? "", destinations: destinations ?? [] }]);
   const [erreurs, setErreurs] = useState<Record<string, string>>({});
   const [envoi, setEnvoi] = useState(false);
   const [fini, setFini] = useState<null | "ok" | "echec">(null);

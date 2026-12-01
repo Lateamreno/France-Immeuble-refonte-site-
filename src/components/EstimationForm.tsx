@@ -84,7 +84,10 @@ const LOT_DU_TYPE: Record<string, "lotsCommerces" | "lotsActivite" | "lotsBureau
  */
 const LIBRE = "Libre, sans locataire";
 const LOCATAIRES = ["Une enseigne ou une grande société", "Un indépendant ou une PME", LIBRE];
-const BAUX = ["Bail ferme", "Bail 3-6-9", "Je ne sais pas"];
+const BAUX = ["Bail ferme", "Bail 3-6-9", "Bail précaire", "Je ne sais pas"];
+/** MAV, 01/12/2026 : phrases des bureaux, avant et après l'envoi, au mot près. */
+const BUREAUX_AVANT = "Hors de Paris, nous ne vendons les immeubles de bureaux que s’ils sont loués à de grandes sociétés avec idéalement des baux fermes. Nous pouvons tout de même étudier votre dossier s’il sort de ce cadre et revenir vers vous.";
+const BUREAUX_APRES = "Hors de Paris, nous ne vendons les immeubles de bureaux que s’ils sont loués à de grandes sociétés avec idéalement des baux fermes. Nous allons tout de même étudier rapidement votre dossier et revenir vers vous.";
 /** `?type=entrepot` dans l'adresse (menu Estimer des murs, pages des murs) : le type déjà choisi. */
 const TYPE_DE_L_ADRESSE: Record<string, string> = {
   "local-commercial": "Local commercial",
@@ -137,8 +140,13 @@ export function EstimationForm({
   const [indicatif, setIndicatif] = useState("33");
   const [typeMurs, setTypeMurs] = useState(() => (typeInitial && TYPE_DE_L_ADRESSE[typeInitial]) || "");
   const [lotsMurs, setLotsMurs] = useState("1");
-  const [locataire, setLocataire] = useState("");
-  const [bail, setBail] = useState("");
+  /* Plusieurs lots : plusieurs locataires et plusieurs baux peuvent être cochés ensemble (MAV, 01/12/2026). */
+  const [locataires, setLocataires] = useState<string[]>([]);
+  const [baux, setBaux] = useState<string[]>([]);
+  const plusieursLots = (Number(lotsMurs) || 1) > 1;
+  const choisir = (liste: string[], v: string) =>
+    liste.includes(v) ? liste.filter((x) => x !== v) : plusieursLots ? [...liste, v] : [v];
+  const toutLibre = locataires.length > 0 && locataires.every((l) => l === LIBRE);
   useEffect(() => {
     if (!murs) return;
     const t = TYPE_DE_L_ADRESSE[new URLSearchParams(window.location.search).get("type") ?? ""];
@@ -258,8 +266,8 @@ export function EstimationForm({
       o[LOT_DU_TYPE[typeMurs]] = lots;
       o.message = [
         ["Murs commerciaux", typeMurs, lots > 1 ? `${lots} lots à cette adresse` : ""].filter(Boolean).join(" · "),
-        locataire && `Locataire : ${locataire}`,
-        locataire !== LIBRE && bail && `Bail : ${bail}`,
+        locataires.length > 0 && `${locataires.length > 1 ? "Locataires" : "Locataire"} : ${locataires.join(", ")}`,
+        !toutLibre && baux.length > 0 && `${baux.length > 1 ? "Baux" : "Bail"} : ${baux.join(", ")}`,
         donnees.message.trim(),
       ].filter(Boolean).join("\n");
       o.murs = typeMurs;
@@ -384,12 +392,7 @@ export function EstimationForm({
                 onChange={(v) => { setTypeMurs(v); setErreurs((p) => ({ ...p, typeMurs: "" })); }} />
               {erreurs.typeMurs && <p className="field--full err" role="alert">{erreurs.typeMurs}</p>}
               {typeMurs === "Bureaux" && (
-                <p className="field--full form-avert" role="note">
-                  Nous vendons surtout des immeubles de bureaux à Paris, et ailleurs des bureaux loués à
-                  une grande société, de préférence sur un bail ferme. Si les vôtres n’entrent pas dans ce
-                  cadre, vous pouvez nous les présenter quand même : nous regarderons votre demande, sans
-                  pouvoir promettre de la prendre.
-                </p>
+                <p className="field--full form-avert" role="note">{BUREAUX_AVANT}</p>
               )}
             </>)}
             {identiteCachee ? (
@@ -479,8 +482,10 @@ export function EstimationForm({
                 placeholder="Ex. : 180 000" inputMode="numeric" aria-invalid={!!erreurs.loyerAnnuel} />
             </Champ>
 
-            {murs && <Choix label="Le locataire" options={LOCATAIRES} valeur={locataire} onChange={setLocataire} />}
-            {murs && locataire !== LIBRE && <Choix label="Le bail" options={BAUX} valeur={bail} onChange={setBail} />}
+            {murs && <ChoixPlusieurs label={plusieursLots ? "Le(s) locataire(s)" : "Le locataire"} options={LOCATAIRES}
+              valeurs={locataires} onChange={(v) => setLocataires((l) => choisir(l, v))} plusieurs={plusieursLots} />}
+            {murs && !toutLibre && <ChoixPlusieurs label={plusieursLots ? "Les baux" : "Le bail"} options={BAUX}
+              valeurs={baux} onChange={(v) => setBaux((l) => choisir(l, v))} plusieurs={plusieursLots} />}
             <Choix label="Travaux à prévoir" options={TRAVAUX} valeur={d.travaux} onChange={(v) => set("travaux", v)} />
             <Choix label="Je veux vendre" options={ECHEANCES} valeur={d.echeance} onChange={(v) => set("echeance", v)} />
           </div>
@@ -552,6 +557,24 @@ function Lot({ id, label, valeur, onChange, minimum = 0, quoi }: {
         </span>
       </div>
     </div>
+  );
+}
+
+/** Murs : plusieurs réponses à la fois quand plusieurs lots sont concernés. */
+function ChoixPlusieurs({ label, options, valeurs, onChange, plusieurs }: {
+  label: string; options: string[]; valeurs: string[]; onChange: (v: string) => void; plusieurs: boolean;
+}) {
+  return (
+    <fieldset className="field field--full">
+      <legend>{label}</legend>
+      {plusieurs && <p className="choices__aide">Plusieurs réponses possibles</p>}
+      <div className="choices">
+        {options.map((t) => (
+          <button key={t} type="button" className="choice" aria-pressed={valeurs.includes(t)}
+            onClick={() => onChange(t)}>{t}</button>
+        ))}
+      </div>
+    </fieldset>
   );
 }
 
@@ -1000,11 +1023,7 @@ function Fin({ titre, stocke, verdict, d, dansLeCompte, cible, ouvrir, murs = fa
         {bureauxHorsParis ? (<>
           {/* MAV, 01/12/2026 : pas de promesse d'appel pour des bureaux hors de Paris. */}
           <h3 ref={titre} tabIndex={-1}>C’est noté. Nous étudions votre demande.</h3>
-          <p>
-            Hors de Paris, nous ne vendons en général les immeubles de bureaux que s’ils sont loués à
-            une grande société sur un bail ferme. Nous allons donc étudier votre demande en interne
-            avant de revenir vers vous.
-          </p>
+          <p>{BUREAUX_APRES}</p>
         </>) : (
           <h3 ref={titre} tabIndex={-1}>C’est noté. Un agent vous appelle sous 48&nbsp;h.</h3>
         )}
