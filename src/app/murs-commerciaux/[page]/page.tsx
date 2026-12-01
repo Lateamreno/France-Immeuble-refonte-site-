@@ -4,25 +4,32 @@ import { HeroMedia } from "@/components/HeroMedia";
 import { Eyebrow } from "@/components/Eyebrow";
 import { Button } from "@/components/Button";
 import { PHOTO_MURS } from "@/components/murs/communs";
+import { PageTypeMurs } from "@/components/murs/PageTypeMurs";
 import { MURS_A_VENIR } from "@/lib/site";
+import { PAGES_VENDRE_MURS } from "@/lib/murs-pages";
 
 /**
- * Pages de la section des murs pas encore écrites (menu de l'aperçu, MAV, 23/11/2026) : une page
- * d'attente hors index, pour que le menu ne mène pas à une erreur. Chacune sera remplacée par sa
- * vraie page, une par une, avec l'accord de MAV.
+ * Pages de la section des murs : les quatre pages Vendre (MAV, 01/12/2026), et une page d'attente
+ * hors index pour celles qui ne sont pas encore écrites (Nos biens, Acheter), pour que le menu ne
+ * mène pas à une erreur. Toute la section reste hors index jusqu'à l'accord de MAV.
  */
 export const dynamicParams = false;
 export function generateStaticParams() {
-  return Object.keys(MURS_A_VENIR).map((page) => ({ page }));
+  return [...Object.keys(PAGES_VENDRE_MURS), ...Object.keys(MURS_A_VENIR)].map((page) => ({ page }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ page: string }> }): Promise<Metadata> {
-  const p = MURS_A_VENIR[(await params).page];
-  return { title: p?.titre ?? "Murs commerciaux", robots: { index: false, follow: false } };
+  const { page } = await params;
+  const v = PAGES_VENDRE_MURS[page];
+  if (v) return { title: v.metaTitre, description: v.metaDesc, robots: { index: false, follow: false } };
+  return { title: MURS_A_VENIR[page]?.titre ?? "Murs commerciaux", robots: { index: false, follow: false } };
 }
 
-export default async function PageAVenir({ params }: { params: Promise<{ page: string }> }) {
-  const p = MURS_A_VENIR[(await params).page];
+export default async function PageMurs({ params }: { params: Promise<{ page: string }> }) {
+  const { page } = await params;
+  const v = PAGES_VENDRE_MURS[page];
+  if (v) return <PageTypeMurs p={v} />;
+  const p = MURS_A_VENIR[page];
   if (!p) notFound();
   const [avant, apres] = p.titre.split(p.accent);
   return (

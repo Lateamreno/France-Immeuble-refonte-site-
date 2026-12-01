@@ -1,0 +1,347 @@
+import type { PageMursDef } from "@/components/murs/PageTypeMurs";
+
+/**
+ * Les pages filles des murs commerciaux (MAV, 01/12/2026). Vendre : local commercial, retail park,
+ * entrepôt, immeuble de bureaux. Estimer : local commercial, entrepôt, immeuble de bureaux ; le retail
+ * park n'a pas de page Estimer (la page Vendre porte la requête, une seconde page se la disputerait),
+ * son menu mène au formulaire avec « Local commercial ».
+ *
+ * Ce qu'a dit MAV, repris ici : un local commercial se juge sur l'emplacement, le locataire, le local
+ * et le bail ; loué, il se vend au rendement, libre, à son potentiel de rendement ; l'offre d'un
+ * investisseur sert de base face au locataire qui a un droit de préférence, honoraires à la charge du
+ * vendeur réduits de 20 % si le locataire achète ; un lot ou le retail park entier, des acquéreurs du
+ * petit porteur aux investisseurs de plusieurs centaines de millions ; deux familles de locaux
+ * d'activité, et la réversibilité du bâtiment.
+ */
+
+const PIECES_MURS = [
+  { picto: "bail", titre: "Le bail", texte: "Le bail commercial et ses avenants, avec la date de fin et les clauses de révision du loyer." },
+  { picto: "rendement", titre: "Le loyer", texte: "Le dernier avis d’échéance ou la dernière quittance, et ce qui est refacturé au locataire." },
+  { picto: "local", titre: "Le local", texte: "Le titre de propriété, la surface, et le règlement de copropriété s’il y en a un." },
+  { picto: "loi", titre: "Les diagnostics", texte: "L’amiante, le DPE, et l’attestation ERP si le local reçoit du public." },
+] as const;
+
+export const PAGES_VENDRE_MURS: Record<string, PageMursDef> = {
+  "local-commercial": {
+    metaTitre: "Vendre un local commercial à un investisseur",
+    metaDesc: "Boutique, restaurant ou local en retail park, loué ou libre : nous vendons votre local commercial sans annonce à des investisseurs. Estimation gratuite.",
+    surtitre: "Vendre un local commercial",
+    h1: <>Vendre un <span className="accent">local commercial</span> à un investisseur</>,
+    lead: <>Boutique, restaurant ou agence en pied d’immeuble, en centre-ville ou en retail park, loué ou libre : nous le présentons sans annonce aux investisseurs qui cherchent ce type de murs.</>,
+    type: "local-commercial",
+    sections: [
+      {
+        surtitre: "Ce que cherchent nos investisseurs",
+        titre: <>Quatre choses font le prix <span className="accent">d’un local commercial</span></>,
+        lead: "Nos acheteurs achètent un loyer, et la confiance qu’ils peuvent avoir dans ce loyer.",
+        colonnes: 2,
+        cartes: [
+          { picto: "rue", titre: "L’emplacement", texte: "La ville, la rue et son passage, les enseignes voisines. C’est lui qui permet de relouer vite si le locataire s’en va." },
+          { picto: "locataire", titre: "La qualité du locataire", texte: "Son activité, son ancienneté dans les lieux, sa solidité. Une enseigne nationale et un commerçant indépendant n’attirent pas les mêmes acheteurs." },
+          { picto: "local", titre: "La qualité du local", texte: "Le linéaire de vitrine, la surface en rez-de-chaussée, le sous-sol et la réserve, l’extraction pour un restaurant, l’accès pour les livraisons." },
+          { picto: "bail", titre: "La qualité du bail", texte: "La durée restante, le loyer face au marché, la destination prévue, les charges et la taxe foncière refacturées ou non." },
+        ],
+      },
+      {
+        surtitre: "Loué ou libre",
+        titre: <>Loué, il se vend <span className="accent">au rendement</span>. Libre, sur son potentiel</>,
+        colonnes: 2,
+        cartes: [
+          { picto: "rendement", titre: "Un local loué", texte: "Le prix part du loyer et du rendement que les investisseurs acceptent pour ce locataire, ce bail et cette rue. Un loyer au niveau du marché, payé depuis des années, rassure et se paie." },
+          { picto: "boutique", titre: "Un local libre", texte: "Il se vend sur le loyer qu’un commerçant accepterait de payer. Nous estimons donc son attrait pour un preneur : la rue, le linéaire de vitrine, l’extraction, le sous-sol, la hauteur sous plafond." },
+        ],
+      },
+      {
+        surtitre: "Le droit de préférence du locataire",
+        titre: <>Votre locataire peut acheter : <span className="accent">nous nous en servons</span></>,
+        lead: "Quand vous vendez le local seul, votre locataire commerçant doit recevoir l’offre en premier, au prix et aux conditions de la vente. Il a un mois pour répondre.",
+        colonnes: 3,
+        cartes: [
+          { picto: "locataire", titre: "Un prix concret", texte: "Plutôt que de proposer le local au locataire sur un prix de départ, il est souvent plus efficace de trouver d’abord un investisseur. Son offre donne un prix réel." },
+          { picto: "loi", titre: "Le locataire décide", texte: "Cette offre est notifiée au locataire, comme la loi le prévoit. S’il veut acheter, il achète à ce prix. Sinon, l’investisseur achète." },
+          { picto: "pourcent", titre: "Nos honoraires dans ce cas", texte: "Ils sont à la charge du vendeur, et nous les réduisons de 20 % si c’est le locataire qui achète." },
+        ],
+      },
+    ],
+    vente: {
+      titre: <>Présenté <span className="accent">sans annonce</span>, à ceux qui cherchent ce local</>,
+      texte: "Votre local n’est pas mis en ligne. Nous l’envoyons aux investisseurs dont la recherche correspond (ville, montant, type de locataire), avec un dossier complet. Votre locataire n’apprend pas la vente par une annonce.",
+    },
+    formTitre: <>Faites estimer votre <span className="accent">local commercial</span></>,
+    formTexte: "L’adresse et quelques mots sur le loyer et le bail suffisent. L’estimation est gratuite et confidentielle.",
+    faqTitre: <>Vendre un local commercial : <span className="accent">vos questions</span></>,
+    faq: [
+      { question: "Combien vaut mon local commercial ?", texte: "S’il est loué, son prix part du loyer annuel, hors charges et hors taxes, et du rendement que les investisseurs demandent pour ce locataire, ce bail et cet emplacement. Par exemple, 36 000 € de loyer par an sur un rendement de 6 % donnent 600 000 €, hors frais d’acquisition. S’il est libre, nous partons du loyer qu’un commerçant paierait aujourd’hui pour ce local." },
+      { question: "Mon locataire peut-il acheter les murs ?", texte: "Oui. Quand le local est vendu seul, le locataire commerçant a un droit de préférence : il reçoit l’offre en premier et a un mois pour l’accepter. Il y a des exceptions, par exemple la vente de l’immeuble entier ou de plusieurs locaux d’un ensemble commercial en une fois. Votre notaire vérifie votre cas." },
+      { question: "Faut-il prévenir le locataire avant de chercher un acheteur ?", texte: "Non. Nous cherchons d’abord un investisseur, sans annonce. Son offre est ensuite notifiée au locataire, qui peut acheter au même prix et aux mêmes conditions." },
+      { question: "Vendez-vous les locaux en retail park ?", texte: "Oui, un local seul, plusieurs lots du même ensemble ou le retail park entier. Nos acquéreurs vont de l’investisseur privé aux sociétés capables d’acheter un ensemble entier." },
+    ],
+  },
+
+  "retail-park": {
+    metaTitre: "Vendre un local en retail park, ou le parc entier",
+    metaDesc: "Un local loué à une enseigne, plusieurs lots ou le retail park entier : nous le vendons sans annonce à des investisseurs privés et professionnels.",
+    surtitre: "Vendre en retail park",
+    h1: <>Vendre un local en <span className="accent">retail park</span>, ou le parc entier</>,
+    lead: <>Une moyenne surface louée à une enseigne, plusieurs lots ou l’ensemble : nos acquéreurs vont du particulier qui achète un local aux investisseurs capables de plusieurs dizaines, voire centaines de millions d’euros.</>,
+    type: "retail-park",
+    sections: [
+      {
+        surtitre: "Un lot ou l’ensemble",
+        titre: <>Du local seul <span className="accent">au parc entier</span></>,
+        lead: "Nous vendons ce que vous possédez, et nous comparons les façons de le vendre quand il y a plusieurs lots.",
+        colonnes: 3,
+        cartes: [
+          { picto: "boutique", titre: "Un local", texte: "Une moyenne surface louée à une enseigne : le cas le plus courant, recherché par des investisseurs privés comme par des sociétés." },
+          { picto: "lots", titre: "Plusieurs lots", texte: "Plusieurs locaux du même ensemble, vendus ensemble ou séparément, selon ce qui en tire le meilleur prix." },
+          { picto: "parc", titre: "Le retail park entier", texte: "Un ensemble complet, présenté aux investisseurs et aux sociétés foncières qui achètent ces actifs en une fois." },
+        ],
+      },
+      {
+        surtitre: "Ce que regardent nos investisseurs",
+        titre: <>L’enseigne, le bail, <span className="accent">et le parc autour</span></>,
+        colonnes: 2,
+        cartes: [
+          { picto: "locataire", titre: "Le locataire", texte: "L’enseigne, sa solidité, sa place dans le parc. Une enseigne connue sur un bail long rassure et se paie." },
+          { picto: "bail", titre: "Le bail", texte: "La durée ferme restante, le loyer face au marché, les charges et la taxe foncière refacturées, les travaux à la charge de chacun." },
+          { picto: "parc", titre: "Le parc", texte: "Les enseignes qui attirent les clients, la zone de chalandise, l’accès et le parking, les cellules vides." },
+          { picto: "reversible", titre: "Le local", texte: "La surface, la façade sur le parking, l’accès des livraisons, et la facilité de le relouer à une autre enseigne." },
+        ],
+      },
+    ],
+    vente: {
+      titre: <>Des acquéreurs <span className="accent">à chaque taille</span> de dossier</>,
+      texte: "Un local de quelques centaines de milliers d’euros et un parc entier n’intéressent pas les mêmes acheteurs. Nous présentons votre dossier, sans annonce, à ceux dont la recherche correspond.",
+    },
+    formTitre: <>Faites estimer vos <span className="accent">murs en retail park</span></>,
+    formTexte: "Indiquez l’adresse, le nombre de lots et quelques mots sur les baux. L’estimation est gratuite et confidentielle.",
+    faqTitre: <>Vendre en retail park : <span className="accent">vos questions</span></>,
+    faq: [
+      { question: "Le locataire a-t-il un droit de préférence en retail park ?", texte: "Oui pour la vente d’un local seul : il reçoit l’offre en premier. La loi l’écarte quand plusieurs locaux d’un ensemble commercial sont vendus en une fois, et pour la vente de l’ensemble entier. Votre notaire vérifie votre cas." },
+      { question: "Comment se calcule le prix d’un local en retail park ?", texte: "Il part du loyer annuel, hors charges et hors taxes, et du rendement que les investisseurs demandent pour cette enseigne, ce bail et ce parc. La durée ferme restante du bail compte beaucoup : plus elle est longue, plus le rendement demandé baisse et plus le prix monte." },
+      { question: "Faut-il vendre le parc entier ou lot par lot ?", texte: "Cela dépend des baux, des enseignes et de la taille du parc. Lot par lot, on touche plus d’acheteurs ; en une fois, on vend plus vite à un acheteur qui veut l’ensemble. Nous comparons les deux avec vous." },
+    ],
+  },
+
+  entrepot: {
+    metaTitre: "Vendre un entrepôt ou un local d’activité loué",
+    metaDesc: "Petit local d’activité loué à des artisans ou grand entrepôt loué à une société : nous le vendons sans annonce aux investisseurs qui achètent ces biens.",
+    surtitre: "Vendre un entrepôt",
+    h1: <>Vendre un <span className="accent">entrepôt</span> ou un local d’activité</>,
+    lead: <>Petit local loué à des artisans, ou grand bâtiment loué à une société industrielle ou logistique : nous le présentons aux investisseurs qui achètent ce type de bien.</>,
+    type: "entrepot",
+    sections: [
+      {
+        surtitre: "Deux familles de locaux",
+        titre: <>Petits ou grands, <span className="accent">pas les mêmes acheteurs</span></>,
+        colonnes: 2,
+        cartes: [
+          { picto: "entrepot", titre: "Les petits locaux d’activité", texte: "Loués à des artisans et à de petites entreprises. Ils intéressent les investisseurs privés comme les professionnels." },
+          { picto: "camion", titre: "Les grands entrepôts", texte: "Loués à une société industrielle ou logistique. Ils n’intéressent que les investisseurs professionnels et les sociétés foncières." },
+        ],
+      },
+      {
+        surtitre: "Ce qui fait le prix",
+        titre: <>Le locataire, le bail, <span className="accent">et la possibilité de relouer</span></>,
+        lead: "Un acheteur paie le loyer d’aujourd’hui, mais il regarde aussi ce qu’il ferait du bâtiment si le locataire partait.",
+        colonnes: 2,
+        cartes: [
+          { picto: "locataire", titre: "Le locataire et le bail", texte: "La solidité du locataire, la durée restante, le loyer face au marché, ce qui est refacturé." },
+          { picto: "entrepot", titre: "Le bâtiment", texte: "L’accès des poids lourds, les quais, la hauteur libre, la dalle, la toiture, les bureaux. Un bâtiment en bon état technique se reloue mieux." },
+          { picto: "rue", titre: "L’emplacement", texte: "L’accès aux grands axes, le bassin d’emploi, la demande de locaux dans le secteur." },
+          { picto: "reversible", titre: "La réversibilité", texte: "Un local brut se reloue plus facilement qu’un bâtiment aménagé pour un seul métier. Un bien très spécifique demande plus de travaux au départ du locataire, et se vend moins cher." },
+        ],
+      },
+    ],
+    vente: {
+      titre: <>Vendu <span className="accent">sans annonce</span>, au bon type d’acheteur</>,
+      texte: "Nous présentons votre bien aux investisseurs dont la recherche correspond : privés pour un petit local, professionnels pour un grand entrepôt. Le dossier part complet, bail et diagnostics compris.",
+    },
+    formTitre: <>Faites estimer votre <span className="accent">entrepôt</span></>,
+    formTexte: "L’adresse et quelques mots sur le locataire et le bail suffisent. L’estimation est gratuite et confidentielle.",
+    faqTitre: <>Vendre un entrepôt : <span className="accent">vos questions</span></>,
+    faq: [
+      { question: "Combien vaut un entrepôt loué ?", texte: "Son prix part du loyer annuel, hors charges et hors taxes, et du rendement que les investisseurs demandent pour ce locataire, ce bail et ce bâtiment. L’emplacement et la possibilité de relouer comptent autant que le loyer : un bâtiment facile à relouer se vend sur un rendement plus bas, donc plus cher." },
+      { question: "Peut-on vendre un entrepôt vide ?", texte: "Oui. Il se vend sur le loyer qu’un nouveau locataire paierait, moins le temps et les travaux pour le louer. Un bâtiment brut, bien desservi, trouve plus facilement preneur qu’un local aménagé pour un seul métier." },
+      { question: "Quelles différences entre un petit et un grand local d’activité ?", texte: "Un petit local loué à des artisans intéresse les investisseurs privés comme les professionnels. Un grand entrepôt loué à une société industrielle ou logistique n’intéresse que les professionnels. Les deux se vendent, mais pas aux mêmes acheteurs." },
+    ],
+  },
+
+  "immeuble-de-bureaux": {
+    metaTitre: "Vendre un immeuble de bureaux à Paris",
+    metaDesc: "Immeuble de bureaux à Paris, à garder en bureaux ou à transformer en hôtel ou en logements : nous le vendons sans annonce à des investisseurs.",
+    surtitre: "Vendre un immeuble de bureaux",
+    h1: <>Vendre un <span className="accent">immeuble de bureaux</span> à Paris</>,
+    lead: <>Immeuble entier à garder en bureaux ou à transformer en hôtel ou en logements. Hors de Paris, nous vendons les bureaux loués à une grande société, de préférence sur un bail ferme.</>,
+    type: "bureaux",
+    sections: [
+      {
+        surtitre: "Ce que nous vendons",
+        titre: <>Trois cas, <span className="accent">Paris d’abord</span></>,
+        colonnes: 3,
+        note: "Nous vendons surtout des immeubles de bureaux à Paris, et ailleurs des bureaux loués à une grande société, de préférence sur un bail ferme. Si les vôtres n’entrent pas dans ce cadre, vous pouvez nous les présenter quand même : nous regarderons votre demande, sans pouvoir promettre de la prendre.",
+        cartes: [
+          { picto: "bureaux", titre: "Un immeuble de bureaux à Paris", texte: "Loué ou vide, présenté aux investisseurs qui achètent des bureaux parisiens." },
+          { picto: "transformation", titre: "Un immeuble à transformer", texte: "Vendu pour devenir un hôtel ou des logements, à des acheteurs qui savent chiffrer ce que permettent le PLU et les travaux." },
+          { picto: "locataire", titre: "Hors de Paris, des bureaux loués", texte: "Loués à une grande société, de préférence sur un bail ferme : c’est ce que cherchent nos investisseurs hors de Paris." },
+        ],
+      },
+      {
+        surtitre: "Ce que regardent les acheteurs",
+        titre: <>L’adresse, le bail, <span className="accent">et ce que l’immeuble peut devenir</span></>,
+        colonnes: 2,
+        cartes: [
+          { picto: "rue", titre: "L’adresse", texte: "Le quartier, les transports, l’image de la rue. À Paris, elle pèse plus que tout le reste." },
+          { picto: "bail", titre: "Le locataire et le bail", texte: "La solidité du locataire, la durée ferme restante, le loyer face au marché." },
+          { picto: "bureaux", titre: "L’immeuble", texte: "L’état, les plateaux et leur division, la performance énergétique, et les obligations de baisse de consommation des bureaux de plus de 1 000 m²." },
+          { picto: "transformation", titre: "La transformation", texte: "Ce que le PLU permet, la lumière et la profondeur des plateaux, le coût des travaux pour en faire des logements ou un hôtel." },
+        ],
+      },
+    ],
+    vente: {
+      titre: <>Présenté <span className="accent">sans annonce</span>, aux bons acheteurs</>,
+      texte: "Investisseurs en bureaux, hôteliers, promoteurs de logements : nous présentons votre immeuble à ceux dont la recherche correspond, avec un dossier complet.",
+    },
+    formTitre: <>Faites estimer votre <span className="accent">immeuble de bureaux</span></>,
+    formTexte: "L’adresse et quelques mots sur l’immeuble et ses baux suffisent. L’estimation est gratuite et confidentielle.",
+    faqTitre: <>Vendre un immeuble de bureaux : <span className="accent">vos questions</span></>,
+    faq: [
+      { question: "Vendez-vous des immeubles de bureaux hors de Paris ?", texte: "Oui, quand ils sont loués à une grande société, de préférence sur un bail ferme. Hors de ce cadre, vous pouvez nous présenter votre immeuble : nous étudions la demande, sans pouvoir promettre de la prendre." },
+      { question: "Un immeuble de bureaux vide peut-il se vendre à Paris ?", texte: "Oui. Il se vend sur ce qu’un acheteur peut en faire : des bureaux à relouer, des logements ou un hôtel. Le prix tient compte des travaux et de ce que permet le PLU." },
+      { question: "Comment se calcule le prix d’un immeuble de bureaux loué ?", texte: "Il part du loyer annuel, hors charges et hors taxes, et du rendement que les investisseurs demandent pour cette adresse, ce locataire et ce bail. Un bail ferme long et un locataire solide font baisser le rendement demandé, donc monter le prix." },
+    ],
+  },
+};
+
+export const PAGES_ESTIMER_MURS: Record<string, PageMursDef> = {
+  "local-commercial": {
+    metaTitre: "Estimer un local commercial gratuitement",
+    metaDesc: "Estimation gratuite d’un local commercial loué ou libre : loyer, bail, emplacement et rendement attendu par les investisseurs. Confidentielle.",
+    surtitre: "Estimer un local commercial",
+    h1: <>Estimer un <span className="accent">local commercial</span>, loué ou libre</>,
+    lead: <>Nous estimons votre local comme un investisseur l’achèterait : sur son loyer, ou sur le loyer qu’il pourrait obtenir s’il est libre. L’estimation est gratuite et confidentielle.</>,
+    type: "local-commercial",
+    sections: [
+      {
+        surtitre: "Comment nous estimons",
+        titre: <>Un loyer, et <span className="accent">le rendement qu’il mérite</span></>,
+        colonnes: 2,
+        cartes: [
+          { picto: "bail", titre: "Le loyer et le bail", texte: "Le loyer hors charges et hors taxes, la durée restante, ce qui est refacturé au locataire. Un loyer trop haut pour la rue est ramené au marché." },
+          { picto: "rue", titre: "L’emplacement", texte: "La rue, son passage, les enseignes voisines. Il fixe le rendement que les investisseurs acceptent." },
+          { picto: "locataire", titre: "Le locataire", texte: "Son activité, son ancienneté, sa solidité. Plus il rassure, plus le rendement demandé baisse." },
+          { picto: "boutique", titre: "S’il est libre", texte: "Nous estimons le loyer qu’un commerçant paierait : linéaire de vitrine, extraction, sous-sol, surface en rez-de-chaussée." },
+        ],
+      },
+      {
+        surtitre: "Un exemple",
+        titre: <>De votre loyer <span className="accent">au prix de vos murs</span></>,
+        colonnes: 3,
+        note: "Chiffres d’exemple. Le rendement dépend de votre local, de votre locataire et de votre bail.",
+        cartes: [
+          { picto: "bail", titre: "48 000 € par an", texte: "de loyer, hors charges et hors taxes, payé par un commerçant installé depuis dix ans." },
+          { picto: "rendement", titre: "6 % de rendement", texte: "demandé par les investisseurs pour cette rue, ce locataire et ce bail." },
+          { picto: "pourcent", titre: "800 000 €", texte: "soit le loyer divisé par le rendement, hors frais d’acquisition." },
+        ],
+      },
+      {
+        surtitre: "Ce qu’il nous faut",
+        titre: <>Quatre documents <span className="accent">pour affiner</span></>,
+        lead: "L’adresse et le loyer suffisent pour commencer. Votre agent vous demandera ensuite :",
+        colonnes: 4,
+        cartes: [...PIECES_MURS],
+      },
+    ],
+    formTitre: <>Lancez l’estimation de votre <span className="accent">local commercial</span></>,
+    formTexte: "L’adresse et quelques mots sur le loyer et le bail suffisent. Un agent vous rappelle pour l’affiner.",
+    faqTitre: <>Estimer un local commercial : <span className="accent">vos questions</span></>,
+    faq: [
+      { question: "Un local loué vaut-il plus qu’un local libre ?", texte: "Souvent, quand le locataire est solide et le loyer au niveau du marché : l’investisseur achète un revenu immédiat. Un loyer trop haut pour la rue, un bail qui finit bientôt ou une activité fragile font baisser le prix. Un local libre se vend sur le loyer qu’il pourrait obtenir, en tenant compte du temps pour le louer." },
+      { question: "Quel rendement pour un local commercial ?", texte: "Il dépend de la ville, de la rue, du locataire et du bail. Une très bonne rue de grande ville se vend sur un rendement bas, donc un prix élevé ; une rue de passage moyen ou un locataire fragile demandent un rendement plus haut. Nous le fixons à partir des recherches de nos acheteurs." },
+      { question: "L’estimation est-elle gratuite ?", texte: "Oui. Elle est gratuite, confidentielle et ne vous engage pas à vendre. Votre locataire n’en est pas informé." },
+    ],
+  },
+
+  entrepot: {
+    metaTitre: "Estimer un entrepôt ou un local d’activité",
+    metaDesc: "Estimation gratuite d’un entrepôt ou d’un local d’activité : locataire, bail, bâtiment, emplacement et possibilité de relouer. Confidentielle.",
+    surtitre: "Estimer un entrepôt",
+    h1: <>Estimer un <span className="accent">entrepôt</span> ou un local d’activité</>,
+    lead: <>Nous estimons votre bâtiment sur son loyer, et sur la facilité de le relouer si le locataire partait : c’est ce que regarde un acheteur. L’estimation est gratuite et confidentielle.</>,
+    type: "entrepot",
+    sections: [
+      {
+        surtitre: "Comment nous estimons",
+        titre: <>Le loyer d’aujourd’hui, <span className="accent">et celui de demain</span></>,
+        colonnes: 2,
+        cartes: [
+          { picto: "locataire", titre: "Le locataire et le bail", texte: "Sa solidité, la durée restante du bail, le loyer face au marché." },
+          { picto: "entrepot", titre: "La technique du bâtiment", texte: "Accès des poids lourds, quais, hauteur libre, dalle, toiture : ce qui rend le bâtiment utile à d’autres." },
+          { picto: "rue", titre: "L’emplacement", texte: "Les grands axes, le bassin d’emploi, la demande de locaux dans le secteur." },
+          { picto: "reversible", titre: "La réversibilité", texte: "Un local brut se reloue vite. Des aménagements propres à un seul métier coûtent des travaux au prochain locataire, et l’acheteur les déduit." },
+        ],
+      },
+      {
+        surtitre: "Petits et grands locaux",
+        titre: <>Deux marchés, <span className="accent">deux façons d’estimer</span></>,
+        colonnes: 2,
+        cartes: [
+          { picto: "entrepot", titre: "Un petit local d’activité", texte: "Loué à des artisans ou à de petites entreprises, il intéresse aussi les investisseurs privés : le nombre d’acheteurs soutient le prix." },
+          { picto: "camion", titre: "Un grand entrepôt", texte: "Loué à une société industrielle ou logistique, il se compare aux ventes de bâtiments du même type, achetés par des professionnels." },
+        ],
+      },
+      {
+        surtitre: "Ce qu’il nous faut",
+        titre: <>Quatre documents <span className="accent">pour affiner</span></>,
+        lead: "L’adresse et le loyer suffisent pour commencer. Votre agent vous demandera ensuite :",
+        colonnes: 4,
+        cartes: [...PIECES_MURS],
+      },
+    ],
+    formTitre: <>Lancez l’estimation de votre <span className="accent">entrepôt</span></>,
+    formTexte: "L’adresse et quelques mots sur le locataire et le bail suffisent. Un agent vous rappelle pour l’affiner.",
+    faqTitre: <>Estimer un entrepôt : <span className="accent">vos questions</span></>,
+    faq: [
+      { question: "Comment se calcule le prix d’un entrepôt loué ?", texte: "Il part du loyer annuel, hors charges et hors taxes, et du rendement que les investisseurs demandent pour ce locataire, ce bail, ce bâtiment et cet emplacement. Un bâtiment facile à relouer se vend sur un rendement plus bas, donc plus cher." },
+      { question: "Et s’il est vide ?", texte: "Il s’estime sur le loyer qu’un nouveau locataire paierait, moins le temps et les travaux pour le louer." },
+      { question: "L’estimation est-elle gratuite ?", texte: "Oui. Elle est gratuite, confidentielle et ne vous engage pas à vendre." },
+    ],
+  },
+
+  "immeuble-de-bureaux": {
+    metaTitre: "Estimer un immeuble de bureaux à Paris",
+    metaDesc: "Estimation gratuite d’un immeuble de bureaux à Paris, loué ou vide, en bureaux ou à transformer en hôtel ou en logements. Confidentielle.",
+    surtitre: "Estimer un immeuble de bureaux",
+    h1: <>Estimer un <span className="accent">immeuble de bureaux</span> à Paris</>,
+    lead: <>Loué, il s’estime sur son loyer et son bail. Vide, sur ce qu’un acheteur peut en faire : des bureaux à relouer, des logements ou un hôtel. L’estimation est gratuite et confidentielle.</>,
+    type: "bureaux",
+    sections: [
+      {
+        surtitre: "Comment nous estimons",
+        titre: <>Trois lectures <span className="accent">d’un même immeuble</span></>,
+        colonnes: 3,
+        note: "Nous vendons surtout des immeubles de bureaux à Paris, et ailleurs des bureaux loués à une grande société, de préférence sur un bail ferme. Si les vôtres n’entrent pas dans ce cadre, vous pouvez nous les présenter quand même : nous regarderons votre demande, sans pouvoir promettre de la prendre.",
+        cartes: [
+          { picto: "bail", titre: "En bureaux loués", texte: "Le loyer, la durée ferme du bail, la solidité du locataire, et le rendement que les investisseurs demandent à cette adresse." },
+          { picto: "bureaux", titre: "En bureaux à relouer", texte: "Le loyer de marché du quartier, le temps et les travaux pour trouver un locataire." },
+          { picto: "transformation", titre: "À transformer", texte: "Ce que vaudraient des logements ou un hôtel, ce que permet le PLU, et le coût des travaux." },
+        ],
+      },
+      {
+        surtitre: "Ce qu’il nous faut",
+        titre: <>Quatre documents <span className="accent">pour affiner</span></>,
+        lead: "L’adresse et quelques mots sur l’immeuble suffisent pour commencer. Votre agent vous demandera ensuite :",
+        colonnes: 4,
+        cartes: [...PIECES_MURS],
+      },
+    ],
+    formTitre: <>Lancez l’estimation de votre <span className="accent">immeuble de bureaux</span></>,
+    formTexte: "L’adresse et quelques mots sur l’immeuble et ses baux suffisent. Un agent vous rappelle pour l’affiner.",
+    faqTitre: <>Estimer un immeuble de bureaux : <span className="accent">vos questions</span></>,
+    faq: [
+      { question: "Mon immeuble vaut-il plus en bureaux ou en logements ?", texte: "Cela dépend de l’adresse, des plateaux, du PLU et du coût des travaux. Nous comparons les deux lectures et vous présentons celle qui tire le meilleur prix des acheteurs." },
+      { question: "Estimez-vous des bureaux hors de Paris ?", texte: "Oui, surtout quand ils sont loués à une grande société, de préférence sur un bail ferme. Hors de ce cadre, nous étudions la demande, sans pouvoir promettre de la prendre." },
+      { question: "L’estimation est-elle gratuite ?", texte: "Oui. Elle est gratuite, confidentielle et ne vous engage pas à vendre." },
+    ],
+  },
+};

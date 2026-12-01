@@ -6,6 +6,8 @@ import { Reveal } from "@/components/Reveal";
 import { FondPhoto } from "@/components/FondPhoto";
 import { EstimationForm } from "@/components/EstimationForm";
 import { Chiffre } from "@/components/Chiffre";
+import { CarteVente } from "@/components/CarteVente";
+import { LigneDefilante } from "@/components/LigneDefilante";
 import { SITE, PREUVES, nombre } from "@/lib/site";
 import type { Chiffres } from "@/lib/chiffres";
 import type { Vente } from "@/lib/biens";
@@ -42,6 +44,14 @@ export const PICTOS_MURS = {
   local: trace(<><path d="M6 40h36M9 40V16h30v24" /><path d="M9 16l3-8h24l3 8M14 40V24h9v16M28 24h7v8h-7z" /></>),
   bureaux: trace(<><path d="M12 42V8h24v34M6 42h36" /><path d="M17 14h4M27 14h4M17 20h4M27 20h4M17 26h4M27 26h4M17 32h4M27 32h4M21 42v-5h6v5" /></>),
   rendement: trace(<><path d="M6 40h36M10 34l9-9 7 6 12-14" /><path d="M32 17h6v6" /></>),
+  locataire: trace(<><circle cx="24" cy="15" r="7" /><path d="M9 42c1.5-9 7.5-14 15-14s13.5 5 15 14" /></>),
+  reversible: trace(<><path d="M10 18h26l-6-6M38 30H12l6 6" /></>),
+  loi: trace(<><path d="M24 6v34M14 40h20M10 12h28" /><path d="M10 12 5 24h10zM38 12l-5 12h10z" /><path d="M5 24c0 3 2 5 5 5s5-2 5-5M33 24c0 3 2 5 5 5s5-2 5-5" /></>),
+  pourcent: trace(<><path d="M12 36 36 12" /><circle cx="14" cy="14" r="4" /><circle cx="34" cy="34" r="4" /></>),
+  transformation: trace(<><path d="M8 42V18h14v24M26 42V8h14v34M4 42h40" /><path d="M12 24h6M12 30h6M30 14h6M30 20h6M30 26h6" /><path d="M16 12c2-4 6-6 10-5" /><path d="M23 5l3 2-2 3" /></>),
+  lots: trace(<><path d="M6 14h16v12H6zM26 14h16v12H26zM6 30h16v12H6zM26 30h16v12H26z" /><path d="M14 6v8M34 6v8" /></>),
+  parc: trace(<><path d="M4 22h40M6 22V12h36v10" /><path d="M8 22v18M40 22v18M8 40h32" /><path d="M14 30h6v10M28 30h6v10" /><path d="M10 16h8M22 16h8M34 16h4" /></>),
+  camion: trace(<><path d="M4 14h24v20H4zM28 22h9l6 6v6H28z" /><circle cx="12" cy="36" r="3.5" /><circle cx="35" cy="36" r="3.5" /></>),
 };
 
 export function CarteMurs({ picto, titre, children, lien }: {
@@ -88,7 +98,11 @@ export const estUneVenteDeMurs = (v: Vente) =>
   /murs|local d.activit|local commercial|entrep/i.test(`${v.type ?? ""} ${v.titre ?? ""}`);
 
 /** Le formulaire, en fin de page, comme sur Vendre et Estimer : un seul formulaire par page (§9). */
-export function SectionEstimationMurs({ titre, texte }: { titre: ReactNode; texte: ReactNode }) {
+export function SectionEstimationMurs({ titre, texte, typeInitial }: {
+  titre: ReactNode; texte: ReactNode;
+  /** Le type déjà choisi dans le formulaire (`local-commercial`, `retail-park`, `entrepot`, `bureaux`). */
+  typeInitial?: string;
+}) {
   return (
     <section id="estimer" className="section section--noir section--ecran sec-formulaire">
       <FondPhoto image="/media/atouts/signature-dossier.webp" position="40% center" clair />
@@ -101,7 +115,34 @@ export function SectionEstimationMurs({ titre, texte }: { titre: ReactNode; text
             <Button href={SITE.telHref} variant="outline">Préférer le téléphone · {SITE.tel}</Button>
           </div>
         </Reveal>
-        <EstimationForm formulaire="estimer" murs />
+        <EstimationForm formulaire="estimer" murs typeInitial={typeInitial} />
+      </div>
+    </section>
+  );
+}
+
+/** « Comment nous vendons », commun à la page mère et aux pages Vendre : texte propre, ventes de murs publiées. */
+export function SectionVenteMurs({ titre, texte, ventes }: { titre: ReactNode; texte: ReactNode; ventes: Vente[] }) {
+  return (
+    <section className="section section--noir paris-ventes-sec region-sec--noir">
+      <div className="container">
+        <Reveal className="section__head tete-2col">
+          <Eyebrow>Comment nous vendons</Eyebrow>
+          <h2>{titre}</h2>
+          <p className="lead">{texte}</p>
+        </Reveal>
+        {ventes.length > 0 && (
+          <LigneDefilante marches className="paris-ventes-ligne">
+            {ventes.map((v) => (
+              <article key={v.id} className="vente">
+                <CarteVente v={v} />
+              </article>
+            ))}
+          </LigneDefilante>
+        )}
+        <div className="btn-row" style={{ marginTop: "var(--space-m)" }}>
+          <Button href="/murs-commerciaux/biens-vendus/" variant="outline">Voir nos murs vendus</Button>
+        </div>
       </div>
     </section>
   );

@@ -77,20 +77,20 @@ const LOT_DU_TYPE: Record<string, "lotsCommerces" | "lotsActivite" | "lotsBureau
   "Local commercial": "lotsCommerces", "Entrepôt ou local d’activité": "lotsActivite", "Bureaux": "lotsBureaux",
 };
 /**
- * MAV, 24/11/2026 : « un retail park c'est un ensemble, c'est pas un lot ». On y vend un local
- * commercial : la question vient sous « Local commercial ». Les bureaux sont centrés sur Paris :
- * immeuble entier ou étages, puis le locataire et le bail à la deuxième partie.
+ * MAV, 01/12/2026 : peu de questions (« au pire il arrivera sur l'état locatif »). Ni « en rue ou en
+ * retail park » (l'adresse le dit, et le BO n'a qu'un type « local commercial »), ni « immeuble entier
+ * ou étages » pour les bureaux : un avertissement dit ce que nous vendons, le vendeur choisit d'envoyer.
+ * À la deuxième partie : le nombre de lots à cette adresse, le locataire et le bail.
  */
-const EMPLACEMENTS = ["En rue ou en centre-ville", "Dans un retail park"];
-const PORTEES_BUREAUX = ["Un immeuble entier", "Un ou plusieurs étages"];
-const LOCATAIRES = ["Une enseigne ou une grande société", "Un indépendant ou une PME", "Libre, sans locataire"];
-const BAUX_BUREAUX = ["Bail ferme", "Bail 3-6-9", "Je ne sais pas"];
-/** `?type=entrepot` dans l'adresse (menu Estimer des murs) : le type déjà choisi. */
-const TYPE_DE_L_ADRESSE: Record<string, { type: string; emplacement?: string }> = {
-  "local-commercial": { type: "Local commercial" },
-  "retail-park": { type: "Local commercial", emplacement: "Dans un retail park" },
-  entrepot: { type: "Entrepôt ou local d’activité" },
-  bureaux: { type: "Bureaux" },
+const LIBRE = "Libre, sans locataire";
+const LOCATAIRES = ["Une enseigne ou une grande société", "Un indépendant ou une PME", LIBRE];
+const BAUX = ["Bail ferme", "Bail 3-6-9", "Je ne sais pas"];
+/** `?type=entrepot` dans l'adresse (menu Estimer des murs, pages des murs) : le type déjà choisi. */
+const TYPE_DE_L_ADRESSE: Record<string, string> = {
+  "local-commercial": "Local commercial",
+  "retail-park": "Local commercial",
+  entrepot: "Entrepôt ou local d’activité",
+  bureaux: "Bureaux",
 };
 /** Les pièces d'une vente de murs, à la place de l'état locatif d'un immeuble. */
 const ELEMENTS_MURS = [
@@ -106,6 +106,7 @@ type Phase = "saisie" | "complement" | "fin";
 
 export function EstimationForm({
   formulaire,
+  typeInitial,
   dansLeCompte = false,
   initial,
   refContact,
@@ -116,6 +117,8 @@ export function EstimationForm({
   formulaire: "vendre" | "estimer";
   /** Section des murs commerciaux : type de bien, libellés du local, pas d'état locatif. */
   murs?: boolean;
+  /** Murs : le type déjà choisi par la page (`local-commercial`, `retail-park`, `entrepot`, `bureaux`). */
+  typeInitial?: string;
   /** La phrase sous le titre du formulaire, quand la page en veut une autre (pages des annonces, lot 140). */
   chapeau?: ReactNode;
   /** Libellé du bouton d'envoi quand la page en veut un autre (page Paris : « Estimer mon immeuble »). */
@@ -132,15 +135,14 @@ export function EstimationForm({
   const [phase, setPhase] = useState<Phase>("saisie");
   const [d, setD] = useState<Data>(() => ({ ...VIDE, ...initial }));
   const [indicatif, setIndicatif] = useState("33");
-  const [typeMurs, setTypeMurs] = useState("");
-  const [emplacement, setEmplacement] = useState("");
-  const [portee, setPortee] = useState("");
+  const [typeMurs, setTypeMurs] = useState(() => (typeInitial && TYPE_DE_L_ADRESSE[typeInitial]) || "");
+  const [lotsMurs, setLotsMurs] = useState("1");
   const [locataire, setLocataire] = useState("");
   const [bail, setBail] = useState("");
   useEffect(() => {
     if (!murs) return;
     const t = TYPE_DE_L_ADRESSE[new URLSearchParams(window.location.search).get("type") ?? ""];
-    if (t) { setTypeMurs(t.type); setEmplacement(t.emplacement ?? ""); }
+    if (t) setTypeMurs(t);
   }, [murs]);
   const [adresse, setAdresse] = useState<EtatAdresse>({ saisie: "", choisie: false, manuel: false });
   const [erreurs, setErreurs] = useState<Record<string, string>>({});
@@ -252,12 +254,12 @@ export function EstimationForm({
     // « +41 6 30 76 83 81 » ailleurs. L'indicatif est donc toujours lisible.
     o.telephone = lireTelephone(indicatif, donnees.telephone).affiche;
     if (murs && typeMurs) {
-      o[LOT_DU_TYPE[typeMurs]] = 1;
-      const precision = typeMurs === "Local commercial" ? emplacement : typeMurs === "Bureaux" ? portee : "";
+      const lots = Math.max(1, Number(lotsMurs) || 1);
+      o[LOT_DU_TYPE[typeMurs]] = lots;
       o.message = [
-        ["Murs commerciaux", typeMurs, precision].filter(Boolean).join(" · "),
+        ["Murs commerciaux", typeMurs, lots > 1 ? `${lots} lots à cette adresse` : ""].filter(Boolean).join(" · "),
         locataire && `Locataire : ${locataire}`,
-        typeMurs === "Bureaux" && bail && `Bail : ${bail}`,
+        locataire !== LIBRE && bail && `Bail : ${bail}`,
         donnees.message.trim(),
       ].filter(Boolean).join("\n");
       o.murs = typeMurs;
@@ -316,7 +318,7 @@ export function EstimationForm({
       // principale des annonces sur Paris que les immeubles parisiens. Aucune donnée personnelle.
       const dept = d.codePostal.trim().slice(0, 2);
       const zone = dept === "75" ? "paris" : (DEPTS_IDF as readonly string[]).includes(dept) ? "idf" : "autre";
-      w.dataLayer?.push({ event: "form_submit_estimation", formulaire, page: window.location.pathname, zone, ...(murs ? { section: "murs", type: typeMurs, ...(emplacement && typeMurs === "Local commercial" ? { emplacement } : {}) } : {}) });
+      w.dataLayer?.push({ event: "form_submit_estimation", formulaire, page: window.location.pathname, zone, ...(murs ? { section: "murs", type: typeMurs } : {}) });
     }
 
     setPhase(ok ? "complement" : "fin");
@@ -381,11 +383,13 @@ export function EstimationForm({
               <Choix label="Type de bien" options={[...TYPES_MURS]} valeur={typeMurs}
                 onChange={(v) => { setTypeMurs(v); setErreurs((p) => ({ ...p, typeMurs: "" })); }} />
               {erreurs.typeMurs && <p className="field--full err" role="alert">{erreurs.typeMurs}</p>}
-              {typeMurs === "Local commercial" && (
-                <Choix label="Où se trouve le local ?" options={EMPLACEMENTS} valeur={emplacement} onChange={setEmplacement} />
-              )}
               {typeMurs === "Bureaux" && (
-                <Choix label="Vous vendez" options={PORTEES_BUREAUX} valeur={portee} onChange={setPortee} />
+                <p className="field--full form-avert" role="note">
+                  Nous vendons surtout des immeubles de bureaux à Paris, et ailleurs des bureaux loués à
+                  une grande société, de préférence sur un bail ferme. Si les vôtres n’entrent pas dans ce
+                  cadre, vous pouvez nous les présenter quand même : nous regarderons votre demande, sans
+                  pouvoir promettre de la prendre.
+                </p>
               )}
             </>)}
             {identiteCachee ? (
@@ -459,18 +463,26 @@ export function EstimationForm({
             </fieldset>}
 
             <Champ id={`${uid}-surface`} label={murs ? "Surface (m²)" : "Surface habitable (m²)"} err={erreurs.surface}
-              hint={murs ? "Surface totale du local, réserves et sous-sol compris" : "Tous lots confondus"}>
+              hint={murs ? "Tous lots, réserves et sous-sol compris" : "Tous lots confondus"}>
               <input id={`${uid}-surface`} value={d.surface} onChange={(e) => set("surface", e.target.value)}
                 placeholder="Ex. : 420" inputMode="numeric" aria-invalid={!!erreurs.surface} />
             </Champ>
             <Champ id={`${uid}-loyer`} label="Loyer annuel HC (€)" err={erreurs.loyerAnnuel}
-              hint={murs ? "Hors charges et hors taxes. 0 si le local est libre" : "Tous lots, hors charges, encaissé sur un an"}>
+              hint={murs ? "Tous lots, hors charges et hors taxes. 0 si libre" : "Tous lots, hors charges, encaissé sur un an"}>
               <input id={`${uid}-loyer`} value={d.loyerAnnuel} onChange={(e) => set("loyerAnnuel", e.target.value)}
                 placeholder="Ex. : 180 000" inputMode="numeric" aria-invalid={!!erreurs.loyerAnnuel} />
             </Champ>
 
+            {murs && (
+              <fieldset className="field field--full lots lots--murs">
+                <legend>Lots concernés à cette adresse</legend>
+                <div className="lots__grille">
+                  <Lot id={`${uid}-lm`} label="Nombre de lots" valeur={lotsMurs} onChange={setLotsMurs} minimum={1} quoi="Un lot" />
+                </div>
+              </fieldset>
+            )}
             {murs && <Choix label="Le locataire" options={LOCATAIRES} valeur={locataire} onChange={setLocataire} />}
-            {murs && typeMurs === "Bureaux" && <Choix label="Le bail" options={BAUX_BUREAUX} valeur={bail} onChange={setBail} />}
+            {murs && locataire !== LIBRE && <Choix label="Le bail" options={BAUX} valeur={bail} onChange={setBail} />}
             <Choix label="Travaux à prévoir" options={TRAVAUX} valeur={d.travaux} onChange={(v) => set("travaux", v)} />
             <Choix label="Je veux vendre" options={ECHEANCES} valeur={d.echeance} onChange={(v) => set("echeance", v)} />
           </div>
@@ -514,11 +526,16 @@ function Champ({ id, label, hint, err, full, children }: {
  * l'autre à droite de la case (retour #276, puis MAV, 05/11/2026 : « une flèche
  * haut et bas à droite dans la case »).
  */
-function Lot({ id, label, valeur, onChange }: {
+function Lot({ id, label, valeur, onChange, minimum = 0, quoi }: {
   id: string; label: string; valeur: string; onChange: (v: string) => void;
+  /** Murs : au moins un lot. */
+  minimum?: number;
+  /** Ce que comptent les flèches pour un lecteur d'écran (« Un lot de plus »). */
+  quoi?: string;
 }) {
   const n = Number(valeur) || 0;
-  const pas = (k: number) => onChange(String(Math.max(0, Math.min(999, n + k))));
+  const pas = (k: number) => onChange(String(Math.max(minimum, Math.min(999, n + k))));
+  const plus = quoi ?? `Un lot ${label.toLowerCase()}`;
   const fleche = (d: string) => (
     <svg viewBox="0 0 12 8" width="11" height="8" aria-hidden="true"><path d={d} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
   );
@@ -531,9 +548,9 @@ function Lot({ id, label, valeur, onChange }: {
           inputMode="numeric" placeholder="0" />
         <span className="lot__fleches">
           <button type="button" className="lot__fleche" onClick={() => pas(1)} tabIndex={-1}
-            aria-label={`Un lot ${label.toLowerCase()} de plus`}>{fleche("M1.5 6.5 6 2l4.5 4.5")}</button>
-          <button type="button" className="lot__fleche" onClick={() => pas(-1)} disabled={n <= 0} tabIndex={-1}
-            aria-label={`Un lot ${label.toLowerCase()} de moins`}>{fleche("M1.5 1.5 6 6l4.5-4.5")}</button>
+            aria-label={`${plus} de plus`}>{fleche("M1.5 6.5 6 2l4.5 4.5")}</button>
+          <button type="button" className="lot__fleche" onClick={() => pas(-1)} disabled={n <= minimum} tabIndex={-1}
+            aria-label={`${plus} de moins`}>{fleche("M1.5 1.5 6 6l4.5-4.5")}</button>
         </span>
       </div>
     </div>
@@ -982,12 +999,16 @@ function Fin({ titre, stocke, verdict, d, dansLeCompte, cible, ouvrir, murs = fa
   return (
     <>
       <div className="form-shell outcome fin">
-        <h3 ref={titre} tabIndex={-1}>C’est noté. Un agent vous appelle sous 48&nbsp;h.</h3>
-        {bureauxHorsParis && (
+        {bureauxHorsParis ? (<>
+          {/* MAV, 01/12/2026 : pas de promesse d'appel pour des bureaux hors de Paris. */}
+          <h3 ref={titre} tabIndex={-1}>C’est noté. Nous étudions votre demande.</h3>
           <p>
-            Hors de Paris, nous vendons les immeubles de bureaux loués à une grande société sur un bail
-            ferme. Votre agent vous dira si le vôtre s’y prête.
+            Hors de Paris, nous ne vendons en général les immeubles de bureaux que s’ils sont loués à
+            une grande société sur un bail ferme. Nous allons donc étudier votre demande en interne
+            avant de revenir vers vous.
           </p>
+        </>) : (
+          <h3 ref={titre} tabIndex={-1}>C’est noté. Un agent vous appelle sous 48&nbsp;h.</h3>
         )}
         <div className="pieces-attendues">
           <p className="pieces-attendues__intro">

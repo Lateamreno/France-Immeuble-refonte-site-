@@ -131,7 +131,7 @@ export const NAV_MURS: readonly LienNav[] = [
       { href: "/murs-commerciaux/local-commercial/", label: "Vendre un local commercial" },
       { href: "/murs-commerciaux/retail-park/", label: "Vendre un local en retail park" },
       { href: "/murs-commerciaux/entrepot/", label: "Vendre un entrepôt" },
-      { href: "/murs-commerciaux/bureaux-paris/", label: "Vendre un immeuble de bureaux" },
+      { href: "/murs-commerciaux/immeuble-de-bureaux/", label: "Vendre un immeuble de bureaux" },
       { href: "/vendre-un-immeuble/", label: "Vendre un immeuble", separe: "Côté immeubles" },
     ],
   },
@@ -140,10 +140,10 @@ export const NAV_MURS: readonly LienNav[] = [
     label: "Estimer",
     lien: true,
     enfants: [
-      { href: "/murs-commerciaux/estimation/?type=local-commercial#estimer", label: "Estimer un local commercial" },
-      { href: "/murs-commerciaux/estimation/?type=retail-park#estimer", label: "Estimer un local en retail park" },
-      { href: "/murs-commerciaux/estimation/?type=entrepot#estimer", label: "Estimer un entrepôt" },
-      { href: "/murs-commerciaux/estimation/?type=bureaux#estimer", label: "Estimer un immeuble de bureaux" },
+      // MAV, 01/12/2026 : une page par type ; le retail park n'en a pas, sa page Vendre porte la requête.
+      { href: "/murs-commerciaux/estimation/local-commercial/", label: "Estimer un local commercial" },
+      { href: "/murs-commerciaux/estimation/entrepot/", label: "Estimer un entrepôt" },
+      { href: "/murs-commerciaux/estimation/immeuble-de-bureaux/", label: "Estimer un immeuble de bureaux" },
       { href: "/estimer-un-immeuble/", label: "Estimer un immeuble", separe: "Côté immeubles" },
     ],
   },
@@ -165,10 +165,6 @@ export const NAV_MURS: readonly LienNav[] = [
 
 /** Les pages de la section qui ne sont pas encore écrites : une page d'attente, hors index. */
 export const MURS_A_VENIR: Record<string, { titre: string; accent: string; texte: string }> = {
-  "local-commercial": { titre: "Vendre un local commercial", accent: "local commercial", texte: "Boutique, restaurant ou agence en pied d’immeuble." },
-  entrepot: { titre: "Vendre un entrepôt", accent: "entrepôt", texte: "Entrepôt, atelier ou local d’activité." },
-  "retail-park": { titre: "Vendre un local en retail park", accent: "retail park", texte: "Un local ou plusieurs, dans un ensemble de moyennes surfaces, loué de préférence à une grande enseigne." },
-  "bureaux-paris": { titre: "Vendre un immeuble de bureaux à Paris", accent: "immeuble de bureaux", texte: "Immeuble entier à Paris, à garder en bureaux ou à transformer en hôtel ou en logements." },
   "biens-vendus": { titre: "Nos murs commerciaux vendus", accent: "vendus", texte: "Nos ventes de murs commerciaux et de locaux d’activité." },
   "biens-a-vendre": { titre: "Nos murs commerciaux à vendre", accent: "à vendre", texte: "Les murs commerciaux que nous vendons en ce moment." },
   acheter: { titre: "Acheter des murs commerciaux", accent: "murs commerciaux", texte: "Déposez votre recherche de murs commerciaux." },
@@ -199,4 +195,4 @@ export const PAGES_ANNONCES = [
 ] as const;
 export const formulaireSurPlace = (chemin: string) =>
   chemin === "/vendre-un-immeuble/paris/" || PAGES_ANNONCES.some((p) => chemin.startsWith(p)) ||
-  chemin === MURS || chemin === "/murs-commerciaux/estimation/";
+  (estMurs(chemin) && !Object.keys(MURS_A_VENIR).some((p) => chemin.startsWith(`${MURS}${p}/`)));

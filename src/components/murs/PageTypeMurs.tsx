@@ -1,0 +1,79 @@
+import type { ReactNode } from "react";
+import { Eyebrow } from "@/components/Eyebrow";
+import { Reveal } from "@/components/Reveal";
+import { SectionFaq, type QR } from "@/components/SectionFaq";
+import { BoutonFixeMobile } from "@/components/BoutonFixeMobile";
+import { CarteMurs, HeroMurs, PICTOS_MURS, SectionEstimationMurs, SectionVenteMurs, estUneVenteDeMurs } from "./communs";
+import { ventes as lesVentes } from "@/lib/biens";
+import { chiffres as lesChiffres } from "@/lib/chiffres";
+
+/**
+ * Gabarit des pages filles des murs commerciaux (MAV, 01/12/2026 : « Tu peux construire les pages je
+ * modifierai au besoin »). Un même ordre pour être simple à lire, un contenu propre à chaque page
+ * (`src/lib/murs-pages.tsx`) : Google ne doit pas y voir des pages copiées. Hors index tant que MAV
+ * n'a pas ouvert la section.
+ */
+export type CarteDef = { picto: keyof typeof PICTOS_MURS; titre: string; texte: ReactNode };
+export type SectionDef = {
+  surtitre: string;
+  titre: ReactNode;
+  lead?: ReactNode;
+  cartes: CarteDef[];
+  colonnes: 2 | 3 | 4;
+  /** Une phrase sous les cartes : un avertissement, une précision. */
+  note?: ReactNode;
+};
+export type PageMursDef = {
+  metaTitre: string;
+  metaDesc: string;
+  surtitre: string;
+  h1: ReactNode;
+  lead: ReactNode;
+  /** Le type déjà choisi dans le formulaire. */
+  type: string;
+  sections: SectionDef[];
+  /** Pages Vendre : « Comment nous vendons », avec nos ventes de murs. */
+  vente?: { titre: ReactNode; texte: string };
+  formTitre: ReactNode;
+  formTexte: string;
+  faqTitre: ReactNode;
+  faq: QR[];
+};
+
+const FONDS = ["section--noir-2", "section--creme", "section--noir-2", "section--creme"];
+
+export async function PageTypeMurs({ p }: { p: PageMursDef }) {
+  const [toutes, ch] = await Promise.all([p.vente ? lesVentes() : Promise.resolve([]), lesChiffres()]);
+  const ventesMurs = toutes.filter(estUneVenteDeMurs).slice(0, 3);
+  return (
+    <>
+      <HeroMurs surtitre={p.surtitre} chiffres={ch} lead={p.lead}>{p.h1}</HeroMurs>
+
+      {p.sections.map((s, i) => (
+        <section key={i} className={`section ${FONDS[i % FONDS.length]}`}>
+          <div className="container">
+            <Reveal className="section__head tete-2col">
+              <Eyebrow>{s.surtitre}</Eyebrow>
+              <h2>{s.titre}</h2>
+              {s.lead && <p className="lead">{s.lead}</p>}
+            </Reveal>
+            <div className={`grid grid--${s.colonnes} grid--ligne-mob`}>
+              {s.cartes.map((c) => (
+                <CarteMurs key={c.titre} picto={PICTOS_MURS[c.picto]} titre={c.titre}>{c.texte}</CarteMurs>
+              ))}
+            </div>
+            {s.note && <p className="murs-note">{s.note}</p>}
+          </div>
+        </section>
+      ))}
+
+      {p.vente && <SectionVenteMurs ventes={ventesMurs} titre={p.vente.titre} texte={p.vente.texte} />}
+
+      <SectionEstimationMurs titre={p.formTitre} texte={p.formTexte} typeInitial={p.type} />
+
+      <SectionFaq items={p.faq} titre={p.faqTitre} />
+
+      <BoutonFixeMobile href="#estimer" libelle="Estimer mes murs" cible="estimer" />
+    </>
+  );
+}

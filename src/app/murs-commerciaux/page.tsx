@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import { Eyebrow } from "@/components/Eyebrow";
-import { Button } from "@/components/Button";
 import { Reveal } from "@/components/Reveal";
-import { CarteVente } from "@/components/CarteVente";
-import { LigneDefilante } from "@/components/LigneDefilante";
 import { SectionFaq, type QR } from "@/components/SectionFaq";
 import { BoutonFixeMobile } from "@/components/BoutonFixeMobile";
-import { CarteMurs, HeroMurs, PICTOS_MURS, SectionEstimationMurs, estUneVenteDeMurs } from "@/components/murs/communs";
+import { CarteMurs, HeroMurs, PICTOS_MURS, SectionEstimationMurs, SectionVenteMurs, estUneVenteDeMurs } from "@/components/murs/communs";
 import { ventes as lesVentes } from "@/lib/biens";
 import { chiffres as lesChiffres } from "@/lib/chiffres";
 
@@ -88,7 +85,7 @@ export default async function MursCommerciaux() {
               acheteurs.
             </CarteMurs>
             <CarteMurs picto={PICTOS_MURS.bureaux} titre="Immeuble de bureaux"
-              lien={{ href: "/murs-commerciaux/bureaux-paris/", libelle: "Vendre un immeuble de bureaux" }}>
+              lien={{ href: "/murs-commerciaux/immeuble-de-bureaux/", libelle: "Vendre un immeuble de bureaux" }}>
               Entier à Paris, ou à transformer en hôtel ou en logements. Ailleurs, loué à une grande
               société sur un bail ferme.
             </CarteMurs>
@@ -126,31 +123,11 @@ export default async function MursCommerciaux() {
         </div>
       </section>
 
-      <section className="section section--noir paris-ventes-sec region-sec--noir">
-        <div className="container">
-          <Reveal className="section__head tete-2col">
-            <Eyebrow>Comment nous vendons</Eyebrow>
-            <h2>Vendus <span className="accent">sans annonce</span>, à des investisseurs</h2>
-            <p className="lead">
-              Votre local n’est pas mis en ligne. Nous l’envoyons aux acheteurs dont la recherche
-              correspond, avec un dossier complet : bail, loyers, taxe foncière, diagnostics. Votre
-              locataire n’apprend pas la vente par une annonce.
-            </p>
-          </Reveal>
-          {ventesMurs.length > 0 && (
-            <LigneDefilante marches className="paris-ventes-ligne">
-              {ventesMurs.map((v) => (
-                <article key={v.id} className="vente">
-                  <CarteVente v={v} />
-                </article>
-              ))}
-            </LigneDefilante>
-          )}
-          <div className="btn-row" style={{ marginTop: "var(--space-m)" }}>
-            <Button href="/murs-commerciaux/biens-vendus/" variant="outline">Voir nos murs vendus</Button>
-          </div>
-        </div>
-      </section>
+      <SectionVenteMurs
+        ventes={ventesMurs}
+        titre={<>Vendus <span className="accent">sans annonce</span>, à des investisseurs</>}
+        texte="Votre local n’est pas mis en ligne. Nous l’envoyons aux acheteurs dont la recherche correspond, avec un dossier complet : bail, loyers, taxe foncière, diagnostics. Votre locataire n’apprend pas la vente par une annonce."
+      />
 
       <SectionEstimationMurs
         titre={<>Obtenez votre <span className="accent">estimation gratuite</span></>}

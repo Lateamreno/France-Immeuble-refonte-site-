@@ -6275,14 +6275,24 @@ section.lex-groupe[id]{scroll-margin-top:12px;}
    Le logo, un filet or et « COMMERCES » ; au téléphone « MURS COMMERCIAUX » sous le logo.
    Menu du téléphone en accordéon, pour les murs seulement : celui des immeubles déplie tout (#214). */
 .brand--murs{display:flex;align-items:center;gap:12px;}
+/* Deux liens (MAV, 01/12/2026) : le logo vers les immeubles, « Commerces » vers l'accueil des murs. */
+.brand__logo{display:inline-flex;align-items:center;color:inherit;}
 .brand__filet{width:1px;align-self:stretch;margin-block:2px;background:var(--color-bronze);}
-.brand__section{font-family:var(--font-mono-site);font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--color-bronze);font-weight:500;}
+.brand__section{display:inline-flex;align-items:center;font-family:var(--font-mono-site);font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--color-bronze);font-weight:500;}
+.brand__section:hover{color:var(--color-bronze-clair-2);}
 .brand__section-mob{display:none;}
 @media (max-width:600px){
   .brand--murs{flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;}
   .brand--murs svg{height:22px;}
-  .brand--murs .brand__filet,.brand--murs .brand__section{display:none;}
-  .brand__section-mob{display:block;white-space:nowrap;font-family:var(--font-mono-site);font-size:.52rem;letter-spacing:.11em;text-transform:uppercase;color:var(--color-bronze);}
+  .brand--murs .brand__filet,.brand--murs .brand__section-ordi{display:none;}
+  .brand__section-mob{display:block;white-space:nowrap;font-size:.52rem;letter-spacing:.11em;}
+  /* Une cible de doigt assez haute pour chacun des deux liens, sans changer le dessin. */
+  .brand--murs .brand__logo,.brand--murs .brand__section{min-height:22px;}
+}
+/* Le bouton du menu ouvert au téléphone (MAV, 01/12/2026 : « beaucoup trop fin en hauteur ») :
+   la taille d'un vrai bouton du site, sur toute la largeur du tiroir. */
+@media (max-width:980px){
+  .nav > .btn{justify-content:center;align-self:stretch;padding:16px 28px;font-size:1rem;line-height:1.25;min-height:54px;margin-top:var(--space-m);}
 }
 .nav-sep{display:block;margin:6px 0 2px;padding:8px 14px 2px;border-top:1px solid var(--color-ligne);font-family:var(--font-mono-site);font-size:.66rem;letter-spacing:.15em;text-transform:uppercase;color:var(--color-gris);}
 .site-header--murs .header-cta .btn{white-space:nowrap;}
@@ -6333,3 +6343,8 @@ section.lex-groupe[id]{scroll-margin-top:12px;}
 .prose .barometre tr.barometre__provisoire .barometre__sous{overflow-wrap:normal;word-break:normal;}
 /* Murs, quatre cartes (MAV, 24/11/2026) : un titre ne se coupe pas au milieu d'un mot. */
 .murs-carte h3{hyphens:manual;overflow-wrap:normal;}
+/* Murs, formulaire (MAV, 01/12/2026) : l'avertissement des bureaux, et le nombre de lots à l'adresse. */
+.form-avert{margin:0;padding:10px 0 10px 14px;border-left:2px solid var(--color-bronze);font-size:.88rem;line-height:1.5;color:var(--color-bronze-clair);}
+.lots--murs .lots__grille{grid-template-columns:minmax(0,220px);}
+.murs-note{max-width:70ch;margin:var(--space-m) auto 0;padding-left:14px;border-left:2px solid var(--color-bronze);font-size:.92rem;line-height:1.55;}
+.section--creme .murs-note{border-left-color:var(--color-bronze-profond);}
