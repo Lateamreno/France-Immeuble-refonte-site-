@@ -53,7 +53,7 @@ export const PAGES_VENDRE_MURS: Record<string, PageMursDef> = {
       },
       {
         surtitre: "Le droit de préférence du locataire",
-        titre: <>Votre locataire peut acheter : <span className="accent">nous nous en servons</span></>,
+        titre: <>Le droit de préférence, <span className="accent">un atout pour négocier</span></>,
         lead: "Quand vous vendez le local seul, votre locataire commerçant doit recevoir l’offre en premier, au prix et aux conditions de la vente. Il a un mois pour répondre.",
         colonnes: 3,
         cartes: [

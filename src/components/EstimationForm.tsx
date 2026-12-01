@@ -462,6 +462,12 @@ export function EstimationForm({
               </div>
             </fieldset>}
 
+            {/* MAV, 01/12/2026 : même en retail park, plusieurs lots peuvent être concernés à la même adresse. */}
+            {murs && (
+              <div className="field field--full lots--murs">
+                <Lot id={`${uid}-lm`} label="Lots concernés à cette adresse" valeur={lotsMurs} onChange={setLotsMurs} minimum={1} quoi="Un lot" />
+              </div>
+            )}
             <Champ id={`${uid}-surface`} label={murs ? "Surface (m²)" : "Surface habitable (m²)"} err={erreurs.surface}
               hint={murs ? "Tous lots, réserves et sous-sol compris" : "Tous lots confondus"}>
               <input id={`${uid}-surface`} value={d.surface} onChange={(e) => set("surface", e.target.value)}
@@ -473,14 +479,6 @@ export function EstimationForm({
                 placeholder="Ex. : 180 000" inputMode="numeric" aria-invalid={!!erreurs.loyerAnnuel} />
             </Champ>
 
-            {murs && (
-              <fieldset className="field field--full lots lots--murs">
-                <legend>Lots concernés à cette adresse</legend>
-                <div className="lots__grille">
-                  <Lot id={`${uid}-lm`} label="Nombre de lots" valeur={lotsMurs} onChange={setLotsMurs} minimum={1} quoi="Un lot" />
-                </div>
-              </fieldset>
-            )}
             {murs && <Choix label="Le locataire" options={LOCATAIRES} valeur={locataire} onChange={setLocataire} />}
             {murs && locataire !== LIBRE && <Choix label="Le bail" options={BAUX} valeur={bail} onChange={setBail} />}
             <Choix label="Travaux à prévoir" options={TRAVAUX} valeur={d.travaux} onChange={(v) => set("travaux", v)} />
@@ -1012,7 +1010,9 @@ function Fin({ titre, stocke, verdict, d, dansLeCompte, cible, ouvrir, murs = fa
         )}
         <div className="pieces-attendues">
           <p className="pieces-attendues__intro">
-            Pour préparer l’entretien avec votre agent, voici les éléments dont nous aurons besoin&nbsp;:
+            {bureauxHorsParis
+              ? <>Si nous prenons votre dossier, voici les éléments dont nous aurons besoin&nbsp;:</>
+              : <>Pour préparer l’entretien avec votre agent, voici les éléments dont nous aurons besoin&nbsp;:</>}
           </p>
           <ul>
             {(murs ? ELEMENTS_MURS : ELEMENTS_ATTENDUS).map((e) => <li key={e}>{e}</li>)}
