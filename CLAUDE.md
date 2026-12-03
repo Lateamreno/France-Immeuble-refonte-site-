@@ -1137,8 +1137,13 @@ ne voit que ses lignes. Toujours du dépôt, jamais de la lecture.
   off-market sans chiffre (`CarteOffMarket murs`). **Acheter** `/murs-commerciaux/acheter/` : quatre types, comment ça
   marche, ligne des murs à vendre, dépôt de recherche avec Commerce, Bureau et Logistique cochés (`destinations` de
   `RechercheForm`, `MURS_DESTINATIONS`). Retail park : pas de page Estimer (MAV ok) ; aucune enseigne citée (MAV ok).
-  **Photos** : une par type, libres **sans crédit à afficher** (MAV : « ça fait pas sérieux ») ; la boulangerie
-  CC BY-SA reste tant qu'aucune remplaçante n'est trouvée (Wikimedia et Openverse refusaient les requêtes, 429). Pas
+  **Photos** : une par type, libres **sans crédit à afficher** (MAV : « ça fait pas sérieux ») ; depuis le
+  03/12/2026, cinq photos Unsplash et Pexels (`PHOTOS_MURS` de `src/components/murs/communs.tsx`, `public/media/murs/`,
+  prop `photo` de `HeroMurs`) : page mère, local commercial, retail park, entrepôt, bureaux ; Acheter, Nos biens et
+  Estimer prennent celle de la page mère. Trouvées par les API officielles avec les clés du compte (rangées en
+  « sensible » dans Vercel, illisibles ailleurs que sur le serveur) : adresse temporaire `/api/photos-temp/` sur
+  l'aperçu seulement, retirée au commit suivant (MAV : « option 2 »). Les pages publiques d'Unsplash et de Pexels
+  refusent les robots : ne pas tenter de passer leur protection. Boulangerie CC BY-SA et crédit retirés. Pas
   dans Google tant que les textes ne sont pas relus par MAV dans l'aperçu. **Audit SEO** (01/12/2026, Search Console,
   autocomplétion, concurrents ; aucun volume public) : bureaux = seule demande mesurée (« vendre un immeuble de
   bureaux », position 8,2) ; Estimer des bureaux se cherche « valorisation » ; local commercial « loué / occupé » ;
