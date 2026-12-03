@@ -17,19 +17,25 @@ import type { Vente } from "@/lib/biens";
  * pages hors index, hors sitemap, en attente de l'accord de MAV pour la production.
  */
 
-/** Photo du haut retenue pour avancer (MAV, 23/11/2026 : « pour l'instant A ») : licence CC BY-SA 3.0, crédit obligatoire. */
-export const PHOTO_MURS = {
-  src: "/media/murs/boulangerie-alesia.webp",
-  alt: "Boulangerie au rez-de-chaussée d’un immeuble parisien en pierre, à l’angle de deux rues",
-  position: "50% 60%",
-  credit: (
-    <>
-      Photo : It’s Judith,{" "}
-      <a href="https://commons.wikimedia.org/wiki/File:Fa%C3%A7ade_Boulangerie_Rue_d%27Al%C3%A9sia.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>,{" "}
-      <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 3.0</a>
-    </>
-  ),
+/**
+ * Photo du haut de chaque page (MAV, 01/12/2026 : une photo par type, libre et sans crédit à
+ * afficher, « ça fait pas sérieux »). Licences Unsplash et Pexels : usage commercial libre, sans
+ * mention. Choisies sans marque connue en vitrine, téléchargées par les API officielles avec le
+ * compte de l'agence (03/12/2026), dans `public/media/murs/` :
+ *   mere              Pexels 40076593 (Bingqian Li), rez-de-chaussée commerçant d'une rue de Paris
+ *   local-commercial  Unsplash pn3W8W2LfC4 (Camille Brodard), boutique d'angle rue des Martyrs
+ *   retail-park       Pexels 16140813 (Dextar Studio), cellules commerciales neuves, vitrines vides
+ *   entrepot          Pexels 36006588 (Peter Xie), entrepôt logistique, portes fermées
+ *   bureaux           Unsplash zM4_vC_9qvI (Howard Walsh), immeuble haussmannien en pierre
+ */
+export const PHOTOS_MURS = {
+  mere: { src: "/media/murs/murs-mere.webp", alt: "Immeuble parisien en pierre avec ses commerces au rez-de-chaussée" },
+  "local-commercial": { src: "/media/murs/murs-local-commercial.webp", alt: "Boutique à l’angle d’une rue pavée de Paris, devanture vert sombre" },
+  "retail-park": { src: "/media/murs/murs-retail-park.webp", alt: "Cellules commerciales neuves en verre et métal autour d’une place" },
+  entrepot: { src: "/media/murs/murs-entrepot.webp", alt: "Façade d’un grand entrepôt logistique, portes fermées" },
+  bureaux: { src: "/media/murs/murs-bureaux.webp", alt: "Façade en pierre d’un immeuble haussmannien à Paris" },
 };
+export type PhotoMurs = keyof typeof PHOTOS_MURS;
 
 const trace = (chemin: ReactNode) => (
   <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" strokeWidth="1.6"
@@ -67,14 +73,15 @@ export function CarteMurs({ picto, titre, children, lien }: {
   );
 }
 
-/** Hero des pages de la section : la photo du haut et son crédit. */
-export function HeroMurs({ surtitre, children, lead, chiffres, bouton = { href: "#estimer", libelle: "Estimer mes murs" } }: {
+/** Hero des pages de la section, avec la photo de son type. */
+export function HeroMurs({ surtitre, children, lead, chiffres, photo = "mere", bouton = { href: "#estimer", libelle: "Estimer mes murs" } }: {
   surtitre: string; children: ReactNode; lead: ReactNode; chiffres: Chiffres;
+  photo?: PhotoMurs;
   /** Acheter, Murs à vendre : le bouton mène au dépôt de recherche. */
   bouton?: { href: string; libelle: string };
 }) {
   return (
-    <HeroMedia image={PHOTO_MURS.src} alt={PHOTO_MURS.alt} className="hero-murs" credit={PHOTO_MURS.credit}>
+    <HeroMedia image={PHOTOS_MURS[photo].src} alt={PHOTOS_MURS[photo].alt} className="hero-murs">
       <>
         <Eyebrow>{surtitre}</Eyebrow>
         <h1>{children}</h1>

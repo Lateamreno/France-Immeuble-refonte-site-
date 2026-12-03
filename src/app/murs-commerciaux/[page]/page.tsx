@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { HeroMedia } from "@/components/HeroMedia";
 import { Eyebrow } from "@/components/Eyebrow";
 import { Button } from "@/components/Button";
-import { PHOTO_MURS } from "@/components/murs/communs";
+import { PHOTOS_MURS } from "@/components/murs/communs";
 import { PageTypeMurs } from "@/components/murs/PageTypeMurs";
 import { MURS_A_VENIR } from "@/lib/site";
 import { PAGES_VENDRE_MURS } from "@/lib/murs-pages";
@@ -33,7 +33,7 @@ export default async function PageMurs({ params }: { params: Promise<{ page: str
   if (!p) notFound();
   const [avant, apres] = p.titre.split(p.accent);
   return (
-    <HeroMedia image={PHOTO_MURS.src} alt={PHOTO_MURS.alt} className="hero-murs" credit={PHOTO_MURS.credit}>
+    <HeroMedia image={PHOTOS_MURS.mere.src} alt={PHOTOS_MURS.mere.alt} className="hero-murs">
       <>
         <Eyebrow>Murs commerciaux · page en préparation</Eyebrow>
         <h1>{avant}<span className="accent">{p.accent}</span>{apres}</h1>

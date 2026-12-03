@@ -3,7 +3,7 @@ import { Eyebrow } from "@/components/Eyebrow";
 import { Reveal } from "@/components/Reveal";
 import { SectionFaq, type QR } from "@/components/SectionFaq";
 import { BoutonFixeMobile } from "@/components/BoutonFixeMobile";
-import { CarteMurs, HeroMurs, PICTOS_MURS, SectionEstimationMurs, SectionVenteMurs, estUneVenteDeMurs } from "./communs";
+import { CarteMurs, HeroMurs, PICTOS_MURS, SectionEstimationMurs, SectionVenteMurs, estUneVenteDeMurs, type PhotoMurs } from "./communs";
 import { ventes as lesVentes } from "@/lib/biens";
 import { chiffres as lesChiffres } from "@/lib/chiffres";
 
@@ -47,7 +47,7 @@ export async function PageTypeMurs({ p }: { p: PageMursDef }) {
   const ventesMurs = toutes.filter(estUneVenteDeMurs).slice(0, 3);
   return (
     <>
-      <HeroMurs surtitre={p.surtitre} chiffres={ch} lead={p.lead}>{p.h1}</HeroMurs>
+      <HeroMurs surtitre={p.surtitre} chiffres={ch} lead={p.lead} photo={p.type as PhotoMurs}>{p.h1}</HeroMurs>
 
       {p.sections.map((s, i) => (
         <section key={i} className={`section ${FONDS[i % FONDS.length]}`}>
