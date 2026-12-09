@@ -1181,6 +1181,11 @@ ne voit que ses lignes. Toujours du dépôt, jamais de la lecture.
   intertitres et liens, title de l'accueil, page d'origine dans l'alerte ; IndexNow envoyé. Les quatre favoris en file :
   question au BO dans `docs/PROMPT-BO-FAVORIS-503.md` (le contrat du 31/10 disait « 503 tant que vous ne le lisez pas » ;
   aucun favori n'a jamais été accepté, les autres dépôts passent).
+- **Alerte « Bien concerné » pour les envois du compte, sur la branche** (MAV, 09/12/2026 : un « Prix proposé par un
+  propriétaire » arrivait sans dire de quel immeuble). `immeubleEnClair` de `src/lib/compte/immeubles.ts` (type, rue
+  sans numéro, ville, lots ; « Estimation en cours · … » avant le dépôt du BO) passe par `Contexte.immeuble` dans la
+  ligne « Bien concerné » de l'alerte : prix proposé, pièce déposée, rendez-vous et message liés à un immeuble. Rien de
+  plus au BO. En attente du go. Rapport : https://claude.ai/artifact/Mg3BPTigcQaLfxMnAZM9zt.
 - **Faux formulaires de robots** (MAV, 23/11/2026 : « je reçois des faux formulaires », puis « je veux pas que le
   formulaire devienne dur à remplir […] pas de code par email ») : **rien de visible pour le visiteur**, ni code, ni
   case à cocher, ni question. Trois couches (`src/lib/anti-robots.ts`, `src/components/antiRobots.tsx`) : champ piège
