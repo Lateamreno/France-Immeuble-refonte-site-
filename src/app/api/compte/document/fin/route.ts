@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import { deposerLead } from "@/lib/leads";
 import { fusionnerSaisie, saisieDuCompte } from "@/lib/compte/saisies";
-import { immeubleDuCompte } from "@/lib/compte/donnees";
+import { donneesCompte, immeubleDuCompte } from "@/lib/compte/donnees";
+import { immeubleEnClair } from "@/lib/compte/immeubles";
 import { contenuConforme, contenuSuspect, controlerAnnonce, estCategorie } from "@/lib/compte/pieces";
 import { deposerObjet, effacerObjets, extension, FORMATS, lireObjet, nomDeFichier, TAILLE_MAX } from "@/lib/compte/stockage";
 import { exigerCompte, lireJson, refus, texte, UUID, contexteDe } from "@/lib/compte/requete";
@@ -85,7 +86,7 @@ export async function POST(req: Request) {
   const immeuble = sorte === "estimation" ? { refEstimation: bien } : { bien };
   const issue = await deposerLead(
     { type: "document", ref: depot, compte, ...immeuble, categorie, chemin, nom },
-    { refusDefinitif: true, contexte: contexteDe(s.utilisateur) },
+    { refusDefinitif: true, contexte: { ...contexteDe(s.utilisateur), immeuble: immeubleEnClair(await donneesCompte(s.jeton), bien) } },
   );
   if (issue === "refuse") {
     await effacerObjets([chemin]);

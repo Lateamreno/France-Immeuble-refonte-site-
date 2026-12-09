@@ -28,7 +28,11 @@ type Lead = Record<string, unknown>;
  * Referer (MAV, 30/11/2026 : « tu peux voir de quelle page il venait »). Elle n'est écrite que dans
  * l'alerte de l'agence : rien de plus ne part au BO.
  */
-export type Contexte = { email?: string; prenom?: string; nom?: string; telephone?: string; page?: string };
+export type Contexte = {
+  email?: string; prenom?: string; nom?: string; telephone?: string; page?: string;
+  /** L'immeuble du compte dont parle l'envoi, en clair : seulement dans l'alerte. */
+  immeuble?: string;
+};
 
 /**
  * Ce qui accompagne une alerte sans partir au BO : l'agent attitré en copie
@@ -335,6 +339,7 @@ export async function alerter(lead: Lead, issue: Issue, contexte: Contexte = {},
     email: texte(lead.email) || contexte.email,
     telephone: texte(lead.telephone) || contexte.telephone,
     pageOrigine: contexte.page,
+    bienTitre: texte(lead.bienTitre) || contexte.immeuble,
   };
   const { html, text } = corps(l, issue, options.historique);
   const repondreA = texte(l.email);

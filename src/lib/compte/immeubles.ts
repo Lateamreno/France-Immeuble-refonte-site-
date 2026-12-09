@@ -1,5 +1,6 @@
 import type { DonneesCompte, Saisie } from "./donnees";
 import type { Dossier } from "../dossier/modele";
+import { nomImmeuble } from "./vente";
 
 /**
  * Les immeubles que le client a fait estimer, avant que le BO ne les dépose
@@ -101,4 +102,22 @@ export function copieDepuisLead(b: Record<string, unknown>): CopieEstimation {
     c.echeance = t(b.echeance, 40);
   }
   return c;
+}
+
+/**
+ * L'immeuble dont parle un envoi du compte, en clair pour l'alerte de l'agence
+ * (MAV, 09/12/2026 : un « Prix proposé » arrivait sans dire de quel immeuble).
+ * « Immeuble de rapport · rue des Écoles, Taverny (95) · 8 lots ». Rue sans
+ * numéro, comme partout dans le compte. Rien ne part en plus au BO.
+ */
+export function immeubleEnClair(d: DonneesCompte, cle: unknown): string | undefined {
+  if (typeof cle !== "string" || !cle) return undefined;
+  const b = d.biens.find((x) => x.cle === cle);
+  if (b) {
+    const rue = copieDuBien(d, b)?.c.rue;
+    const lieu = [rue, b.commune || b.dept ? nomImmeuble(b) : null].filter(Boolean).join(", ");
+    return [b.type, lieu, b.lots ? `${b.lots} lots` : null].filter(Boolean).join(" · ") || undefined;
+  }
+  const e = demandesEnCours(d).find((x) => x.ref === cle);
+  return e ? `Estimation en cours · ${nomDemande(e.c)}` : undefined;
 }

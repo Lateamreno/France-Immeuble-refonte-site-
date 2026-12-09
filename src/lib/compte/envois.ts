@@ -1,4 +1,5 @@
 // Serveur uniquement.
+import { immeubleEnClair } from "./immeubles";
 import { after } from "next/server";
 import { deposerLead, type Issue } from "../leads";
 import type { OptionsAlerte } from "../notifications";
@@ -26,7 +27,7 @@ export async function envoyerDuCompte(
   // Une annonce sortie de la vente répond 422 au BO (contrat §14) : ce dépôt ne
   // passera jamais, il ne va pas en file. L'agence est prévenue quand même.
   const issue = await deposerLead(lead, {
-    contexte: contexteDe(s.utilisateur),
+    contexte: { ...contexteDe(s.utilisateur), immeuble: immeubleEnClair(d, champs.bien) },
     alerte: { copie, historique, regleRendezVous: type === "rendez_vous" },
     refusDefinitif: typeof champs.annonce === "string",
   });
