@@ -24,6 +24,16 @@ const nextConfig = {
   trailingSlash: true,
   async redirects() {
     return [
+      // L'ancien site d'annonces sur Bubble (vente.france-immeuble.fr), encore dans les index des moteurs
+      // et qui ne répondait plus qu'une page d'erreur de Bubble (MAV, 11/12/2026 : « redirige vente »).
+      // Toutes ses adresses mènent à nos immeubles à vendre. Le sous-domaine doit être ajouté au projet
+      // Vercel et son enregistrement DNS pointer vers Vercel.
+      {
+        source: "/:chemin*",
+        has: [{ type: "host", value: "vente.france-immeuble.fr" }],
+        destination: "https://www.france-immeuble.fr/immeubles-a-vendre/",
+        statusCode: 301,
+      },
       ...REDIRECTIONS_WP.map((r) => ({ source: r.source, destination: r.destination, statusCode: 301 })),
       // Adresses du nouveau site renommées pour le référencement (MAV, 12/11/2026 : « l'URL pour
       // vendre à la découpe il est nul, le mieux c'est vendre un immeuble à la découpe »).
