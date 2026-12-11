@@ -1186,6 +1186,12 @@ ne voit que ses lignes. Toujours du dépôt, jamais de la lecture.
   sans numéro, ville, lots ; « Estimation en cours · … » avant le dépôt du BO) passe par `Contexte.immeuble` dans la
   ligne « Bien concerné » de l'alerte : prix proposé, pièce déposée, rendez-vous et message liés à un immeuble. Rien de
   plus au BO. En attente du go. Rapport : https://claude.ai/artifact/Mg3BPTigcQaLfxMnAZM9zt.
+- **Annonces vendues ou archivées encore en ligne** (MAV, 11/12/2026 : Montereau 274 680 € et Melun archivés au BO,
+  toujours sur le site). Le site n'affiche que `biens_a_vendre`, déposée par le BO ; les deux lignes n'avaient plus
+  bougé depuis le 03/11 alors que le BO dépose encore : il ne supprime pas ce qui sort de la vente (contrat
+  `PROMPT-BO-DIFFUSION-ET-LEADS.md` §2 et §7 non appliqués). Demande au BO : `docs/PROMPT-BO-RETRAIT-ANNONCES.md`
+  (retrait au changement de statut, mandat expiré en plus, rapprochement de la nuit, témoins `annonces_rapprochees_le`
+  et `annonces_en_ligne` dans `chiffres`, contrôle des 14 annonces). Le site relit la table toutes les 10 minutes.
 - **Faux formulaires de robots** (MAV, 23/11/2026 : « je reçois des faux formulaires », puis « je veux pas que le
   formulaire devienne dur à remplir […] pas de code par email ») : **rien de visible pour le visiteur**, ni code, ni
   case à cocher, ni question. Trois couches (`src/lib/anti-robots.ts`, `src/components/antiRobots.tsx`) : champ piège
