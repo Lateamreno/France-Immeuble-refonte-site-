@@ -15,6 +15,39 @@ import { PREUVES, SITE } from "./site";
  * compréhension de l'entité, mais il ne fera pas apparaître d'étoiles.
  */
 
+/** Les services de l'agence, pour `hasOfferCatalog` (audit GEO, 11/12/2026). */
+const SERVICES: { nom: string; description: string; url?: string; zones: string[] }[] = [
+  {
+    nom: "Estimation d'immeuble de rapport",
+    description: "Estimation gratuite et confidentielle d'un immeuble entier, à partir de ses loyers, de ses baux, de son état et du marché.",
+    url: "/estimer-un-immeuble/",
+    zones: ["Paris", "Île-de-France"],
+  },
+  {
+    nom: "Vente d'immeuble en bloc",
+    description: "Vente d'un immeuble de rapport entier, sans annonce, auprès d'investisseurs, de marchands de biens et de familles.",
+    url: "/vendre-un-immeuble/",
+    zones: ["Paris", "Île-de-France"],
+  },
+  {
+    nom: "Vente d'immeuble en bloc à Paris",
+    description: "Estimation et vente off-market d'immeubles de rapport dans les vingt arrondissements de Paris.",
+    url: "/vendre-un-immeuble/paris/",
+    zones: ["Paris"],
+  },
+  {
+    nom: "Vente d'immeuble à la découpe",
+    description: "Mise en copropriété de l'immeuble et vente lot par lot pour le propriétaire.",
+    url: "/vendre-un-immeuble-a-la-decoupe/",
+    zones: ["Paris", "Île-de-France"],
+  },
+  {
+    nom: "Vente de murs commerciaux",
+    description: "Estimation et vente à des investisseurs de locaux commerciaux, entrepôts et immeubles de bureaux, loués ou libres.",
+    zones: ["Paris", "Île-de-France"],
+  },
+];
+
 export function organisation() {
   return {
     "@context": "https://schema.org",
@@ -58,7 +91,30 @@ export function organisation() {
       "Vente en bloc",
       "Vente à la découpe",
       "Estimation d'immeuble",
+      "Immeuble de rapport à Paris",
+      "Vente off-market",
+      "Murs commerciaux",
+      "Prix des immeubles à Paris",
     ],
+    /* Audit GEO de Referencia (11/12/2026) : dire aux moteurs et aux assistants ce que fait
+       l'agence, service par service, chacun relié à sa page. Les murs commerciaux n'ont pas de
+       lien tant que leur section reste hors index (en attente de la relecture de MAV). */
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Services de France Immeuble",
+      itemListElement: SERVICES.map((x) => ({
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: x.nom,
+          description: x.description,
+          ...(x.url ? { url: `${SITE.url}${x.url}` } : {}),
+          areaServed: x.zones.map((z) =>
+            z === "Paris" ? { "@type": "City", name: z } : { "@type": "AdministrativeArea", name: z },
+          ),
+        },
+      })),
+    },
     slogan: "L’agence dédiée aux immeubles",
     /* L'année de création de la société, qui n'est pas une mesure de ventes :
        elle ne se dérive donc pas des données du BO. */
