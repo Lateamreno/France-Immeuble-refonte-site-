@@ -93,3 +93,18 @@ Merci de nous répondre, point par point :
 3. quel champ porte la fin du mandat, et le retrait au mandat expiré est-il en place ?
 4. le rapprochement de la nuit tourne-t-il, avec les deux chiffres témoins ?
 5. à partir de quelle nuit le rapprochement tourne-t-il, pour que nous vérifiions les témoins ?
+
+## 5. Réponse du BO (11/12/2026)
+
+1. Montereau et Melun : suppression au plus tard au passage de 17 h le 11/12/2026, avec leurs lots et leurs
+   photos ; le BO confirmera après vérification.
+2. Retrait au changement de statut, dans l'action qui le provoque, rattrapé par le passage horaire. Statuts
+   couverts : « 11 – Vendu », archivé quel que soit le motif, « 0 – Retiré », case « Site France Immeuble »
+   décochée, « 5 – Commercialisé (A/B) », mandat annulé ou échu.
+3. Fin du mandat : champ `date_fin` du mandat de vente. Un renouvellement est un nouveau mandat signé, qui
+   devient le mandat en vigueur. Retrait dans l'heure où la date est dépassée.
+4. Rapprochement de nuit en place, avec `annonces_rapprochees_le` et `annonces_en_ligne`.
+5. Première nuit : du 11 au 12/12/2026, à 3 h (heure de Paris).
+
+Vérifications du site (lecture seule) : le 11/12 après 17 h pour les deux annonces, le 12/12 au matin pour les
+témoins.

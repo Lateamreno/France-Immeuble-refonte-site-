@@ -1192,6 +1192,11 @@ ne voit que ses lignes. Toujours du dépôt, jamais de la lecture.
   `PROMPT-BO-DIFFUSION-ET-LEADS.md` §2 et §7 non appliqués). Demande au BO : `docs/PROMPT-BO-RETRAIT-ANNONCES.md`
   (retrait au changement de statut, mandat expiré en plus, rapprochement de la nuit, témoins `annonces_rapprochees_le`
   et `annonces_en_ligne` dans `chiffres`, contrôle des 14 annonces). Le site relit la table toutes les 10 minutes.
+  MAV : le site ne retire rien lui-même, les 12 autres annonces sont en vente. **Réponse du BO (11/12/2026)** :
+  Montereau et Melun supprimés au plus tard à 17 h ; retrait dans l'action qui change le statut (vendu,
+  archivé, retiré, case décochée, « 5 – Commercialisé (A/B) », mandat annulé ou échu), rattrapé chaque heure ;
+  fin de mandat = `date_fin` du mandat de vente, retrait dans l'heure ; rapprochement chaque nuit à 3 h avec
+  les deux témoins, première nuit du 11 au 12/12.
 - **Faux formulaires de robots** (MAV, 23/11/2026 : « je reçois des faux formulaires », puis « je veux pas que le
   formulaire devienne dur à remplir […] pas de code par email ») : **rien de visible pour le visiteur**, ni code, ni
   case à cocher, ni question. Trois couches (`src/lib/anti-robots.ts`, `src/components/antiRobots.tsx`) : champ piège
