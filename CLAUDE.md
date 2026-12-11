@@ -1210,6 +1210,15 @@ ne voit que ses lignes. Toujours du dépôt, jamais de la lecture.
   (famille de Claude) : site indexé, mais aucune des sept questions ne le fait sortir ; sortent Vaneau,
   Immeuble.paris, Montclair, Trackstone et des blogs tiers qui les citent. Bing Webmaster Tools fait par MAV
   (à confirmer), Bing Places à faire. L'ancien sous-domaine `vente.france-immeuble.fr` (Bubble) est encore indexé.
+  **Go prod de MAV le 11/12/2026** (« Go prod, redirige vente et oui pour chaque lundi ») : commit de production à
+  part (`e8f1110`, sans la page murs, qui reste celle de la production, avec `src/lib/faq-paris.tsx` repris pour
+  `/llms-full.txt`). **Redirection de `vente.france-immeuble.fr`** vers `/immeubles-a-vendre/` (règle `has: host`
+  de `next.config.mjs`, 301 ; sous-domaine ajouté au projet Vercel le 11/12) : il reste à MAV à remplacer chez OVH
+  le CNAME `vente` → `app.bubble.io.` par `cname.vercel-dns.com.`. **Point GEO chaque lundi** dans le rapport Search
+  Console (sept questions de l'audit par WebSearch). **Brouillons Gmail** de MAV pour obtenir des citations (8) :
+  ynspir.com, paris-friendly.fr, finance-heros.fr, investissement-locatif.com (presse@), cpim.fr, homeselect.paris,
+  et deux sans destinataire (rédaction de SeLoger, presse de PAP : adresses non lisibles par robot), chiffres du
+  baromètre 2025 libres de reprise avec la source.
 - **Faux formulaires de robots** (MAV, 23/11/2026 : « je reçois des faux formulaires », puis « je veux pas que le
   formulaire devienne dur à remplir […] pas de code par email ») : **rien de visible pour le visiteur**, ni code, ni
   case à cocher, ni question. Trois couches (`src/lib/anti-robots.ts`, `src/components/antiRobots.tsx`) : champ piège
