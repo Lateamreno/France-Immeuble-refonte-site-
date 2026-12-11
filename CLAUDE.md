@@ -1197,6 +1197,19 @@ ne voit que ses lignes. Toujours du dépôt, jamais de la lecture.
   archivé, retiré, case décochée, « 5 – Commercialisé (A/B) », mandat annulé ou échu), rattrapé chaque heure ;
   fin de mandat = `date_fin` du mandat de vente, retrait dans l'heure ; rapprochement chaque nuit à 3 h avec
   les deux témoins, première nuit du 11 au 12/12.
+- **GEO, audit de Referencia (11/12/2026)** (MAV : « Fais-moi tout le reste et refais un point GEO ») : France Immeuble
+  cité 11 fois sur 14 par ChatGPT et Gemini, absent sur « vendre en bloc à Paris, à qui m'adresser », la découpe sur
+  Gemini et les murs commerciaux loués en Île-de-France. **Sur la branche, en attente du go** : question « À qui
+  s'adresser pour vendre un immeuble en bloc à Paris ? » dans la FAQ Paris (`content/paris.json`) et en intertitre de
+  l'article « Quelle agence choisir » (notaire, agence de quartier, grands réseaux, agence spécialisée, sans nommer de
+  concurrent) ; title de la découpe « Vendre un immeuble à la découpe à Paris et en Île-de-France » et question « Quels
+  professionnels… » ; murs : title « loués à Paris et en Île-de-France » et question « Quelle agence… » (section
+  toujours en `noindex`, MAV n'a pas relu les textes) ; `hasOfferCatalog` de cinq services dans `organisation()` ;
+  `/llms.txt` avec des réponses courtes ; **`/llms-full.txt`** (route, FAQ Paris et sept guides en texte brut).
+  Clés d'API OpenAI refusées par MAV : pas de mesure par API. Point GEO refait avec la recherche web de la session
+  (famille de Claude) : site indexé, mais aucune des sept questions ne le fait sortir ; sortent Vaneau,
+  Immeuble.paris, Montclair, Trackstone et des blogs tiers qui les citent. Bing Webmaster Tools fait par MAV
+  (à confirmer), Bing Places à faire. L'ancien sous-domaine `vente.france-immeuble.fr` (Bubble) est encore indexé.
 - **Faux formulaires de robots** (MAV, 23/11/2026 : « je reçois des faux formulaires », puis « je veux pas que le
   formulaire devienne dur à remplir […] pas de code par email ») : **rien de visible pour le visiteur**, ni code, ni
   case à cocher, ni question. Trois couches (`src/lib/anti-robots.ts`, `src/components/antiRobots.tsx`) : champ piège

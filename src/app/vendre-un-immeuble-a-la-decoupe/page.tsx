@@ -32,13 +32,20 @@ import { Picto, type NomPicto } from "@/components/Picto";
 const DESCRIPTION =
   "Nous mettons votre immeuble en copropriété et le vendons lot par lot pour vous : à la découpe, il se vend bien plus cher qu’en bloc. Chiffrage offert.";
 
+/**
+ * Title avec la zone (audit GEO de Referencia, 11/12/2026 : Gemini ne citait pas l'agence sur
+ * « quels professionnels pour une vente à la découpe à Paris ? »). 63 caractères, sans le nom
+ * de l'agence pour tenir dans la largeur affichée par Google.
+ */
+const TITRE = "Vendre un immeuble à la découpe à Paris et en Île-de-France";
+
 export const metadata: Metadata = {
-  title: "Vendre un immeuble à la découpe",
+  title: { absolute: TITRE },
   description: DESCRIPTION,
   alternates: { canonical: "/vendre-un-immeuble-a-la-decoupe/" },
   openGraph: { images: imagesPartage("/vendre-un-immeuble-a-la-decoupe/"),
     type: "website",
-    title: "Vendre un immeuble à la découpe | France Immeuble",
+    title: `${TITRE} | France Immeuble`,
     description: DESCRIPTION,
     url: "/vendre-un-immeuble-a-la-decoupe/",
   },
@@ -86,6 +93,20 @@ const CAS = {
 } as const;
 
 const QUESTIONS: QuestionFaq[] = [
+  {
+    question: "Quels professionnels pour une vente à la découpe à Paris ?",
+    reponse: (
+      <p>
+        Quatre professionnels interviennent, et nous coordonnons leur travail. Un géomètre-expert
+        divise l’immeuble en lots, rédige l’état descriptif de division et mesure chaque lot. Un
+        notaire rédige le règlement de copropriété, le publie, puis signe chaque vente. Un
+        diagnostiqueur établit les diagnostics de chaque lot. Un syndic est désigné pour gérer la
+        nouvelle copropriété. France Immeuble pilote l’ensemble, à Paris et en Île-de-France&nbsp;:
+        nous chiffrons la découpe, choisissons les intervenants avec vous, gérons ce que la loi
+        impose envers les locataires et vendons les lots.
+      </p>
+    ),
+  },
   {
     question: "Si je lance la découpe, je perds la possibilité de vendre en bloc ?",
     reponse: (

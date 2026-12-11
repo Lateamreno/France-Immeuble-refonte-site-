@@ -14,13 +14,20 @@ import { chiffres as lesChiffres } from "@/lib/chiffres";
  * hors sitemap jusqu'à son accord.
  */
 export const metadata: Metadata = {
-  title: "Vendre des murs commerciaux à des investisseurs",
+  /* Audit GEO de Referencia (11/12/2026) : ni ChatGPT ni Gemini ne citaient l'agence sur « murs
+     commerciaux loués en Île-de-France ». La zone entre dans le title et la description. */
+  title: { absolute: "Vendre des murs commerciaux loués à Paris et en Île-de-France" },
   description:
-    "Local commercial, retail park, entrepôt ou bureaux : nous estimons vos murs et les vendons sans annonce à des investisseurs. Estimation gratuite.",
+    "Local commercial, entrepôt ou bureaux à Paris et en Île-de-France : nous estimons vos murs et les vendons sans annonce à des investisseurs.",
   robots: { index: false, follow: false },
 };
 
 const FAQ: QR[] = [
+  {
+    question: "Quelle agence pour vendre des murs commerciaux loués en Île-de-France ?",
+    texte:
+      "Une agence qui connaît les investisseurs en murs. France Immeuble vend des immeubles et des murs commerciaux à Paris et en Île-de-France depuis 2018. Nous estimons vos murs comme un investisseur le fait : le loyer, le bail, le locataire et l’emplacement. Puis nous les présentons sans annonce aux investisseurs de notre base qui cherchent des commerces, des bureaux ou des entrepôts loués. Votre locataire n’apprend pas la vente par une annonce : il reçoit l’offre au moment prévu par la loi. L’estimation est gratuite et confidentielle.",
+  },
   {
     question: "Faut-il proposer les murs à son locataire avant de les vendre ?",
     texte:

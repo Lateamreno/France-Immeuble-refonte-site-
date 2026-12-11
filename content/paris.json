@@ -268,6 +268,16 @@
     },
     {
       "groupe": "Vendre un immeuble à Paris avec France Immeuble",
+      "question": "À qui s’adresser pour vendre un immeuble en bloc à Paris ?",
+      "reponse": "À une agence spécialisée dans la vente d’immeubles de rapport. Le notaire rédige l’acte et vérifie le dossier, mais il ne cherche pas d’acheteur et n’estime pas l’immeuble à partir de ses loyers. Une agence de quartier vend surtout des appartements, à des acheteurs qui vont y habiter. Les grands réseaux de prestige vendent des immeubles parmi beaucoup d’autres biens. Une agence spécialisée a fait des immeubles son métier : elle les estime comme les acheteurs les analysent, bail par bail, et elle connaît les investisseurs, les marchands de biens et les familles qui achètent des immeubles entiers à Paris. France Immeuble vend des immeubles de rapport à Paris et en Île-de-France depuis 2018. Nos agents ont étudié {immeublesEtudies} immeubles et notre base compte {acheteurs} acheteurs d’immeubles. L’estimation est gratuite et confidentielle, la vente se fait sans annonce, et nos honoraires sont en général à la charge de l’acquéreur. Le notaire reste indispensable : nous préparons le dossier avec lui jusqu’à l’acte.",
+      "sources": [
+        "MAV, 11/12/2026 : « Fais-moi tout le reste » (audit GEO de Referencia, question 3)",
+        "Chiffres déposés par le back-office (table chiffres)",
+        "Lot 110 : honoraires « en général à la charge de l’acquéreur »"
+      ]
+    },
+    {
+      "groupe": "Vendre un immeuble à Paris avec France Immeuble",
       "question": "Pourquoi vendre votre immeuble à Paris avec France Immeuble, agence spécialisée ?",
       "reponse": "Pour quatre raisons. L’expérience d’abord : la vente d’immeubles de rapport, à Paris et en Île-de-France, est notre spécialité depuis 2018, et nos agents ont étudié {immeublesEtudies} immeubles. L’estimation ensuite : elle est fiable parce qu’elle repose sur ce que les acquéreurs analysent eux-mêmes. C’est l’immeuble et son état locatif qui déterminent le type d’acquéreur à viser, et donc le prix. Les acheteurs aussi : notre base compte {acheteurs} acheteurs d’immeubles, tous qualifiés. Nous connaissons ceux qui font les meilleures offres, vite, souvent sans condition de financement, et qui vont au bout de la vente. Le suivi enfin : nous accompagnons votre dossier jusqu’à l’acte avec la rigueur d’un juriste en immobilier, car nous savons ce que les notaires attendent pour qu’une vente aboutisse.",
       "sources": [
@@ -465,7 +475,8 @@
       "reponse": "Pour un bail signé ou renouvelé à Paris depuis le 1er juillet 2019, le loyer hors charges ne peut pas dépasser le loyer de référence majoré, fixé chaque année par arrêté préfectoral selon le quartier, le nombre de pièces, l’époque de construction et la location vide ou meublée. Un complément de loyer est possible pour un logement aux caractéristiques exceptionnelles, mais il est interdit si le logement est classé F ou G. Ce dispositif, expérimenté depuis la loi ELAN, devait s’arrêter le 24 novembre 2026 : le Parlement l’a prolongé de deux ans, par un vote définitif de l’Assemblée nationale le 19 novembre 2026. Pour fixer son prix, l’acheteur retient les loyers que la loi permet d’encaisser, et non ceux d’un bail qui dépasse le plafond. Un état locatif conforme rassure et facilite la vente.",
       "sources": [
         "https://www.service-public.gouv.fr/particuliers/vosdroits/F1314",
-        "https://www.publicsenat.fr/actualites/societe/encadrement-des-loyers-un-compromis-entre-lassemblee-et-le-senat-qui-permet-dechapper-au-pire-selon-le-senateur-communiste-ian", "https://www.assemblee-nationale.fr/dyn/17/dossiers/retrouver_confiance_equilibre_rapports_locatifs_17e"
+        "https://www.publicsenat.fr/actualites/societe/encadrement-des-loyers-un-compromis-entre-lassemblee-et-le-senat-qui-permet-dechapper-au-pire-selon-le-senateur-communiste-ian",
+        "https://www.assemblee-nationale.fr/dyn/17/dossiers/retrouver_confiance_equilibre_rapports_locatifs_17e"
       ]
     },
     {
