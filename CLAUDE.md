@@ -1210,7 +1210,8 @@ ne voit que ses lignes. Toujours du dépôt, jamais de la lecture.
   (famille de Claude) : site indexé, mais aucune des sept questions ne le fait sortir ; sortent Vaneau,
   Immeuble.paris, Montclair, Trackstone et des blogs tiers qui les citent. Bing Webmaster Tools fait par MAV
   (à confirmer), Bing Places à faire. L'ancien sous-domaine `vente.france-immeuble.fr` (Bubble) est encore indexé.
-  **Go prod de MAV le 11/12/2026** (« Go prod, redirige vente et oui pour chaque lundi ») : commit de production à
+  **Go prod de MAV le 11/12/2026** (« Go prod, redirige vente et oui pour chaque lundi »), **en production le même
+  jour** (vérifié en ligne, IndexNow envoyé) : commit de production à
   part (`e8f1110`, sans la page murs, qui reste celle de la production, avec `src/lib/faq-paris.tsx` repris pour
   `/llms-full.txt`). **Redirection de `vente.france-immeuble.fr`** vers `/immeubles-a-vendre/` (règle `has: host`
   de `next.config.mjs`, 301 ; sous-domaine ajouté au projet Vercel le 11/12) : il reste à MAV à remplacer chez OVH
