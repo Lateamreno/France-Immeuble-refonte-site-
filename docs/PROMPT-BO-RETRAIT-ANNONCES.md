@@ -36,8 +36,8 @@ Ni l'un ni l'autre ne s'applique aujourd'hui.
 Supprimez de `biens_a_vendre` les deux `id` ci-dessus. Les lots (`biens_lots`) partent avec, la clé
 étrangère est en `ON DELETE CASCADE`. Supprimez aussi leurs photos du coffre.
 
-Si MAV le demande avant vous, le site peut les supprimer lui-même. Dans ce cas, le BO ne doit pas les
-redéposer.
+Le site ne les supprime pas lui-même (MAV, 11/12/2026) : c'est votre retrait qui doit fonctionner, et
+nous le vérifierons sur ces deux annonces.
 
 ### 2.2 Retirer au moment même où le statut change
 
@@ -72,30 +72,11 @@ Ces deux chiffres servent de témoin. S'ils ne bougent plus pendant plus de 36 h
 rapprochement ne tourne plus et pourra prévenir MAV. La table `chiffres` accepte déjà ces clés (lettres
 minuscules, chiffres, `_` ; valeur positive).
 
-### 2.4 Vérifier les autres annonces
+### 2.4 Les autres annonces
 
-Le site compte 14 annonces le 11/12/2026. Comparez-les à votre liste des immeubles publiés et supprimez
-celles qui n'y sont plus :
-
-| Ville | Lots | Prix | `statut` | Dernière mise à jour |
-|---|---|---|---|---|
-| Argenteuil (95) | 66 | 2 384 000 € | en_vente | 11/12/2026 |
-| Épinay-sur-Seine (93) | 75 | 3 400 000 € | en_vente | 05/12/2026 |
-| Argenteuil (95) | 73 | 2 392 000 € | sous_offre | 02/12/2026 |
-| Paris (75) | 3 | 1 030 000 € | en_vente | 16/11/2026 |
-| Sin-le-Noble (59) | 7 | 550 000 € | en_vente | 13/11/2026 |
-| Nanterre (92) | 29 | 2 912 590 € | en_vente | 06/11/2026 |
-| Isbergues (62) | 48 | 2 320 000 € | en_vente | 06/11/2026 |
-| Montereau-Fault-Yonne (77) | 4 | 274 680 € | en_vente | 03/11/2026 |
-| Melun (77) | 4 | 430 000 € | en_vente | 03/11/2026 |
-| Sarcelles (95) | 10 | 1 218 000 € | en_vente | 03/11/2026 |
-| Cannes-Écluse (77) | 7 | 490 000 € | en_vente | 03/11/2026 |
-| Antibes (06) | 9 | 1 790 000 € | en_vente | 03/11/2026 |
-| Sens (89) | 10 | 840 000 € | en_vente | 03/11/2026 |
-| Livry-Gargan (93) | 6 | 1 500 000 € | en_vente | 03/11/2026 |
-
-Une annonce qui n'a pas changé depuis le 03/11 n'est pas forcément fausse. C'est la comparaison avec votre
-liste qui le dit.
+MAV confirme que les 12 autres annonces en ligne le 11/12/2026 sont toujours en vente, y compris les sept qui
+n'ont pas changé depuis début novembre (Sarcelles, Cannes-Écluse, Antibes, Sens, Livry-Gargan, Nanterre,
+Isbergues). Le rapprochement de la nuit ne doit donc retirer que Montereau et Melun.
 
 ## 3. Ce que le site fait de son côté
 
@@ -111,4 +92,4 @@ Merci de nous répondre, point par point :
 2. le retrait au changement de statut est-il en place, avec la liste des statuts couverts ?
 3. quel champ porte la fin du mandat, et le retrait au mandat expiré est-il en place ?
 4. le rapprochement de la nuit tourne-t-il, avec les deux chiffres témoins ?
-5. quelles autres annonces de la liste du §2.4 avez-vous supprimées ?
+5. à partir de quelle nuit le rapprochement tourne-t-il, pour que nous vérifiions les témoins ?
