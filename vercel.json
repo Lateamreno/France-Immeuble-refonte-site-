@@ -17,6 +17,10 @@
     {
       "path": "/api/search-console/",
       "schedule": "37 7 * * *"
+    },
+    {
+      "path": "/api/annonces/temoin/",
+      "schedule": "47 17 * * *"
     }
   ]
 }

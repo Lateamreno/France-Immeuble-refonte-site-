@@ -385,6 +385,48 @@ export async function alerter(lead: Lead, issue: Issue, contexte: Contexte = {},
 }
 
 /**
+ * Une alerte technique à l'équipe (contrôle des annonces du BO, 12/12/2026) : elle part aux
+ * destinataires habituels sauf contact@, qui reçoit les demandes des clients ; sans autre
+ * destinataire, à tous. Ne lève jamais.
+ */
+export async function alerterEquipe(m: { sujet: string; html: string; text: string }): Promise<boolean> {
+  const cfg = config();
+  if (!cfg) return false;
+  const equipe = cfg.a.filter((x) => !/^contact@/i.test(x));
+  const a = equipe.length ? equipe : cfg.a;
+  try {
+    const r = await fetch(`${cfg.api}/v3/mail/send`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${cfg.cle}`, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        personalizations: [{ to: a.map((email) => ({ email })) }],
+        from: { email: cfg.de, name: "Site France Immeuble" },
+        subject: m.sujet.slice(0, 200),
+        content: [
+          { type: "text/plain", value: m.text },
+          { type: "text/html", value: m.html },
+        ],
+        tracking_settings: {
+          click_tracking: { enable: false, enable_text: false },
+          open_tracking: { enable: false },
+          subscription_tracking: { enable: false },
+          ganalytics: { enable: false },
+        },
+        categories: ["site-technique"],
+      }),
+      cache: "no-store",
+      signal: AbortSignal.timeout(6000),
+    });
+    if (r.status === 202 || r.ok) return true;
+    console.error(`[équipe] SendGrid ${r.status} : ${(await r.text()).slice(0, 200)}`);
+    return false;
+  } catch (e) {
+    console.error("[équipe] envoi impossible —", e instanceof Error ? e.message : e);
+    return false;
+  }
+}
+
+/**
  * Un e-mail au client (seul cas : après une estimation, voir `compte/accueil.ts`).
  * Il part de contact@, et « Répondre » écrit à l'agence. Ne lève jamais.
  */

@@ -1197,6 +1197,14 @@ ne voit que ses lignes. Toujours du dépôt, jamais de la lecture.
   archivé, retiré, case décochée, « 5 – Commercialisé (A/B) », mandat annulé ou échu), rattrapé chaque heure ;
   fin de mandat = `date_fin` du mandat de vente, retrait dans l'heure ; rapprochement chaque nuit à 3 h avec
   les deux témoins, première nuit du 11 au 12/12.
+  **Vérifié le 12/12/2026** : Montereau et Melun retirés avec leurs lots, 12 annonces en ligne, témoins écrits à 3 h 00
+  (`annonces_en_ligne` = 12). **Alerte des 36 heures, sur la branche** (MAV, 12/12/2026 : « prépare l'alerte des 36
+  heures ») : `/api/annonces/temoin/` chaque soir à 17 h 47 UTC (vercel.json), `lireTemoin` et `courrielTemoin` de
+  `src/lib/temoin-annonces.ts` (seuil `SEUIL_HEURES` = 36 ; le soir un contrôle normal a ~16 h, une nuit manquée
+  ~40 h), e-mail par `alerterEquipe` de `src/lib/notifications.ts` (destinataires habituels sauf contact@, donc
+  ma.voci@) ; témoin en retard, disparu ou illisible ; l'e-mail repart chaque soir tant que rien ne bouge.
+  `dev.france-immeuble.fr` : plus aucun enregistrement DNS (réponse NXDOMAIN d'OVH), 47 impressions Google jusqu'au
+  15/04/2026 : rien à rediriger.
 - **GEO, audit de Referencia (11/12/2026)** (MAV : « Fais-moi tout le reste et refais un point GEO ») : France Immeuble
   cité 11 fois sur 14 par ChatGPT et Gemini, absent sur « vendre en bloc à Paris, à qui m'adresser », la découpe sur
   Gemini et les murs commerciaux loués en Île-de-France. **Sur la branche, en attente du go** : question « À qui
