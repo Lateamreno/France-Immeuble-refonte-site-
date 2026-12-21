@@ -1228,6 +1228,12 @@ ne voit que ses lignes. Toujours du dépôt, jamais de la lecture.
   ynspir.com, paris-friendly.fr, finance-heros.fr, investissement-locatif.com (presse@), cpim.fr, homeselect.paris,
   et deux sans destinataire (rédaction de SeLoger, presse de PAP : adresses non lisibles par robot), chiffres du
   baromètre 2025 libres de reprise avec la source.
+- **Dossier de presse, données brutes du BO** (MAV, 21/12/2026 : « demander au BO toutes les infos […] l'évolution
+  des prix […] des rendements attendus, des offres, des estimations, des ventes, du nombre de casse […] établir des
+  corrélations »). Demande : `docs/PROMPT-BO-DOSSIER-PRESSE.md` (six tableaux anonymisés : dossiers, offres, étapes et
+  casses, propositions et retours d'acquéreurs, recherches, visites). **Export en fichiers dans un Drive privé, jamais
+  dans la base du site** (§2). Seuls des agrégats validés par MAV sont publiés. Plan GEO du même jour :
+  https://claude.ai/artifact/SGhgHWkKBrc8TjAN4rHvnv.
 - **Faux formulaires de robots** (MAV, 23/11/2026 : « je reçois des faux formulaires », puis « je veux pas que le
   formulaire devienne dur à remplir […] pas de code par email ») : **rien de visible pour le visiteur**, ni code, ni
   case à cocher, ni question. Trois couches (`src/lib/anti-robots.ts`, `src/components/antiRobots.tsx`) : champ piège
