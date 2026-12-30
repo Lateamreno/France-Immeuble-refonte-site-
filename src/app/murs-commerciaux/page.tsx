@@ -3,7 +3,7 @@ import { Eyebrow } from "@/components/Eyebrow";
 import { Reveal } from "@/components/Reveal";
 import { SectionFaq, type QR } from "@/components/SectionFaq";
 import { BoutonFixeMobile } from "@/components/BoutonFixeMobile";
-import { CarteMurs, HeroMurs, PICTOS_MURS, SectionEstimationMurs, SectionVenteMurs, estUneVenteDeMurs } from "@/components/murs/communs";
+import { CarteMurs, HeroMurs, PICTOS_MURS, SectionDemandeMurs, SectionEstimationMurs, SectionVenteMurs, estUneVenteDeMurs } from "@/components/murs/communs";
 import { ventes as lesVentes } from "@/lib/biens";
 import { chiffres as lesChiffres } from "@/lib/chiffres";
 
@@ -18,11 +18,16 @@ export const metadata: Metadata = {
      commerciaux loués en Île-de-France ». La zone entre dans le title et la description. */
   title: { absolute: "Vendre des murs commerciaux loués à Paris et en Île-de-France" },
   description:
-    "Local commercial, entrepôt ou bureaux à Paris et en Île-de-France : nous estimons vos murs et les vendons sans annonce à des investisseurs.",
+    "Local commercial en pied d’immeuble, en retail park ou local d’activité, loué : nous vendons vos murs sans annonce aux investisseurs qui les recherchent.",
   robots: { index: false, follow: false },
 };
 
 const FAQ: QR[] = [
+  {
+    question: "Pourquoi êtes-vous spécialisés dans les murs loués ?",
+    texte:
+      "Parce que nos acheteurs sont des investisseurs. Ils achètent un loyer : celui que paie votre locataire, et la confiance qu’ils peuvent avoir dans ce loyer. Nous connaissons leurs recherches (villes, montants, types de locataires, rendements demandés) et ce qu’ils ont répondu aux dossiers que nous leur avons envoyés. C’est ce qui nous permet d’estimer vos murs comme eux et de les présenter d’emblée à ceux qui les achèteront.",
+  },
   {
     question: "Quelle agence pour vendre des murs commerciaux loués en Île-de-France ?",
     texte:
@@ -55,13 +60,13 @@ export default async function MursCommerciaux() {
         chiffres={ch}
         lead={
           <>
-            Local commercial, local en retail park, entrepôt ou immeuble de bureaux à Paris : nous
-            estimons la valeur locative et le rendement qu’attendent les investisseurs, puis nous vendons vos murs sans
-            annonce, loués ou libres.
+            Notre spécialité : les murs loués. Local commercial en pied d’immeuble, local en retail park ou local
+            d’activité : nos acheteurs sont des investisseurs, nous savons ce qu’ils cherchent et ce qui les fait
+            renoncer. Nous vendons vos murs sans annonce, au rendement qu’ils acceptent.
           </>
         }
       >
-        Vendre vos <span className="accent">murs commerciaux</span> au bon investisseur
+        Vendre vos <span className="accent">murs commerciaux loués</span> au bon investisseur
       </HeroMurs>
 
       <section className="section section--noir-2">
@@ -70,24 +75,24 @@ export default async function MursCommerciaux() {
             <Eyebrow>Ce que nous vendons</Eyebrow>
             <h2>Quatre types de murs, <span className="accent">chacun ses investisseurs</span></h2>
             <p className="lead">
-              Nos acheteurs cherchent des loyers sûrs. Ils regardent l’emplacement, le locataire et la
-              durée du bail avant la surface.
+              Nos acheteurs achètent un loyer. Ils regardent l’emplacement, le locataire et la durée du bail
+              avant la surface.
             </p>
           </Reveal>
           {/* MAV, 24/11/2026 : bureaux ajoutés et centrés sur Paris ; le retail park est un ensemble, on y vend un local. */}
           <div className="grid grid--4 grid--ligne-mob">
             <CarteMurs picto={PICTOS_MURS.boutique} titre="Local commercial"
               lien={{ href: "/murs-commerciaux/local-commercial/", libelle: "Vendre un local commercial" }}>
-              Boutique ou restaurant à Paris, en Île-de-France et dans les grandes villes, loué ou
-              libre.
+              Boutique, restaurant ou agence en pied d’immeuble, louée à un commerçant ou à une grande
+              enseigne, à Paris, en Île-de-France et dans les grandes villes.
             </CarteMurs>
             <CarteMurs picto={PICTOS_MURS.retail} titre="Local en retail park"
               lien={{ href: "/murs-commerciaux/retail-park/", libelle: "Vendre un local en retail park" }}>
               Une moyenne surface dans un ensemble commercial, louée de préférence à une grande
               enseigne.
             </CarteMurs>
-            <CarteMurs picto={PICTOS_MURS.entrepot} titre="Entrepôt et local d’activité"
-              lien={{ href: "/murs-commerciaux/entrepot/", libelle: "Vendre un entrepôt" }}>
+            <CarteMurs picto={PICTOS_MURS.entrepot} titre="Local d’activité et entrepôt"
+              lien={{ href: "/murs-commerciaux/entrepot/", libelle: "Vendre un local d’activité" }}>
               Loué à des artisans et des PME, ou à une grande société industrielle : chacun a ses
               acheteurs.
             </CarteMurs>
@@ -99,6 +104,13 @@ export default async function MursCommerciaux() {
           </div>
         </div>
       </section>
+
+      <SectionDemandeMurs
+        chiffres={ch}
+        types={["commerce", "retail", "activite"]}
+        fond="section--noir"
+        titre={<>Ce qu’ils recherchent, <span className="accent">et ce qui les fait renoncer</span></>}
+      />
 
       <section className="section section--creme">
         <div className="container">

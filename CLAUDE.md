@@ -1234,6 +1234,25 @@ ne voit que ses lignes. Toujours du dépôt, jamais de la lecture.
   casses, propositions et retours d'acquéreurs, recherches, visites). **Export en fichiers dans un Drive privé, jamais
   dans la base du site** (§2). Seuls des agrégats validés par MAV sont publiés. Plan GEO du même jour :
   https://claude.ai/artifact/SGhgHWkKBrc8TjAN4rHvnv.
+- **Murs : l'axe « murs loués », sur la branche** (MAV, 30/12/2026, après l'audit SEO
+  https://claude.ai/artifact/7E432X4XXC1SkaTYEpprP6 : « pour les titres OK, on publie rien pour l'instant, on se préoccupe
+  pas des bureaux c'est mort en ce moment, on veut des murs loués pieds d'immeubles et retail. Locaux d'activité aussi […].
+  On met l'accent aussi sur la partie local loué à une grande enseigne […]. Je veux qu'on axe nos pages sur le fait qu'on
+  est spécialisés en biens loués car ce sont nos investisseurs »). **Rien en production, section toujours en `noindex`.**
+  Titles validés : « Vendre un local commercial loué ou occupé à un investisseur », « Estimer un local commercial loué ou
+  libre, gratuitement », « Vendre un local d'activité ou un entrepôt loué », « Valorisation et estimation d'un immeuble de
+  bureaux à Paris » ; au-delà de 65 signes avec « | France Immeuble », le title perd ce suffixe (`titreMurs`). Page mère :
+  H1 « Vendre vos murs commerciaux loués au bon investisseur », « Notre spécialité : les murs loués », question « Pourquoi
+  êtes-vous spécialisés dans les murs loués ? ». Local commercial : H1 « … loué … », section **« Loué à une grande
+  enseigne »** (qui signe, durée ferme, loyer face au marché, ce qui est refacturé ; note « vous allez signer avec une
+  enseigne ? parlez-nous-en avant »). Entrepôt : « local d'activité » devant. Droit de préférence relu : locaux à usage
+  commercial ou artisanal seulement, ni local industriel ou entrepôt, ni vente d'un ensemble entier. Bureaux : rien de plus
+  (MAV). **Bloc « Ce que cherchent nos investisseurs »** (`SectionDemandeMurs`, `demandeMurs` de `src/lib/chiffres.ts`) :
+  par type (`commerce`, `retail`, `activite`, `bureaux`), acheteurs, rendement minimum et budget médians, trois premiers
+  motifs de refus ; un type à partir de 10 acheteurs, ses refus à partir de 30 ; invisible tant que le BO n'a rien déposé.
+  Demande au BO : `docs/PROMPT-BO-MURS-INVESTISSEURS.md` (agrégats dans `chiffres`, export des retours sur les propositions
+  de murs dans un Drive privé). Article à venir (MAV, « probablement ») : optimiser le bail à la signature (mesures
+  d'accompagnement, travaux, révisions, durée).
 - **Faux formulaires de robots** (MAV, 23/11/2026 : « je reçois des faux formulaires », puis « je veux pas que le
   formulaire devienne dur à remplir […] pas de code par email ») : **rien de visible pour le visiteur**, ni code, ni
   case à cocher, ni question. Trois couches (`src/lib/anti-robots.ts`, `src/components/antiRobots.tsx`) : champ piège

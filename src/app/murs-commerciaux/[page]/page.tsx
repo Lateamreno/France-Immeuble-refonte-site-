@@ -6,7 +6,7 @@ import { Button } from "@/components/Button";
 import { PHOTOS_MURS } from "@/components/murs/communs";
 import { PageTypeMurs } from "@/components/murs/PageTypeMurs";
 import { MURS_A_VENIR } from "@/lib/site";
-import { PAGES_VENDRE_MURS } from "@/lib/murs-pages";
+import { PAGES_VENDRE_MURS, titreMurs } from "@/lib/murs-pages";
 
 /**
  * Pages de la section des murs : les quatre pages Vendre (MAV, 01/12/2026), et une page d'attente
@@ -21,7 +21,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ page: string }> }): Promise<Metadata> {
   const { page } = await params;
   const v = PAGES_VENDRE_MURS[page];
-  if (v) return { title: v.metaTitre, description: v.metaDesc, robots: { index: false, follow: false } };
+  if (v) return { title: titreMurs(v.metaTitre), description: v.metaDesc, robots: { index: false, follow: false } };
   return { title: MURS_A_VENIR[page]?.titre ?? "Murs commerciaux", robots: { index: false, follow: false } };
 }
 

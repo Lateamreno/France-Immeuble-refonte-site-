@@ -3,9 +3,9 @@ import { Eyebrow } from "@/components/Eyebrow";
 import { Reveal } from "@/components/Reveal";
 import { SectionFaq, type QR } from "@/components/SectionFaq";
 import { BoutonFixeMobile } from "@/components/BoutonFixeMobile";
-import { CarteMurs, HeroMurs, PICTOS_MURS, SectionEstimationMurs, SectionVenteMurs, estUneVenteDeMurs, type PhotoMurs } from "./communs";
+import { CarteMurs, HeroMurs, PICTOS_MURS, SectionDemandeMurs, SectionEstimationMurs, SectionVenteMurs, estUneVenteDeMurs, type PhotoMurs } from "./communs";
 import { ventes as lesVentes } from "@/lib/biens";
-import { chiffres as lesChiffres } from "@/lib/chiffres";
+import { chiffres as lesChiffres, type TypeMurs } from "@/lib/chiffres";
 
 /**
  * Gabarit des pages filles des murs commerciaux (MAV, 01/12/2026 : « Tu peux construire les pages je
@@ -32,6 +32,8 @@ export type PageMursDef = {
   /** Le type déjà choisi dans le formulaire. */
   type: string;
   sections: SectionDef[];
+  /** Le type d'actif dans les recherches de nos investisseurs (bloc « Ce que cherchent nos investisseurs »). */
+  demande?: { type: TypeMurs; titre: ReactNode };
   /** Pages Vendre : « Comment nous vendons », avec nos ventes de murs. */
   vente?: { titre: ReactNode; texte: string };
   formTitre: ReactNode;
@@ -66,6 +68,15 @@ export async function PageTypeMurs({ p }: { p: PageMursDef }) {
           </div>
         </section>
       ))}
+
+      {p.demande && (
+        <SectionDemandeMurs
+          chiffres={ch}
+          types={[p.demande.type]}
+          titre={p.demande.titre}
+          fond={FONDS[(p.sections.length - 1) % FONDS.length] === "section--creme" ? "section--noir-2" : "section--creme"}
+        />
+      )}
 
       {p.vente && <SectionVenteMurs ventes={ventesMurs} titre={p.vente.titre} texte={p.vente.texte} />}
 

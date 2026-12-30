@@ -24,14 +24,18 @@ const PIECES_MURS = [
   { picto: "loi", titre: "Les diagnostics", texte: "L’amiante, le DPE, et l’attestation ERP si le local reçoit du public." },
 ] as const;
 
+/** Un title trop long perd le nom de l'agence : au-delà de 65 signes avec lui, la page garde ses seuls mots-clés. */
+export const titreMurs = (t: string) => (t.length + " | France Immeuble".length > 65 ? { absolute: t } : t);
+
 export const PAGES_VENDRE_MURS: Record<string, PageMursDef> = {
   "local-commercial": {
-    metaTitre: "Vendre un local commercial à un investisseur",
-    metaDesc: "Boutique, restaurant ou local en retail park, loué ou libre : nous vendons votre local commercial sans annonce à des investisseurs. Estimation gratuite.",
-    surtitre: "Vendre un local commercial",
-    h1: <>Vendre un <span className="accent">local commercial</span> à un investisseur</>,
-    lead: <>Boutique, restaurant ou agence en pied d’immeuble, en centre-ville ou en retail park, loué ou libre : nous le présentons sans annonce aux investisseurs qui cherchent ce type de murs.</>,
+    metaTitre: "Vendre un local commercial loué ou occupé à un investisseur",
+    metaDesc: "Boutique, restaurant ou agence en pied d’immeuble, loué à un commerçant ou à une grande enseigne : nous le vendons sans annonce à nos investisseurs.",
+    surtitre: "Vendre un local commercial loué",
+    h1: <>Vendre un <span className="accent">local commercial loué</span> à un investisseur</>,
+    lead: <>Boutique, restaurant ou agence en pied d’immeuble, loué à un commerçant ou à une grande enseigne : nous le présentons sans annonce aux investisseurs qui cherchent ces murs. Nous vendons aussi les locaux libres.</>,
     type: "local-commercial",
+    demande: { type: "commerce", titre: <>Ce que nos investisseurs cherchent <span className="accent">en local commercial</span></> },
     sections: [
       {
         surtitre: "Ce que cherchent nos investisseurs",
@@ -44,6 +48,19 @@ export const PAGES_VENDRE_MURS: Record<string, PageMursDef> = {
           { picto: "local", titre: "La qualité du local", texte: "Le linéaire de vitrine, la surface en rez-de-chaussée, le sous-sol et la réserve, l’extraction pour un restaurant, l’accès pour les livraisons." },
           { picto: "bail", titre: "La qualité du bail", texte: "La durée restante, le loyer face au marché, la destination prévue, les charges et la taxe foncière refacturées ou non." },
         ],
+      },
+      {
+        surtitre: "Loué à une grande enseigne",
+        titre: <>Un bail d’enseigne, <span className="accent">bien présenté, se paie</span></>,
+        lead: "Une enseigne nationale attire les investisseurs qui veulent un loyer sûr. Ce qu’ils regardent dans son bail fait varier le rendement qu’ils demandent, donc votre prix.",
+        colonnes: 2,
+        cartes: [
+          { picto: "locataire", titre: "Qui signe le bail", texte: "La société mère ou une filiale, et la garantie donnée. Les investisseurs regardent la solidité de celui qui paie le loyer, pas seulement le nom sur la vitrine." },
+          { picto: "bail", titre: "La durée ferme restante", texte: "Six, neuf ou douze ans fermes rassurent plus qu’un bail que l’enseigne peut quitter dans un an. C’est souvent ce qui fait le plus varier le rendement demandé." },
+          { picto: "rendement", titre: "Le loyer face au marché", texte: "Au niveau du marché ou en dessous, il rassure. Au-dessus, il inquiète pour la fin du bail. Les franchises de loyer et les participations aux travaux accordées à l’entrée comptent aussi." },
+          { picto: "pourcent", titre: "Ce qui est refacturé", texte: "Taxe foncière, charges, assurance : ce que le bail fait payer au locataire. C’est le loyer net de ces frais que l’investisseur achète." },
+        ],
+        note: "Vous allez signer avec une enseigne ? La durée ferme, les mesures d’accompagnement, les travaux et l’indexation décidés à la signature feront votre prix de revente. Parlez-nous-en avant de signer.",
       },
       {
         surtitre: "Loué ou libre",
@@ -75,7 +92,8 @@ export const PAGES_VENDRE_MURS: Record<string, PageMursDef> = {
     faqTitre: <>Vendre un local commercial : <span className="accent">vos questions</span></>,
     faq: [
       { question: "Combien vaut mon local commercial ?", texte: "S’il est loué, son prix part du loyer annuel, hors charges et hors taxes, et du rendement que les investisseurs demandent pour ce locataire, ce bail et cet emplacement. Par exemple, 36 000 € de loyer par an sur un rendement de 6 % donnent 600 000 €, hors frais d’acquisition. S’il est libre, nous partons du loyer qu’un commerçant paierait aujourd’hui pour ce local." },
-      { question: "Mon locataire peut-il acheter les murs ?", texte: "Oui. Quand le local est vendu seul, le locataire commerçant a un droit de préférence : il reçoit l’offre en premier et a un mois pour l’accepter. Il y a des exceptions, par exemple la vente de l’immeuble entier ou de plusieurs locaux d’un ensemble commercial en une fois. Votre notaire vérifie votre cas." },
+      { question: "Comment valoriser un local loué à une grande enseigne ?", texte: "En présentant ce que l’investisseur achète : qui signe le bail et quelle garantie le couvre, la durée ferme restante, le loyer face à ceux de la rue, ce qui est refacturé au locataire. Un dossier complet dès le premier envoi (bail, avenants, dernières quittances, taxe foncière) évite qu’un acheteur baisse son offre faute de réponse. Et si le bail n’est pas encore signé, ses conditions se préparent en pensant à la revente." },
+      { question: "Mon locataire peut-il acheter les murs ?", texte: "Oui, si le local est à usage commercial ou artisanal. Quand il est vendu seul, le locataire a un droit de préférence : il reçoit l’offre en premier et a un mois pour l’accepter. Il y a des exceptions, par exemple la vente de l’immeuble entier ou de plusieurs locaux d’un ensemble commercial en une fois. Votre notaire vérifie votre cas." },
       { question: "Faut-il prévenir le locataire avant de chercher un acheteur ?", texte: "Non. Nous cherchons d’abord un investisseur, sans annonce. Son offre est ensuite notifiée au locataire, qui peut acheter au même prix et aux mêmes conditions." },
       { question: "Vendez-vous les locaux en retail park ?", texte: "Oui, un local seul, plusieurs lots du même ensemble ou le retail park entier. Nos acquéreurs vont de l’investisseur privé aux sociétés capables d’acheter un ensemble entier." },
     ],
@@ -86,8 +104,9 @@ export const PAGES_VENDRE_MURS: Record<string, PageMursDef> = {
     metaDesc: "Un local loué à une enseigne, plusieurs lots ou le retail park entier : nous le vendons sans annonce à des investisseurs privés et professionnels.",
     surtitre: "Vendre en retail park",
     h1: <>Vendre un local en <span className="accent">retail park</span>, ou le parc entier</>,
-    lead: <>Une moyenne surface louée à une enseigne, plusieurs lots ou l’ensemble : nos acquéreurs vont du particulier qui achète un local aux investisseurs capables de plusieurs dizaines, voire centaines de millions d’euros.</>,
+    lead: <>Une moyenne surface louée à une enseigne, plusieurs lots loués ou l’ensemble : nos acquéreurs vont du particulier qui achète un local aux investisseurs capables de plusieurs dizaines, voire centaines de millions d’euros.</>,
     type: "retail-park",
+    demande: { type: "retail", titre: <>Ce que nos investisseurs cherchent <span className="accent">en retail park</span></> },
     sections: [
       {
         surtitre: "Un lot ou l’ensemble",
@@ -122,17 +141,19 @@ export const PAGES_VENDRE_MURS: Record<string, PageMursDef> = {
     faq: [
       { question: "Le locataire a-t-il un droit de préférence en retail park ?", texte: "Oui pour la vente d’un local seul : il reçoit l’offre en premier. La loi l’écarte quand plusieurs locaux d’un ensemble commercial sont vendus en une fois, et pour la vente de l’ensemble entier. Votre notaire vérifie votre cas." },
       { question: "Comment se calcule le prix d’un local en retail park ?", texte: "Il part du loyer annuel, hors charges et hors taxes, et du rendement que les investisseurs demandent pour cette enseigne, ce bail et ce parc. La durée ferme restante du bail compte beaucoup : plus elle est longue, plus le rendement demandé baisse et plus le prix monte." },
+      { question: "Qu’est-ce qui fait le prix d’un local loué à une enseigne en retail park ?", texte: "La durée ferme qui reste au bail, la solidité de la société qui le signe, le loyer face à ceux du parc, et ce que le bail refacture au locataire. Le parc compte aussi : les enseignes qui attirent les clients, le parking, les cellules vides autour." },
       { question: "Faut-il vendre le parc entier ou lot par lot ?", texte: "Cela dépend des baux, des enseignes et de la taille du parc. Lot par lot, on touche plus d’acheteurs ; en une fois, on vend plus vite à un acheteur qui veut l’ensemble. Nous comparons les deux avec vous." },
     ],
   },
 
   entrepot: {
-    metaTitre: "Vendre un entrepôt ou un local d’activité loué",
-    metaDesc: "Petit local d’activité loué à des artisans ou grand entrepôt loué à une société : nous le vendons sans annonce aux investisseurs qui achètent ces biens.",
-    surtitre: "Vendre un entrepôt",
-    h1: <>Vendre un <span className="accent">entrepôt</span> ou un local d’activité</>,
+    metaTitre: "Vendre un local d’activité ou un entrepôt loué",
+    metaDesc: "Local d’activité loué à des artisans ou entrepôt loué à une société : nous le vendons sans annonce aux investisseurs qui achètent ces biens loués.",
+    surtitre: "Vendre un local d’activité",
+    h1: <>Vendre un <span className="accent">local d’activité</span> ou un entrepôt loué</>,
     lead: <>Petit local loué à des artisans, ou grand bâtiment loué à une société industrielle ou logistique : nous le présentons aux investisseurs qui achètent ce type de bien.</>,
     type: "entrepot",
+    demande: { type: "activite", titre: <>Ce que nos investisseurs cherchent <span className="accent">en locaux d’activité</span></> },
     sections: [
       {
         surtitre: "Deux familles de locaux",
@@ -166,6 +187,7 @@ export const PAGES_VENDRE_MURS: Record<string, PageMursDef> = {
     faq: [
       { question: "Combien vaut un entrepôt loué ?", texte: "Son prix part du loyer annuel, hors charges et hors taxes, et du rendement que les investisseurs demandent pour ce locataire, ce bail et ce bâtiment. L’emplacement et la possibilité de relouer comptent autant que le loyer : un bâtiment facile à relouer se vend sur un rendement plus bas, donc plus cher." },
       { question: "Peut-on vendre un entrepôt vide ?", texte: "Oui. Il se vend sur le loyer qu’un nouveau locataire paierait, moins le temps et les travaux pour le louer. Un bâtiment brut, bien desservi, trouve plus facilement preneur qu’un local aménagé pour un seul métier." },
+      { question: "Mon locataire a-t-il un droit de préférence ?", texte: "Seulement si le local est à usage commercial ou artisanal, par exemple loué à un artisan. La loi ne le prévoit pas pour un local industriel ou un entrepôt, ni pour la vente d’un ensemble entier. Votre bail et votre notaire le confirment pour votre cas." },
       { question: "Quelles différences entre un petit et un grand local d’activité ?", texte: "Un petit local loué à des artisans intéresse les investisseurs privés comme les professionnels. Un grand entrepôt loué à une société industrielle ou logistique n’intéresse que les professionnels. Les deux se vendent, mais pas aux mêmes acheteurs." },
     ],
   },
@@ -218,7 +240,7 @@ export const PAGES_VENDRE_MURS: Record<string, PageMursDef> = {
 
 export const PAGES_ESTIMER_MURS: Record<string, PageMursDef> = {
   "local-commercial": {
-    metaTitre: "Estimer un local commercial gratuitement",
+    metaTitre: "Estimer un local commercial loué ou libre, gratuitement",
     metaDesc: "Estimation gratuite d’un local commercial loué ou libre : loyer, bail, emplacement et rendement attendu par les investisseurs. Confidentielle.",
     surtitre: "Estimer un local commercial",
     h1: <>Estimer un <span className="accent">local commercial</span>, loué ou libre</>,
@@ -312,10 +334,10 @@ export const PAGES_ESTIMER_MURS: Record<string, PageMursDef> = {
   },
 
   "immeuble-de-bureaux": {
-    metaTitre: "Estimer un immeuble de bureaux à Paris",
+    metaTitre: "Valorisation et estimation d’un immeuble de bureaux à Paris",
     metaDesc: "Estimation gratuite d’un immeuble de bureaux à Paris, loué ou vide, en bureaux ou à transformer en hôtel ou en logements. Confidentielle.",
     surtitre: "Estimer un immeuble de bureaux",
-    h1: <>Estimer un <span className="accent">immeuble de bureaux</span> à Paris</>,
+    h1: <>Valorisation d’un <span className="accent">immeuble de bureaux</span> à Paris</>,
     lead: <>Loué, il s’estime sur son loyer et son bail. Vide, sur ce qu’un acheteur peut en faire : des bureaux à relouer, des logements ou un hôtel. L’estimation est gratuite et confidentielle.</>,
     type: "bureaux",
     sections: [

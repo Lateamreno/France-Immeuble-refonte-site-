@@ -6346,6 +6346,9 @@ section.lex-groupe[id]{scroll-margin-top:12px;}
 /* Murs, formulaire (MAV, 01/12/2026) : l'avertissement des bureaux, et le nombre de lots à l'adresse. */
 .form-avert{margin:0;padding:10px 0 10px 14px;border-left:2px solid var(--color-bronze);font-size:.88rem;line-height:1.5;color:var(--color-bronze-clair);}
 .lots--murs .lot{max-width:240px;}
+.murs-demande p+p{margin-top:8px;}
+.murs-demande__chiffre{font-family:var(--font-display);font-variation-settings:"wdth" var(--display-wdth),"wght" var(--display-wght);font-size:1.6em;color:var(--color-bronze);}
+.section--creme .murs-demande__chiffre{color:var(--color-bronze-profond);}
 .murs-note{max-width:70ch;margin:var(--space-m) auto 0;padding-left:14px;border-left:2px solid var(--color-bronze);font-size:.92rem;line-height:1.55;}
 .section--creme .murs-note{border-left-color:var(--color-bronze-profond);}
 .choices__aide{margin:-4px 0 8px;font-size:.8rem;color:var(--color-gris);}

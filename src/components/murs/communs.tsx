@@ -9,7 +9,7 @@ import { Chiffre } from "@/components/Chiffre";
 import { CarteVente } from "@/components/CarteVente";
 import { LigneDefilante } from "@/components/LigneDefilante";
 import { SITE, PREUVES, nombre } from "@/lib/site";
-import type { Chiffres } from "@/lib/chiffres";
+import type { Chiffres, TypeMurs, MotifRefusMurs } from "@/lib/chiffres";
 import type { Vente } from "@/lib/biens";
 
 /**
@@ -130,6 +130,78 @@ export function SectionEstimationMurs({ titre, texte, typeInitial }: {
           </div>
         </Reveal>
         <EstimationForm formulaire="estimer" murs typeInitial={typeInitial} />
+      </div>
+    </section>
+  );
+}
+
+/**
+ * « Ce que cherchent nos investisseurs » (MAV, 30/12/2026 : « on a les recherches de beaucoup
+ * d'invest et leurs retours »). Agrégats déposés par le BO dans `chiffres` : un type ne s'affiche
+ * qu'à partir de 10 acheteurs, ses motifs de refus qu'à partir de 30 refus sur douze mois, pour ne
+ * pas tirer de conclusion d'une poignée de cas. Section absente tant que rien n'est déposé.
+ */
+const SEUIL_ACHETEURS = 10;
+const SEUIL_REFUS = 30;
+const TYPE_LIBELLE: Record<TypeMurs, { titre: string; cherchent: string; picto: keyof typeof PICTOS_MURS }> = {
+  commerce: { titre: "Locaux commerciaux", cherchent: "cherchent un local commercial loué", picto: "boutique" },
+  retail: { titre: "Retail parks", cherchent: "cherchent un local en retail park", picto: "retail" },
+  activite: { titre: "Locaux d’activité et entrepôts", cherchent: "cherchent un local d’activité ou un entrepôt", picto: "entrepot" },
+  bureaux: { titre: "Bureaux", cherchent: "cherchent des bureaux loués", picto: "bureaux" },
+};
+const MOTIF_LIBELLE: Record<MotifRefusMurs, string> = {
+  prix: "le prix demandé",
+  rendement: "un rendement trop bas",
+  emplacement: "l’emplacement",
+  locataire: "le locataire",
+  bail: "le bail (durée, loyer)",
+  travaux: "des travaux à prévoir",
+  taille: "la taille ou le montant",
+};
+const pourcent = (x: number) => `${x.toLocaleString("fr-FR", { maximumFractionDigits: 1 })} %`;
+const montant = (x: number) =>
+  x >= 1_000_000 ? `${(x / 1_000_000).toLocaleString("fr-FR", { maximumFractionDigits: 1 })} M€` : `${nombre(Math.round(x / 1000) * 1000)} €`;
+
+export function SectionDemandeMurs({ chiffres, types, titre, fond = "section--creme" }: {
+  chiffres: Chiffres; types: TypeMurs[]; titre: ReactNode; fond?: string;
+}) {
+  const montres = types.filter((t) => (chiffres.demandeMurs[t].acheteurs ?? 0) >= SEUIL_ACHETEURS);
+  if (montres.length === 0) return null;
+  return (
+    <section className={`section ${fond}`}>
+      <div className="container">
+        <Reveal className="section__head tete-2col">
+          <Eyebrow>Ce que cherchent nos investisseurs</Eyebrow>
+          <h2>{titre}</h2>
+          <p className="lead">
+            Tirés des recherches actives de nos acquéreurs et de leurs réponses aux dossiers que nous leur avons envoyés
+            depuis un an.
+          </p>
+        </Reveal>
+        <div className={`grid grid--${montres.length >= 3 ? 3 : montres.length === 2 ? 2 : 1} grid--ligne-mob`}>
+          {montres.map((t) => {
+            const d = chiffres.demandeMurs[t];
+            const l = TYPE_LIBELLE[t];
+            const refus = (d.refusTotal ?? 0) >= SEUIL_REFUS ? d.refus.slice(0, 3) : [];
+            return (
+              <article key={t} className="card murs-carte murs-demande">
+                <span className="card__picto">{PICTOS_MURS[l.picto]}</span>
+                <h3>{l.titre}</h3>
+                <p><strong className="murs-demande__chiffre">{nombre(d.acheteurs as number)}</strong> investisseurs {l.cherchent}.</p>
+                {d.rendementMin != null && <p>Rendement minimum demandé : {pourcent(d.rendementMin)} en médiane.</p>}
+                {d.budgetMedian != null && <p>Budget médian : {montant(d.budgetMedian)}.</p>}
+                {refus.length > 0 && (
+                  <p>
+                    Quand ils refusent un dossier, c’est d’abord pour{" "}
+                    {refus.map((r, i) => (
+                      <span key={r.motif}>{i > 0 && (i === refus.length - 1 ? " et " : ", ")}{MOTIF_LIBELLE[r.motif]} ({pourcent(r.part)})</span>
+                    ))}.
+                  </p>
+                )}
+              </article>
+            );
+          })}
+        </div>
       </div>
     </section>
   );
