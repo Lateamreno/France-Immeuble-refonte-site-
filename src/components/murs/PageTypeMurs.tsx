@@ -35,7 +35,7 @@ export type PageMursDef = {
   /** Le type d'actif dans les recherches de nos investisseurs (bloc « Ce que recherchent nos investisseurs »). */
   demande?: { type: TypeMurs; titre: ReactNode };
   /** Les conseils pour attirer plus d'acquéreurs, juste après les recherches. */
-  conseils?: { titre: ReactNode; lead?: ReactNode; cartes: ConseilMurs[]; colonnes: 2 | 3 | 4 };
+  conseils?: { titre: ReactNode; lead?: ReactNode; cartes: ConseilMurs[]; colonnes: 2 | 3 | 4; exemple?: ReactNode };
   /** Pages Vendre : « Comment nous vendons », avec nos ventes de murs. */
   vente?: { titre: ReactNode; texte: string };
   formTitre: ReactNode;
@@ -91,6 +91,7 @@ export async function PageTypeMurs({ p }: { p: PageMursDef }) {
           titre={p.conseils.titre}
           lead={p.conseils.lead}
           colonnes={p.conseils.colonnes}
+          exemple={p.conseils.exemple}
           cartes={p.demande ? ordonnerConseils(p.conseils.cartes, ch, [p.demande.type]) : p.conseils.cartes}
           fond={fondConseils}
         />

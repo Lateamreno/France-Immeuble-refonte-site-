@@ -54,10 +54,10 @@ const TYPES_PAGE = ["commerce", "retail", "activite"] as const satisfies readonl
 
 /** Conseils de la page mère (MAV, 31/12/2026) : rédigés autrement que ceux des pages filles. */
 const CONSEILS: ConseilMurs[] = [
-  { picto: "pourcent", motif: "prix", titre: "Le bon prix de départ", texte: "Un prix calé sur les rendements du marché attire plusieurs offres, et la concurrence entre acquéreurs fait monter le prix." },
-  { picto: "dossier", titre: "Un dossier complet dès le premier envoi", texte: "Bail, avenants, quittances, taxe foncière, diagnostics, plans : un investisseur qui a tout en main se décide plus vite." },
-  { picto: "calendrier", motif: "bail", titre: "L’échéance du bail anticipée", texte: "Un renouvellement ou un nouveau bail signé avant la vente rassure les acheteurs et soutient le prix." },
-  { picto: "travaux", motif: "travaux", titre: "Les travaux chiffrés", texte: "Toiture, façade, mises aux normes : avec un devis, l’acheteur compte un montant connu, sans marge de précaution." },
+  { picto: "rendement", motif: "rendement", titre: "Remettre le loyer au niveau du marché", texte: "Un loyer resté bas se renégocie avec le locataire avant de vendre. Le prix de vos murs part du loyer : chaque euro de loyer compte." },
+  { picto: "calendrier", motif: "bail", titre: "Conclure une durée ferme", texte: "Un locataire engagé pour plusieurs années rassure les acquéreurs. La durée ferme se négocie souvent en même temps que le loyer." },
+  { picto: "pourcent", titre: "Refacturer la taxe foncière et les charges", texte: "Ce que le bail fait payer au locataire augmente le loyer net, celui que l’acquéreur achète. Un renouvellement est le bon moment pour le prévoir." },
+  { picto: "travaux", motif: "travaux", titre: "Faire chiffrer les travaux", texte: "Toiture, façade, mises aux normes : avec un devis, l’acquéreur compte un montant connu au lieu de se garder une marge." },
 ];
 
 export default async function MursCommerciaux() {
@@ -184,7 +184,8 @@ export default async function MursCommerciaux() {
 
       <SectionConseilsMurs
         titre={<>Bien préparer <span className="accent">la vente de vos murs</span></>}
-        lead="Un dossier bien préparé attire plus d’acquéreurs, donc plus d’offres. Voici ce que nous préparons avec vous."
+        lead="Une vente s’anticipe. Ce que vous décidez avant, avec votre locataire surtout, amène plus d’acquéreurs et de meilleures offres."
+        exemple={"Un exemple : un immeuble commercial d’environ 800\u00a0m², loué 90\u00a0000\u00a0€ par an, valait 1\u00a0280\u00a0000\u00a0€. Nous avons conseillé à sa propriétaire de renégocier le loyer et de conclure un bail ferme avant de vendre. L’immeuble s’est vendu 1\u00a0580\u00a0000\u00a0€, soit 300\u00a0000\u00a0€ de plus."}
         colonnes={4}
         cartes={ordonnerConseils(CONSEILS, ch, [...TYPES_PAGE])}
         fond="section--creme"

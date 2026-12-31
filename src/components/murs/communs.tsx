@@ -205,6 +205,8 @@ export function SectionDemandeMurs({ chiffres, types, titre, fond = "section--cr
 }
 
 /**
+ * Ce sont des conseils au propriétaire pour anticiper sa vente (bail, loyer, travaux), pas la préparation
+ * du dossier, qui est notre travail (MAV, 31/12/2026 : « le dossier c'est nous, préparer c'est eux »).
  * Les conseils qui suivent les recherches (MAV, 31/12/2026 : « non pas des freins à la vente mais des
  * astuces pour les anticiper avec les solutions qui peuvent permettre aux proprios d'avoir plus
  * d'acquéreurs et donc plus d'offres »). Une carte peut porter le motif de refus qu'elle prévient :
@@ -226,8 +228,10 @@ export function ordonnerConseils(cartes: ConseilMurs[], chiffres: Chiffres, type
   return cartes.map((c) => (c.motif ? avecMotif[i++] : c));
 }
 
-export function SectionConseilsMurs({ surtitre = "Nos conseils", titre, lead, cartes, colonnes, fond }: {
+export function SectionConseilsMurs({ surtitre = "Nos conseils", titre, lead, cartes, colonnes, fond, exemple }: {
   surtitre?: string; titre: ReactNode; lead?: ReactNode; cartes: ConseilMurs[]; colonnes: 2 | 3 | 4; fond: string;
+  /** Un cas réel sous les cartes (MAV, 31/12/2026 : l'exemple du blog, le bail renégocié avant la vente). */
+  exemple?: ReactNode;
 }) {
   return (
     <section className={`section ${fond}`}>
@@ -242,6 +246,7 @@ export function SectionConseilsMurs({ surtitre = "Nos conseils", titre, lead, ca
             <CarteMurs key={c.titre} picto={PICTOS_MURS[c.picto]} titre={c.titre}>{c.texte}</CarteMurs>
           ))}
         </div>
+        {exemple && <p className="murs-note">{exemple}</p>}
       </div>
     </section>
   );

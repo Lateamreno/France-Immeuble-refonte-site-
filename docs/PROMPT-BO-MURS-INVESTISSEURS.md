@@ -1,4 +1,4 @@
-# Demande à la session BO : ce que cherchent et refusent nos investisseurs en murs (30/12/2026)
+# Demande à la session BO : ce que recherchent nos investisseurs en murs (30 et 31/12/2026)
 
 MAV, 30/12/2026 : « je veux qu'on axe nos pages sur le fait qu'on est spécialisés en biens loués car ce
 sont nos investisseurs. En termes de chiffres perso on a les recherches de beaucoup d'invest et leurs
@@ -6,7 +6,7 @@ retours. On sait ce qui leur plaît ou pas […] on en a pas mal qui cherchent d
 entrepôts, boutiques, retail […]. Tu peux demander au BO si t'as des questions (recherches, retours sur
 les propositions etc.). »
 
-Les pages des murs commerciaux du site (section `/murs-commerciaux/`) ont un bloc « Ce que cherchent
+Les pages des murs commerciaux du site (section `/murs-commerciaux/`) ont un bloc « Ce que recherchent
 nos investisseurs », par type de murs. Il reste invisible tant que le BO n'a rien déposé. Deux choses
 sont demandées : des agrégats déposés chaque jour (partie 1), et un export ponctuel pour écrire des
 textes à partir des retours des acquéreurs (partie 2).
@@ -35,13 +35,13 @@ Si le BO ne distingue pas `retail` de `commerce`, déposer seulement `commerce` 
 | `murs_<type>_budget_max` | le plus gros budget de ces recherches, en € : le 9e décile des budgets maximum ; les recherches « sans limite » ne comptent pas |
 | `murs_<type>_budget_median` | budget maximum de ces recherches, en médiane, en € (affiché en plus de la fourchette) |
 | `murs_<type>_rendement_min` | le rendement minimum le plus bas demandé dans ces recherches, en % (ex. `5.5`) : le 1er décile des rendements minimum, parmi les recherches qui en indiquent un au-dessus de zéro |
+| `murs_<type>_refus_total` | nombre de propositions de murs de ce type refusées par un acquéreur sur les douze derniers mois, avec un motif connu |
+| `murs_<type>_refus_<motif>` | part de ces refus dont c'est le motif principal, en % (de 0 à 100) |
 
 MAV, 31/12/2026 : « tu mets min et max prix et juste min rendement pas médiane. Ou alors médiane en plus
 des min/max ». Le site écrit « Budgets : de X à Y, Z en médiane » et « Rendement : à partir de R % ».
 Les déciles évitent qu'une seule recherche à 0 € ou à 100 M€ fasse la fourchette ; si le BO préfère le
 vrai minimum et le vrai maximum, le dire.
-| `murs_<type>_refus_total` | nombre de propositions de murs de ce type refusées par un acquéreur sur les douze derniers mois, avec un motif connu |
-| `murs_<type>_refus_<motif>` | part de ces refus dont c'est le motif principal, en % (de 0 à 100) |
 
 Motifs, dans la clé : `prix`, `rendement`, `emplacement`, `locataire`, `bail` (durée ou loyer),
 `travaux`, `taille` (surface ou montant). Un refus sans motif ou d'un autre motif ne compte pas dans

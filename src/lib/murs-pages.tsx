@@ -38,13 +38,14 @@ export const PAGES_VENDRE_MURS: Record<string, PageMursDef> = {
     demande: { type: "commerce", titre: <>Ce que nos investisseurs recherchent <span className="accent">en local commercial</span></> },
     conseils: {
       titre: <>Bien préparer la vente <span className="accent">de votre local commercial</span></>,
-      lead: "Un local bien présenté reçoit plus d’offres. Voici ce que nous préparons avec vous.",
+      lead: "Ce que vous décidez avec votre locataire avant de vendre fait une partie du prix. Quelques conseils pour anticiper.",
       colonnes: 4,
+      exemple: "Un exemple : en renégociant le loyer et en signant un bail ferme avant de vendre, une de nos clientes a vendu son immeuble commercial 300\u00a0000\u00a0€ plus cher.",
       cartes: [
-        { picto: "dossier", titre: "Les pièces du bail réunies", texte: "Bail, avenants, dernière révision du loyer, quittances, avis de taxe foncière, attestation ERP : envoyées d’un coup, elles permettent à l’acheteur de se décider vite." },
-        { picto: "rendement", motif: "rendement", titre: "Le loyer situé dans sa rue", texte: "Nous comparons votre loyer à ceux de la rue. Bas, il laisse à l’acheteur une marge pour l’avenir. Haut, il s’explique par l’ancienneté du locataire et la qualité de l’emplacement." },
-        { picto: "calendrier", motif: "bail", titre: "Une fin de bail préparée", texte: "Quand l’échéance approche, un renouvellement négocié avant la vente peut changer le rendement demandé, donc le prix." },
-        { picto: "local", motif: "emplacement", titre: "Les atouts du local montrés", texte: "Linéaire de vitrine, extraction, sous-sol, hauteur sous plafond : des photos et un plan coté montrent qu’il se relouerait sans peine." },
+        { picto: "calendrier", motif: "bail", titre: "Renouveler le bail avant l’échéance", texte: "Quand l’échéance approche, un renouvellement signé avant la vente donne à l’acquéreur de la visibilité sur son loyer." },
+        { picto: "rendement", motif: "rendement", titre: "Revoir un loyer resté bas", texte: "Un loyer sous le marché se rediscute avec le locataire, par exemple contre une durée ferme. Le prix de vos murs suit le loyer." },
+        { picto: "locataire", motif: "locataire", titre: "Bien choisir le prochain locataire", texte: "Si le local se libère, le choix du preneur compte : une enseigne ou un commerçant solide, sur un bail bien rédigé, valorise vos murs." },
+        { picto: "travaux", motif: "travaux", titre: "Mettre le local en règle", texte: "Extraction, accessibilité, diagnostics : ce qui est réglé avant la vente ne se discute plus pendant." },
       ],
     },
     sections: [
@@ -67,7 +68,7 @@ export const PAGES_VENDRE_MURS: Record<string, PageMursDef> = {
         colonnes: 4,
         cartes: [
           { picto: "locataire", titre: "Qui signe le bail", texte: "Société mère, filiale ou commerçant en nom propre : l’investisseur regarde la solidité de celui qui paie le loyer et la garantie donnée, pas le nom sur la vitrine." },
-          { picto: "calendrier", titre: "La durée du bail", texte: "La durée ferme, pendant laquelle le locataire ne peut pas partir. Le temps qui reste avant l’échéance, quand le loyer est sous le marché. Et la tacite prolongation : passé douze ans, le loyer peut être déplafonné." },
+          { picto: "calendrier", titre: "La durée du bail", texte: "Fermeté, prochaine échéance, tacite prolongation : selon le niveau du loyer et la qualité du locataire, les acquéreurs sont très attentifs à la durée. Elle détermine le risque, donc le prix." },
           { picto: "rendement", titre: "Le loyer face au marché", texte: "Au niveau du marché ou en dessous, il rassure. Au-dessus, il inquiète pour la suite. Les franchises et les travaux offerts à l’entrée comptent aussi." },
           { picto: "pourcent", titre: "Ce qui est refacturé", texte: "Taxe foncière, charges, assurance : ce que le bail fait payer au locataire. L’investisseur achète le loyer net de ces frais." },
         ],
@@ -120,13 +121,13 @@ export const PAGES_VENDRE_MURS: Record<string, PageMursDef> = {
     demande: { type: "retail", titre: <>Ce que nos investisseurs recherchent <span className="accent">en retail park</span></> },
     conseils: {
       titre: <>Bien préparer la vente <span className="accent">de vos murs en retail park</span></>,
-      lead: "L’acheteur d’un local regarde aussi le parc autour. Voici ce que nous préparons avec vous.",
+      lead: "En retail park, le prix d’un lot dépend aussi des baux voisins et de l’état du parc. Quelques conseils pour anticiper.",
       colonnes: 4,
       cartes: [
-        { picto: "parc", motif: "emplacement", titre: "Le parc décrit en entier", texte: "Les enseignes présentes, les cellules vides, la fréquentation quand elle est connue, le parking : la santé du parc rassure l’acheteur d’un seul lot." },
-        { picto: "pourcent", motif: "bail", titre: "Les charges du parc expliquées", texte: "Le budget de charges, la part refacturée aux enseignes, les travaux votés : des chiffres clairs donnent confiance dans le loyer net." },
-        { picto: "lots", motif: "taille", titre: "Le lot et l’ensemble proposés", texte: "Quand vous détenez plusieurs lots, les présenter un par un et ensemble touche à la fois les acheteurs de lots et ceux qui veulent l’ensemble." },
-        { picto: "travaux", motif: "travaux", titre: "L’état du bâtiment documenté", texte: "Toiture, étanchéité, parking, mises aux normes : un état récent et des devis répondent d’avance aux questions des acheteurs." },
+        { picto: "bail", motif: "bail", titre: "Allonger les baux des enseignes", texte: "Une durée ferme renégociée avec l’enseigne avant la vente rassure l’acquéreur sur son loyer." },
+        { picto: "parc", motif: "emplacement", titre: "Relouer les cellules vides", texte: "Un parc plein se vend mieux qu’un parc aux vitrines vides, même pour l’acheteur d’un seul lot." },
+        { picto: "lots", motif: "taille", titre: "Décider : un lot ou l’ensemble", texte: "Vendre lot par lot ou en une fois ne touche pas les mêmes acquéreurs. Le choix se fait avant la mise en vente." },
+        { picto: "travaux", motif: "travaux", titre: "Programmer les gros travaux", texte: "Toiture, étanchéité, parking : faits ou chiffrés avant la vente, ils ne pèsent plus sur les offres." },
       ],
     },
     sections: [
@@ -178,13 +179,13 @@ export const PAGES_VENDRE_MURS: Record<string, PageMursDef> = {
     demande: { type: "activite", titre: <>Ce que nos investisseurs recherchent <span className="accent">en locaux d’activité</span></> },
     conseils: {
       titre: <>Bien préparer la vente <span className="accent">de votre local d’activité</span></>,
-      lead: "Un acheteur pense à la suite : l’entretien du bâtiment, et à qui il pourrait le relouer. Voici ce que nous préparons avec vous.",
+      lead: "Un acquéreur regarde le bail en place et la facilité de relouer. Les deux se travaillent avant la vente. Quelques conseils pour anticiper.",
       colonnes: 4,
       cartes: [
-        { picto: "entrepot", titre: "Une fiche technique précise", texte: "Hauteur libre, quais et portes, charge au sol, puissance électrique, part de bureaux : ce sont les premières questions d’un acheteur." },
-        { picto: "travaux", motif: "travaux", titre: "Les travaux à venir chiffrés", texte: "Toiture, amiante, sprinklage, mises aux normes : avec des devis, l’acheteur compte un montant connu, sans marge de précaution." },
-        { picto: "bail", motif: "bail", titre: "Un bail clair sur qui paie quoi", texte: "Gros travaux, taxe foncière, entretien : un bail net sur ces points rassure l’investisseur sur le loyer qu’il touchera vraiment." },
-        { picto: "reversible", motif: "locataire", titre: "La réversibilité démontrée", texte: "Plans, divisions possibles, autres activités envisageables : montrer qu’un autre locataire pourrait s’y installer rassure sur la suite." },
+        { picto: "bail", motif: "bail", titre: "Sécuriser le locataire en place", texte: "Un renouvellement ou une durée ferme signés avant la vente donnent de la visibilité sur le loyer." },
+        { picto: "pourcent", titre: "Clarifier qui paie quoi", texte: "Gros travaux, taxe foncière, entretien : un avenant qui le précise lève les doutes d’un investisseur." },
+        { picto: "travaux", motif: "travaux", titre: "Traiter la toiture et les mises aux normes", texte: "Faits ou chiffrés par devis avant la vente, ces travaux deviennent un montant connu." },
+        { picto: "reversible", motif: "locataire", titre: "Garder un bâtiment facile à relouer", texte: "Éviter les aménagements propres à un seul métier, ou prévoir leur remise en état : un bâtiment polyvalent attire plus d’acquéreurs." },
       ],
     },
     sections: [
