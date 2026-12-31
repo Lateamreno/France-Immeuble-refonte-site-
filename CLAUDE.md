@@ -1288,6 +1288,10 @@ ne voit que ses lignes. Toujours du dépôt, jamais de la lecture.
   les baux ou cellules des voisins et « un lot ou l'ensemble » en retail park (« difficile si on a qu'un lot »).
   Pas de « Clarifier qui paie quoi » (MAV : « j'aime pas ») : « Refacturer charges et taxe foncière ». Les mots changent
   d'une page à l'autre pour que Google n'y voie pas un texte copié, pas le fond.
+  **Gardés tels quels** (MAV, 31/12/2026 : « on garde ») : sur la page retail park, « Du local seul au parc entier », la
+  carte « Le parc » et la question « Faut-il vendre le parc entier ou lot par lot ? » ; sur la page local d'activité, la
+  section « Ce qui fait le prix » (toiture, état technique). **Demande au BO collée par MAV le 31/12/2026**
+  (`docs/PROMPT-BO-MURS-INVESTISSEURS.md`, fourchette en déciles) : réponse attendue.
 - **Faux formulaires de robots** (MAV, 23/11/2026 : « je reçois des faux formulaires », puis « je veux pas que le
   formulaire devienne dur à remplir […] pas de code par email ») : **rien de visible pour le visiteur**, ni code, ni
   case à cocher, ni question. Trois couches (`src/lib/anti-robots.ts`, `src/components/antiRobots.tsx`) : champ piège
