@@ -1279,7 +1279,7 @@ ne voit que ses lignes. Toujours du dépôt, jamais de la lecture.
   ne plus écrire « voici ce que nous préparons avec vous » ni parler de pièces à réunir dans ces sections. **Exemple du
   blog** sous les cartes (`exemple` de `SectionConseilsMurs`, tiré de « Comment vendre un immeuble plus cher ») : immeuble
   commercial d'environ 800 m² loué 90 000 € par an, loyer renégocié et bail ferme avant la vente, 1 280 000 € puis vendu
-  1 580 000 € ; laissé anonyme comme dans l'article (ni Orsay ni l'école, à ajouter seulement si MAV le demande).
+  1 580 000 € ; **Orsay et « une école » sont dits, le nom de l'école jamais** (MAV, 31/12/2026).
 - **Faux formulaires de robots** (MAV, 23/11/2026 : « je reçois des faux formulaires », puis « je veux pas que le
   formulaire devienne dur à remplir […] pas de code par email ») : **rien de visible pour le visiteur**, ni code, ni
   case à cocher, ni question. Trois couches (`src/lib/anti-robots.ts`, `src/components/antiRobots.tsx`) : champ piège

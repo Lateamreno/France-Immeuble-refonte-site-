@@ -185,7 +185,7 @@ export default async function MursCommerciaux() {
       <SectionConseilsMurs
         titre={<>Bien préparer <span className="accent">la vente de vos murs</span></>}
         lead="Une vente s’anticipe. Ce que vous décidez avant, avec votre locataire surtout, amène plus d’acquéreurs et de meilleures offres."
-        exemple={"Un exemple : un immeuble commercial d’environ 800\u00a0m², loué 90\u00a0000\u00a0€ par an, valait 1\u00a0280\u00a0000\u00a0€. Nous avons conseillé à sa propriétaire de renégocier le loyer et de conclure un bail ferme avant de vendre. L’immeuble s’est vendu 1\u00a0580\u00a0000\u00a0€, soit 300\u00a0000\u00a0€ de plus."}
+        exemple={"Un exemple : à Orsay, un immeuble d’environ 800\u00a0m², loué à une école 90\u00a0000\u00a0€ par an, valait 1\u00a0280\u00a0000\u00a0€. Nous avons conseillé à sa propriétaire de renégocier le loyer et de conclure un bail ferme avant de vendre. L’immeuble s’est vendu 1\u00a0580\u00a0000\u00a0€, soit 300\u00a0000\u00a0€ de plus."}
         colonnes={4}
         cartes={ordonnerConseils(CONSEILS, ch, [...TYPES_PAGE])}
         fond="section--creme"

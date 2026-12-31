@@ -40,7 +40,7 @@ export const PAGES_VENDRE_MURS: Record<string, PageMursDef> = {
       titre: <>Bien préparer la vente <span className="accent">de votre local commercial</span></>,
       lead: "Ce que vous décidez avec votre locataire avant de vendre fait une partie du prix. Quelques conseils pour anticiper.",
       colonnes: 4,
-      exemple: "Un exemple : en renégociant le loyer et en signant un bail ferme avant de vendre, une de nos clientes a vendu son immeuble commercial 300\u00a0000\u00a0€ plus cher.",
+      exemple: "Un exemple : à Orsay, en renégociant le loyer et en signant un bail ferme avec l’école locataire avant de vendre, une de nos clientes a vendu son immeuble 300\u00a0000\u00a0€ plus cher.",
       cartes: [
         { picto: "calendrier", motif: "bail", titre: "Renouveler le bail avant l’échéance", texte: "Quand l’échéance approche, un renouvellement signé avant la vente donne à l’acquéreur de la visibilité sur son loyer." },
         { picto: "rendement", motif: "rendement", titre: "Revoir un loyer resté bas", texte: "Un loyer sous le marché se rediscute avec le locataire, par exemple contre une durée ferme. Le prix de vos murs suit le loyer." },
