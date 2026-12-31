@@ -3,7 +3,7 @@ import { Eyebrow } from "@/components/Eyebrow";
 import { Reveal } from "@/components/Reveal";
 import { SectionFaq, type QR } from "@/components/SectionFaq";
 import { BoutonFixeMobile } from "@/components/BoutonFixeMobile";
-import { CarteMurs, HeroMurs, PICTOS_MURS, SectionDemandeMurs, SectionEstimationMurs, SectionVenteMurs, estUneVenteDeMurs, type PhotoMurs } from "./communs";
+import { CarteMurs, HeroMurs, PICTOS_MURS, SectionConseilsMurs, SectionDemandeMurs, SectionEstimationMurs, SectionVenteMurs, demandeVisible, estUneVenteDeMurs, ordonnerConseils, type ConseilMurs, type PhotoMurs } from "./communs";
 import { ventes as lesVentes } from "@/lib/biens";
 import { chiffres as lesChiffres, type TypeMurs } from "@/lib/chiffres";
 
@@ -32,8 +32,10 @@ export type PageMursDef = {
   /** Le type déjà choisi dans le formulaire. */
   type: string;
   sections: SectionDef[];
-  /** Le type d'actif dans les recherches de nos investisseurs (bloc « Ce que cherchent nos investisseurs »). */
+  /** Le type d'actif dans les recherches de nos investisseurs (bloc « Ce que recherchent nos investisseurs »). */
   demande?: { type: TypeMurs; titre: ReactNode };
+  /** Les conseils pour attirer plus d'acquéreurs, juste après les recherches. */
+  conseils?: { titre: ReactNode; lead?: ReactNode; cartes: ConseilMurs[]; colonnes: 2 | 3 | 4 };
   /** Pages Vendre : « Comment nous vendons », avec nos ventes de murs. */
   vente?: { titre: ReactNode; texte: string };
   formTitre: ReactNode;
@@ -47,6 +49,12 @@ const FONDS = ["section--noir-2", "section--creme", "section--noir-2", "section-
 export async function PageTypeMurs({ p }: { p: PageMursDef }) {
   const [toutes, ch] = await Promise.all([p.vente ? lesVentes() : Promise.resolve([]), lesChiffres()]);
   const ventesMurs = toutes.filter(estUneVenteDeMurs).slice(0, 3);
+  /* Les fonds alternent d'une section à l'autre, que le bloc des recherches soit affiché ou non. */
+  const autre = (f: string) => (f === "section--creme" ? "section--noir-2" : "section--creme");
+  const fondDerniere = FONDS[(p.sections.length - 1) % FONDS.length];
+  const avecDemande = !!p.demande && demandeVisible(ch, [p.demande.type]);
+  const fondDemande = autre(fondDerniere);
+  const fondConseils = autre(avecDemande ? fondDemande : fondDerniere);
   return (
     <>
       <HeroMurs surtitre={p.surtitre} chiffres={ch} lead={p.lead} photo={p.type as PhotoMurs}>{p.h1}</HeroMurs>
@@ -74,7 +82,17 @@ export async function PageTypeMurs({ p }: { p: PageMursDef }) {
           chiffres={ch}
           types={[p.demande.type]}
           titre={p.demande.titre}
-          fond={FONDS[(p.sections.length - 1) % FONDS.length] === "section--creme" ? "section--noir-2" : "section--creme"}
+          fond={fondDemande}
+        />
+      )}
+
+      {p.conseils && (
+        <SectionConseilsMurs
+          titre={p.conseils.titre}
+          lead={p.conseils.lead}
+          colonnes={p.conseils.colonnes}
+          cartes={p.demande ? ordonnerConseils(p.conseils.cartes, ch, [p.demande.type]) : p.conseils.cartes}
+          fond={fondConseils}
         />
       )}
 

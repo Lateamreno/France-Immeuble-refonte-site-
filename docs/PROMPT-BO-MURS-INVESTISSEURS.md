@@ -41,7 +41,9 @@ Motifs, dans la clé : `prix`, `rendement`, `emplacement`, `locataire`, `bail` (
 `refus_total`. Si les motifs du BO sont du texte libre, merci de nous dire comment vous pouvez les
 ranger dans ces catégories, ou lesquelles vous avez vraiment.
 
-Le site n'affiche un type qu'à partir de 10 acheteurs, et ses motifs de refus qu'à partir de 30 refus.
+Le site n'affiche un type qu'à partir de 10 acheteurs. Les motifs de refus ne sont jamais affichés
+(MAV, 31/12/2026 : « c'est trop négatif ») : à partir de 30 refus, ils rangent seulement les conseils
+qui suivent (« Comment attirer plus d'acquéreurs »), le plus fréquent en premier.
 
 ## 2. Export ponctuel des retours des acquéreurs sur les murs
 

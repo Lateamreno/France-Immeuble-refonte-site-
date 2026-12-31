@@ -58,6 +58,14 @@ export const PICTOS_MURS = {
   lots: trace(<><path d="M6 14h16v12H6zM26 14h16v12H26zM6 30h16v12H6zM26 30h16v12H26z" /><path d="M14 6v8M34 6v8" /></>),
   parc: trace(<><path d="M4 22h40M6 22V12h36v10" /><path d="M8 22v18M40 22v18M8 40h32" /><path d="M14 30h6v10M28 30h6v10" /><path d="M10 16h8M22 16h8M34 16h4" /></>),
   camion: trace(<><path d="M4 14h24v20H4zM28 22h9l6 6v6H28z" /><circle cx="12" cy="36" r="3.5" /><circle cx="35" cy="36" r="3.5" /></>),
+  particuliers: trace(<><circle cx="17" cy="16" r="6" /><circle cx="33" cy="18" r="5" /><path d="M5 40c1-8 6-12 12-12s11 4 12 12" /><path d="M30 28c6 0 11 4 12 12" /></>),
+  mallette: trace(<><path d="M6 16h36v24H6z" /><path d="M18 16v-5h12v5M6 26h36M21 26v4h6v-4" /></>),
+  institution: trace(<><path d="M6 18 24 8l18 10z" /><path d="M11 22v14M19 22v14M29 22v14M37 22v14M6 38h36M5 42h38" /></>),
+  dossier: trace(<><path d="M6 12h13l4 5h19v23H6z" /><path d="M14 26h20M14 32h14" /></>),
+  cible: trace(<><circle cx="24" cy="24" r="16" /><circle cx="24" cy="24" r="9" /><circle cx="24" cy="24" r="2.5" /></>),
+  offre: trace(<><circle cx="24" cy="24" r="17" /><path d="M16 24l6 6 11-12" /></>),
+  calendrier: trace(<><path d="M8 12h32v28H8zM8 20h32M16 7v9M32 7v9" /><path d="M15 27h5M22 27h5M29 27h5M15 33h5M22 33h5" /></>),
+  travaux: trace(<><path d="M30 6a10 10 0 0 0-9 13L7 33l8 8 14-14a10 10 0 0 0 13-9l-6 5-6-2-2-6z" /></>),
 };
 
 export function CarteMurs({ picto, titre, children, lien }: {
@@ -136,27 +144,21 @@ export function SectionEstimationMurs({ titre, texte, typeInitial }: {
 }
 
 /**
- * « Ce que cherchent nos investisseurs » (MAV, 30/12/2026 : « on a les recherches de beaucoup
+ * « Ce que recherchent nos investisseurs » (MAV, 30/12/2026 : « on a les recherches de beaucoup
  * d'invest et leurs retours »). Agrégats déposés par le BO dans `chiffres` : un type ne s'affiche
- * qu'à partir de 10 acheteurs, ses motifs de refus qu'à partir de 30 refus sur douze mois, pour ne
- * pas tirer de conclusion d'une poignée de cas. Section absente tant que rien n'est déposé.
+ * qu'à partir de 10 acheteurs. Section absente tant que rien n'est déposé.
+ * Les motifs de refus ne s'affichent pas (MAV, 31/12/2026 : « c'est trop négatif ») : ils rangent
+ * seulement les conseils de la section suivante (`ordonnerConseils`), à partir de 30 refus.
  */
 const SEUIL_ACHETEURS = 10;
 const SEUIL_REFUS = 30;
+export const demandeVisible = (chiffres: Chiffres, types: TypeMurs[]) =>
+  types.some((t) => (chiffres.demandeMurs[t].acheteurs ?? 0) >= SEUIL_ACHETEURS);
 const TYPE_LIBELLE: Record<TypeMurs, { titre: string; cherchent: string; picto: keyof typeof PICTOS_MURS }> = {
   commerce: { titre: "Locaux commerciaux", cherchent: "cherchent un local commercial loué", picto: "boutique" },
   retail: { titre: "Retail parks", cherchent: "cherchent un local en retail park", picto: "retail" },
   activite: { titre: "Locaux d’activité et entrepôts", cherchent: "cherchent un local d’activité ou un entrepôt", picto: "entrepot" },
   bureaux: { titre: "Bureaux", cherchent: "cherchent des bureaux loués", picto: "bureaux" },
-};
-const MOTIF_LIBELLE: Record<MotifRefusMurs, string> = {
-  prix: "le prix demandé",
-  rendement: "un rendement trop bas",
-  emplacement: "l’emplacement",
-  locataire: "le locataire",
-  bail: "le bail (durée, loyer)",
-  travaux: "des travaux à prévoir",
-  taille: "la taille ou le montant",
 };
 const pourcent = (x: number) => `${x.toLocaleString("fr-FR", { maximumFractionDigits: 1 })} %`;
 const montant = (x: number) =>
@@ -171,18 +173,14 @@ export function SectionDemandeMurs({ chiffres, types, titre, fond = "section--cr
     <section className={`section ${fond}`}>
       <div className="container">
         <Reveal className="section__head tete-2col">
-          <Eyebrow>Ce que cherchent nos investisseurs</Eyebrow>
+          <Eyebrow>Ce que recherchent nos investisseurs</Eyebrow>
           <h2>{titre}</h2>
-          <p className="lead">
-            Tirés des recherches actives de nos acquéreurs et de leurs réponses aux dossiers que nous leur avons envoyés
-            depuis un an.
-          </p>
+          <p className="lead">Tirés des recherches en cours de nos acquéreurs, mises à jour chaque jour.</p>
         </Reveal>
         <div className={`grid grid--${montres.length >= 3 ? 3 : montres.length === 2 ? 2 : 1} grid--ligne-mob`}>
           {montres.map((t) => {
             const d = chiffres.demandeMurs[t];
             const l = TYPE_LIBELLE[t];
-            const refus = (d.refusTotal ?? 0) >= SEUIL_REFUS ? d.refus.slice(0, 3) : [];
             return (
               <article key={t} className="card murs-carte murs-demande">
                 <span className="card__picto">{PICTOS_MURS[l.picto]}</span>
@@ -190,17 +188,52 @@ export function SectionDemandeMurs({ chiffres, types, titre, fond = "section--cr
                 <p><strong className="murs-demande__chiffre">{nombre(d.acheteurs as number)}</strong> investisseurs {l.cherchent}.</p>
                 {d.rendementMin != null && <p>Rendement minimum demandé : {pourcent(d.rendementMin)} en médiane.</p>}
                 {d.budgetMedian != null && <p>Budget médian : {montant(d.budgetMedian)}.</p>}
-                {refus.length > 0 && (
-                  <p>
-                    Quand ils refusent un dossier, c’est d’abord pour{" "}
-                    {refus.map((r, i) => (
-                      <span key={r.motif}>{i > 0 && (i === refus.length - 1 ? " et " : ", ")}{MOTIF_LIBELLE[r.motif]} ({pourcent(r.part)})</span>
-                    ))}.
-                  </p>
-                )}
               </article>
             );
           })}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/**
+ * Les conseils qui suivent les recherches (MAV, 31/12/2026 : « non pas des freins à la vente mais des
+ * astuces pour les anticiper avec les solutions qui peuvent permettre aux proprios d'avoir plus
+ * d'acquéreurs et donc plus d'offres »). Une carte peut porter le motif de refus qu'elle prévient :
+ * quand le BO a déposé au moins 30 refus pour ces types, ces cartes passent dans l'ordre des refus
+ * les plus fréquents, les autres gardent leur place. Aucun chiffre de refus à l'écran.
+ */
+export type ConseilMurs = { picto: keyof typeof PICTOS_MURS; titre: string; texte: ReactNode; motif?: MotifRefusMurs };
+export function ordonnerConseils(cartes: ConseilMurs[], chiffres: Chiffres, types: TypeMurs[]): ConseilMurs[] {
+  const part: Partial<Record<MotifRefusMurs, number>> = {};
+  let total = 0;
+  for (const t of types) {
+    const d = chiffres.demandeMurs[t];
+    total += d.refusTotal ?? 0;
+    for (const r of d.refus) part[r.motif] = (part[r.motif] ?? 0) + r.part * (d.refusTotal ?? 0);
+  }
+  if (total < SEUIL_REFUS) return cartes;
+  const avecMotif = cartes.filter((c) => c.motif).sort((a, b) => (part[b.motif!] ?? 0) - (part[a.motif!] ?? 0));
+  let i = 0;
+  return cartes.map((c) => (c.motif ? avecMotif[i++] : c));
+}
+
+export function SectionConseilsMurs({ surtitre = "Nos conseils", titre, lead, cartes, colonnes, fond }: {
+  surtitre?: string; titre: ReactNode; lead?: ReactNode; cartes: ConseilMurs[]; colonnes: 2 | 3 | 4; fond: string;
+}) {
+  return (
+    <section className={`section ${fond}`}>
+      <div className="container">
+        <Reveal className="section__head tete-2col">
+          <Eyebrow>{surtitre}</Eyebrow>
+          <h2>{titre}</h2>
+          {lead && <p className="lead">{lead}</p>}
+        </Reveal>
+        <div className={`grid grid--${colonnes} grid--ligne-mob`}>
+          {cartes.map((c) => (
+            <CarteMurs key={c.titre} picto={PICTOS_MURS[c.picto]} titre={c.titre}>{c.texte}</CarteMurs>
+          ))}
         </div>
       </div>
     </section>

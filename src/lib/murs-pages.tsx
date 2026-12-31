@@ -30,12 +30,23 @@ export const titreMurs = (t: string) => (t.length + " | France Immeuble".length 
 export const PAGES_VENDRE_MURS: Record<string, PageMursDef> = {
   "local-commercial": {
     metaTitre: "Vendre un local commercial loué ou occupé à un investisseur",
-    metaDesc: "Boutique, restaurant ou agence en pied d’immeuble, loué à un commerçant ou à une grande enseigne : nous le vendons sans annonce à nos investisseurs.",
+    metaDesc: "Boutique, restaurant ou agence en pied d’immeuble, loué à un commerçant ou à une grande enseigne : nous le vendons à l’investisseur qui en offre le plus.",
     surtitre: "Vendre un local commercial loué",
     h1: <>Vendre un <span className="accent">local commercial loué</span> à un investisseur</>,
-    lead: <>Boutique, restaurant ou agence en pied d’immeuble, loué à un commerçant ou à une grande enseigne : nous le présentons sans annonce aux investisseurs qui cherchent ces murs. Nous vendons aussi les locaux libres.</>,
+    lead: <>Boutique, restaurant ou agence en pied d’immeuble, loué à un commerçant ou à une grande enseigne. Nous l’estimons comme nos investisseurs, nous montrons son dossier sous son meilleur jour et nous le proposons à ceux qui cherchent ce local. Nous vendons aussi les locaux libres.</>,
     type: "local-commercial",
-    demande: { type: "commerce", titre: <>Ce que nos investisseurs cherchent <span className="accent">en local commercial</span></> },
+    demande: { type: "commerce", titre: <>Ce que nos investisseurs recherchent <span className="accent">en local commercial</span></> },
+    conseils: {
+      titre: <>Comment attirer plus d’investisseurs <span className="accent">sur votre local ?</span></>,
+      lead: "Plus d’acquéreurs intéressés, c’est plus d’offres. Voici ce qui se prépare avant la mise en vente.",
+      colonnes: 4,
+      cartes: [
+        { picto: "dossier", titre: "Les pièces du bail réunies", texte: "Bail, avenants, dernière révision du loyer, quittances, avis de taxe foncière, attestation ERP : envoyées d’un coup, elles évitent les allers-retours qui refroidissent un acheteur." },
+        { picto: "rendement", motif: "rendement", titre: "Le loyer situé dans sa rue", texte: "Nous comparons votre loyer à ceux de la rue. Bas, il laisse à l’acheteur une marge pour l’avenir. Haut, il s’explique par l’ancienneté du locataire et la qualité de l’emplacement." },
+        { picto: "calendrier", motif: "bail", titre: "Une fin de bail préparée", texte: "Quand l’échéance approche, un renouvellement négocié avant la vente peut changer le rendement demandé, donc le prix." },
+        { picto: "local", motif: "emplacement", titre: "Les atouts du local montrés", texte: "Linéaire de vitrine, extraction, sous-sol, hauteur sous plafond : des photos et un plan coté montrent qu’il se relouerait sans peine." },
+      ],
+    },
     sections: [
       {
         surtitre: "Ce que cherchent nos investisseurs",
@@ -50,17 +61,17 @@ export const PAGES_VENDRE_MURS: Record<string, PageMursDef> = {
         ],
       },
       {
-        surtitre: "Loué à une grande enseigne",
-        titre: <>Un bail d’enseigne, <span className="accent">bien présenté, se paie</span></>,
-        lead: "Une enseigne nationale attire les investisseurs qui veulent un loyer sûr. Ce qu’ils regardent dans son bail fait varier le rendement qu’ils demandent, donc votre prix.",
-        colonnes: 2,
+        surtitre: "Le bail commercial",
+        titre: <>Que regardent les investisseurs <span className="accent">dans un bail commercial ?</span></>,
+        lead: "Signé par une grande enseigne ou par un commerçant installé depuis des années, le bail fait varier le rendement que l’investisseur demande, donc votre prix.",
+        colonnes: 4,
         cartes: [
-          { picto: "locataire", titre: "Qui signe le bail", texte: "La société mère ou une filiale, et la garantie donnée. Les investisseurs regardent la solidité de celui qui paie le loyer, pas seulement le nom sur la vitrine." },
-          { picto: "bail", titre: "La durée ferme restante", texte: "Six, neuf ou douze ans fermes rassurent plus qu’un bail que l’enseigne peut quitter dans un an. C’est souvent ce qui fait le plus varier le rendement demandé." },
-          { picto: "rendement", titre: "Le loyer face au marché", texte: "Au niveau du marché ou en dessous, il rassure. Au-dessus, il inquiète pour la fin du bail. Les franchises de loyer et les participations aux travaux accordées à l’entrée comptent aussi." },
-          { picto: "pourcent", titre: "Ce qui est refacturé", texte: "Taxe foncière, charges, assurance : ce que le bail fait payer au locataire. C’est le loyer net de ces frais que l’investisseur achète." },
+          { picto: "locataire", titre: "Qui signe le bail", texte: "Société mère, filiale ou commerçant en nom propre : l’investisseur regarde la solidité de celui qui paie le loyer et la garantie donnée, pas le nom sur la vitrine." },
+          { picto: "bail", titre: "La durée ferme restante", texte: "Six, neuf ou douze ans fermes rassurent plus qu’un bail que le locataire peut quitter à la prochaine échéance triennale." },
+          { picto: "rendement", titre: "Le loyer face au marché", texte: "Au niveau du marché ou en dessous, il rassure. Au-dessus, il inquiète pour la suite. Les franchises et les travaux offerts à l’entrée comptent aussi." },
+          { picto: "pourcent", titre: "Ce qui est refacturé", texte: "Taxe foncière, charges, assurance : ce que le bail fait payer au locataire. L’investisseur achète le loyer net de ces frais." },
         ],
-        note: "Vous allez signer avec une enseigne ? La durée ferme, les mesures d’accompagnement, les travaux et l’indexation décidés à la signature feront votre prix de revente. Parlez-nous-en avant de signer.",
+        note: "Vous allez signer un nouveau bail, avec une enseigne ou un commerçant ? La durée ferme, les mesures d’accompagnement, les travaux et l’indexation décidés à la signature feront votre prix de revente. Parlez-nous-en avant de signer.",
       },
       {
         surtitre: "Loué ou libre",
@@ -84,8 +95,8 @@ export const PAGES_VENDRE_MURS: Record<string, PageMursDef> = {
       },
     ],
     vente: {
-      titre: <>Présenté <span className="accent">sans annonce</span>, à ceux qui cherchent ce local</>,
-      texte: "Votre local n’est pas mis en ligne. Nous l’envoyons aux investisseurs dont la recherche correspond (ville, montant, type de locataire), avec un dossier complet. Votre locataire n’apprend pas la vente par une annonce.",
+      titre: <>Le bon dossier, <span className="accent">aux bons investisseurs</span></>,
+      texte: "Nous préparons un dossier d’investissement complet (bail, loyers, charges refacturées, diagnostics) et nous l’envoyons aux acquéreurs dont la recherche correspond : ville, montant, type de locataire. Nous comparons les offres avec vous et vérifions chacune.",
     },
     formTitre: <>Faites estimer votre <span className="accent">local commercial</span></>,
     formTexte: "L’adresse et quelques mots sur le loyer et le bail suffisent. L’estimation est gratuite et confidentielle.",
@@ -94,19 +105,30 @@ export const PAGES_VENDRE_MURS: Record<string, PageMursDef> = {
       { question: "Combien vaut mon local commercial ?", texte: "S’il est loué, son prix part du loyer annuel, hors charges et hors taxes, et du rendement que les investisseurs demandent pour ce locataire, ce bail et cet emplacement. Par exemple, 36 000 € de loyer par an sur un rendement de 6 % donnent 600 000 €, hors frais d’acquisition. S’il est libre, nous partons du loyer qu’un commerçant paierait aujourd’hui pour ce local." },
       { question: "Comment valoriser un local loué à une grande enseigne ?", texte: "En présentant ce que l’investisseur achète : qui signe le bail et quelle garantie le couvre, la durée ferme restante, le loyer face à ceux de la rue, ce qui est refacturé au locataire. Un dossier complet dès le premier envoi (bail, avenants, dernières quittances, taxe foncière) évite qu’un acheteur baisse son offre faute de réponse. Et si le bail n’est pas encore signé, ses conditions se préparent en pensant à la revente." },
       { question: "Mon locataire peut-il acheter les murs ?", texte: "Oui, si le local est à usage commercial ou artisanal. Quand il est vendu seul, le locataire a un droit de préférence : il reçoit l’offre en premier et a un mois pour l’accepter. Il y a des exceptions, par exemple la vente de l’immeuble entier ou de plusieurs locaux d’un ensemble commercial en une fois. Votre notaire vérifie votre cas." },
-      { question: "Faut-il prévenir le locataire avant de chercher un acheteur ?", texte: "Non. Nous cherchons d’abord un investisseur, sans annonce. Son offre est ensuite notifiée au locataire, qui peut acheter au même prix et aux mêmes conditions." },
+      { question: "Faut-il prévenir le locataire avant de chercher un acheteur ?", texte: "Non. Nous cherchons d’abord un investisseur. Son offre est ensuite notifiée au locataire, qui peut acheter au même prix et aux mêmes conditions." },
       { question: "Vendez-vous les locaux en retail park ?", texte: "Oui, un local seul, plusieurs lots du même ensemble ou le retail park entier. Nos acquéreurs vont de l’investisseur privé aux sociétés capables d’acheter un ensemble entier." },
     ],
   },
 
   "retail-park": {
     metaTitre: "Vendre un local en retail park, ou le parc entier",
-    metaDesc: "Un local loué à une enseigne, plusieurs lots ou le retail park entier : nous le vendons sans annonce à des investisseurs privés et professionnels.",
+    metaDesc: "Un local loué à une enseigne, plusieurs lots ou le retail park entier : nous le vendons aux investisseurs privés et professionnels qui en offrent le plus.",
     surtitre: "Vendre en retail park",
     h1: <>Vendre un local en <span className="accent">retail park</span>, ou le parc entier</>,
     lead: <>Une moyenne surface louée à une enseigne, plusieurs lots loués ou l’ensemble : nos acquéreurs vont du particulier qui achète un local aux investisseurs capables de plusieurs dizaines, voire centaines de millions d’euros.</>,
     type: "retail-park",
-    demande: { type: "retail", titre: <>Ce que nos investisseurs cherchent <span className="accent">en retail park</span></> },
+    demande: { type: "retail", titre: <>Ce que nos investisseurs recherchent <span className="accent">en retail park</span></> },
+    conseils: {
+      titre: <>Comment toucher plus d’acheteurs <span className="accent">en retail park ?</span></>,
+      lead: "L’acheteur d’un local regarde aussi le parc autour. Ce qu’il voudra savoir se prépare avant la mise en vente.",
+      colonnes: 4,
+      cartes: [
+        { picto: "parc", motif: "emplacement", titre: "Le parc décrit en entier", texte: "Les enseignes présentes, les cellules vides, la fréquentation quand elle est connue, le parking : la santé du parc rassure l’acheteur d’un seul lot." },
+        { picto: "pourcent", motif: "bail", titre: "Les charges du parc expliquées", texte: "Le budget de charges, la part refacturée aux enseignes, les travaux votés : des chiffres clairs évitent qu’un acheteur se garde une marge par prudence." },
+        { picto: "lots", motif: "taille", titre: "Le lot et l’ensemble proposés", texte: "Quand vous détenez plusieurs lots, les présenter un par un et ensemble touche à la fois les acheteurs de lots et ceux qui veulent l’ensemble." },
+        { picto: "travaux", motif: "travaux", titre: "L’état du bâtiment documenté", texte: "Toiture, étanchéité, parking, mises aux normes : un état récent et des devis répondent aux questions avant qu’elles ne pèsent sur l’offre." },
+      ],
+    },
     sections: [
       {
         surtitre: "Un lot ou l’ensemble",
@@ -133,7 +155,7 @@ export const PAGES_VENDRE_MURS: Record<string, PageMursDef> = {
     ],
     vente: {
       titre: <>Des acquéreurs <span className="accent">à chaque taille</span> de dossier</>,
-      texte: "Un local de quelques centaines de milliers d’euros et un parc entier n’intéressent pas les mêmes acheteurs. Nous présentons votre dossier, sans annonce, à ceux dont la recherche correspond.",
+      texte: "Un local de quelques centaines de milliers d’euros et un parc entier n’intéressent pas les mêmes acheteurs : particuliers, investisseurs professionnels, foncières. Nous proposons votre dossier à ceux dont la recherche correspond.",
     },
     formTitre: <>Faites estimer vos <span className="accent">murs en retail park</span></>,
     formTexte: "Indiquez l’adresse, le nombre de lots et quelques mots sur les baux. L’estimation est gratuite et confidentielle.",
@@ -148,12 +170,23 @@ export const PAGES_VENDRE_MURS: Record<string, PageMursDef> = {
 
   entrepot: {
     metaTitre: "Vendre un local d’activité ou un entrepôt loué",
-    metaDesc: "Local d’activité loué à des artisans ou entrepôt loué à une société : nous le vendons sans annonce aux investisseurs qui achètent ces biens loués.",
+    metaDesc: "Local d’activité loué à des artisans ou entrepôt loué à une société : nous le vendons aux investisseurs qui achètent ces biens loués, au meilleur prix.",
     surtitre: "Vendre un local d’activité",
     h1: <>Vendre un <span className="accent">local d’activité</span> ou un entrepôt loué</>,
     lead: <>Petit local loué à des artisans, ou grand bâtiment loué à une société industrielle ou logistique : nous le présentons aux investisseurs qui achètent ce type de bien.</>,
     type: "entrepot",
-    demande: { type: "activite", titre: <>Ce que nos investisseurs cherchent <span className="accent">en locaux d’activité</span></> },
+    demande: { type: "activite", titre: <>Ce que nos investisseurs recherchent <span className="accent">en locaux d’activité</span></> },
+    conseils: {
+      titre: <>Comment intéresser plus d’investisseurs <span className="accent">à votre bâtiment ?</span></>,
+      lead: "Un acheteur de local d’activité pense à la suite : ce que coûterait le bâtiment, et à qui il pourrait le relouer. Les réponses se préparent.",
+      colonnes: 4,
+      cartes: [
+        { picto: "entrepot", titre: "Une fiche technique précise", texte: "Hauteur libre, quais et portes, charge au sol, puissance électrique, part de bureaux : ce sont les premières questions d’un acheteur." },
+        { picto: "travaux", motif: "travaux", titre: "Les travaux à venir chiffrés", texte: "Toiture, amiante, sprinklage, mises aux normes : avec des devis, ils restent un montant connu au lieu d’une inquiétude que l’acheteur déduit de son offre." },
+        { picto: "bail", motif: "bail", titre: "Un bail clair sur qui paie quoi", texte: "Gros travaux, taxe foncière, entretien : un bail net sur ces points rassure l’investisseur sur le loyer qu’il touchera vraiment." },
+        { picto: "reversible", motif: "locataire", titre: "La réversibilité démontrée", texte: "Plans, divisions possibles, autres activités envisageables : montrer qu’un autre locataire pourrait s’y installer rassure sur la suite." },
+      ],
+    },
     sections: [
       {
         surtitre: "Deux familles de locaux",
@@ -178,7 +211,7 @@ export const PAGES_VENDRE_MURS: Record<string, PageMursDef> = {
       },
     ],
     vente: {
-      titre: <>Vendu <span className="accent">sans annonce</span>, au bon type d’acheteur</>,
+      titre: <>Proposé <span className="accent">au bon type d’acheteur</span></>,
       texte: "Nous présentons votre bien aux investisseurs dont la recherche correspond : privés pour un petit local, professionnels pour un grand entrepôt. Le dossier part complet, bail et diagnostics compris.",
     },
     formTitre: <>Faites estimer votre <span className="accent">entrepôt</span></>,
@@ -194,7 +227,7 @@ export const PAGES_VENDRE_MURS: Record<string, PageMursDef> = {
 
   "immeuble-de-bureaux": {
     metaTitre: "Vendre un immeuble de bureaux à Paris",
-    metaDesc: "Immeuble de bureaux à Paris, à garder en bureaux ou à transformer en hôtel ou en logements : nous le vendons sans annonce à des investisseurs.",
+    metaDesc: "Immeuble de bureaux à Paris, à garder en bureaux ou à transformer en hôtel ou en logements : nous le vendons aux investisseurs qui en offrent le plus.",
     surtitre: "Vendre un immeuble de bureaux",
     h1: <>Vendre un <span className="accent">immeuble de bureaux</span> à Paris</>,
     lead: <>Immeuble entier à garder en bureaux ou à transformer en hôtel ou en logements. Hors de Paris, nous vendons les immeubles de bureaux loués à de grandes sociétés, idéalement sur des baux fermes.</>,
@@ -224,7 +257,7 @@ export const PAGES_VENDRE_MURS: Record<string, PageMursDef> = {
       },
     ],
     vente: {
-      titre: <>Présenté <span className="accent">sans annonce</span>, aux bons acheteurs</>,
+      titre: <>Proposé <span className="accent">aux bons acheteurs</span></>,
       texte: "Investisseurs en bureaux, hôteliers, promoteurs de logements : nous présentons votre immeuble à ceux dont la recherche correspond, avec un dossier complet.",
     },
     formTitre: <>Faites estimer votre <span className="accent">immeuble de bureaux</span></>,

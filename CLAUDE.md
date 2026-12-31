@@ -1253,6 +1253,16 @@ ne voit que ses lignes. Toujours du dépôt, jamais de la lecture.
   Demande au BO : `docs/PROMPT-BO-MURS-INVESTISSEURS.md` (agrégats dans `chiffres`, export des retours sur les propositions
   de murs dans un Drive privé). Article à venir (MAV, « probablement ») : optimiser le bail à la signature (mesures
   d'accompagnement, travaux, révisions, durée).
+  **Retours de MAV (31/12/2026), sur la branche** : **ne plus écrire « sans annonce »** dans les murs ; le ton de toute la
+  section est l'investissement (« c'est notre métier ») : estimer comme l'investisseur, présenter le dossier sous son
+  meilleur jour, le proposer aux bons acquéreurs, obtenir l'offre la plus haute ; nos acquéreurs vont du particulier aux
+  semi-professionnels, professionnels, foncières et institutionnels ; **100 % investissement**, à la différence des agences
+  sectorisées qui louent ou vendent à des utilisateurs. Page mère : sections « Nos acquéreurs » et « Notre méthode »
+  (« Comment obtenir la meilleure offre pour vos murs ? »), « Comment nous estimons » retirée. Le bail d'enseigne devient
+  **« Que regardent les investisseurs dans un bail commercial ? »** (mêmes sous-titres, enseigne ou commerçant). **Plus aucun
+  motif de refus à l'écran** (« trop négatif ») : « Ce que recherchent nos investisseurs », puis une section de **conseils**
+  pour attirer plus d'acquéreurs (`SectionConseilsMurs`, `conseils` de `PageMursDef`), quatre cartes par page, rédigées
+  différemment sur chaque page ; les refus du BO, dès 30, rangent seulement ces cartes (`ordonnerConseils`).
 - **Faux formulaires de robots** (MAV, 23/11/2026 : « je reçois des faux formulaires », puis « je veux pas que le
   formulaire devienne dur à remplir […] pas de code par email ») : **rien de visible pour le visiteur**, ni code, ni
   case à cocher, ni question. Trois couches (`src/lib/anti-robots.ts`, `src/components/antiRobots.tsx`) : champ piège

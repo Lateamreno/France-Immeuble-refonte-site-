@@ -3,9 +3,9 @@ import { Eyebrow } from "@/components/Eyebrow";
 import { Reveal } from "@/components/Reveal";
 import { SectionFaq, type QR } from "@/components/SectionFaq";
 import { BoutonFixeMobile } from "@/components/BoutonFixeMobile";
-import { CarteMurs, HeroMurs, PICTOS_MURS, SectionDemandeMurs, SectionEstimationMurs, SectionVenteMurs, estUneVenteDeMurs } from "@/components/murs/communs";
+import { CarteMurs, HeroMurs, PICTOS_MURS, SectionConseilsMurs, SectionDemandeMurs, SectionEstimationMurs, SectionVenteMurs, estUneVenteDeMurs, ordonnerConseils, type ConseilMurs } from "@/components/murs/communs";
 import { ventes as lesVentes } from "@/lib/biens";
-import { chiffres as lesChiffres } from "@/lib/chiffres";
+import { chiffres as lesChiffres, type TypeMurs } from "@/lib/chiffres";
 
 /**
  * /murs-commerciaux/ : la page mère de la section (MAV, 20 et 22/11/2026). Elle vise « murs
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
      commerciaux loués en Île-de-France ». La zone entre dans le title et la description. */
   title: { absolute: "Vendre des murs commerciaux loués à Paris et en Île-de-France" },
   description:
-    "Local commercial en pied d’immeuble, en retail park ou local d’activité, loué : nous vendons vos murs sans annonce aux investisseurs qui les recherchent.",
+    "Local commercial en pied d’immeuble, en retail park ou local d’activité, loué : l’investissement est notre métier, nous vendons vos murs au meilleur prix.",
   robots: { index: false, follow: false },
 };
 
@@ -26,12 +26,12 @@ const FAQ: QR[] = [
   {
     question: "Pourquoi êtes-vous spécialisés dans les murs loués ?",
     texte:
-      "Parce que nos acheteurs sont des investisseurs. Ils achètent un loyer : celui que paie votre locataire, et la confiance qu’ils peuvent avoir dans ce loyer. Nous connaissons leurs recherches (villes, montants, types de locataires, rendements demandés) et ce qu’ils ont répondu aux dossiers que nous leur avons envoyés. C’est ce qui nous permet d’estimer vos murs comme eux et de les présenter d’emblée à ceux qui les achèteront.",
+      "Parce que l’investissement est notre seul métier. Nous ne louons pas de locaux et nous ne cherchons pas d’utilisateurs : nos acquéreurs sont tous des investisseurs, du particulier aux institutionnels. Ils achètent un loyer, et la confiance qu’ils peuvent avoir dans ce loyer. Nous connaissons leurs recherches (villes, montants, types de locataires, rendements demandés) et leurs réponses aux dossiers que nous leur envoyons. C’est ce qui nous permet d’estimer vos murs comme eux et de les proposer à ceux qui feront la meilleure offre.",
   },
   {
     question: "Quelle agence pour vendre des murs commerciaux loués en Île-de-France ?",
     texte:
-      "Une agence qui connaît les investisseurs en murs. France Immeuble vend des immeubles et des murs commerciaux à Paris et en Île-de-France depuis 2018. Nous estimons vos murs comme un investisseur le fait : le loyer, le bail, le locataire et l’emplacement. Puis nous les présentons sans annonce aux investisseurs de notre base qui cherchent des commerces, des bureaux ou des entrepôts loués. Votre locataire n’apprend pas la vente par une annonce : il reçoit l’offre au moment prévu par la loi. L’estimation est gratuite et confidentielle.",
+      "Une agence dont le métier est l’investissement. France Immeuble vend des immeubles de rapport et des murs commerciaux loués à Paris et en Île-de-France depuis 2018, à des investisseurs : particuliers, semi-professionnels, professionnels, foncières et institutionnels. Nous estimons vos murs comme eux (le loyer, le bail, le locataire et l’emplacement), nous préparons un dossier complet et nous le proposons aux acquéreurs de notre base dont la recherche correspond. Les agences d’immobilier d’entreprise organisées par secteur font surtout de la location ou vendent à des utilisateurs : ce n’est pas le même travail. L’estimation est gratuite et confidentielle.",
   },
   {
     question: "Faut-il proposer les murs à son locataire avant de les vendre ?",
@@ -50,6 +50,16 @@ const FAQ: QR[] = [
   },
 ];
 
+const TYPES_PAGE = ["commerce", "retail", "activite"] as const satisfies readonly TypeMurs[];
+
+/** Conseils de la page mère (MAV, 31/12/2026) : rédigés autrement que ceux des pages filles. */
+const CONSEILS: ConseilMurs[] = [
+  { picto: "pourcent", motif: "prix", titre: "Le bon prix de départ", texte: "Un prix calé sur le rendement que nos investisseurs acceptent attire plusieurs offres, et la concurrence fait monter le prix. Trop haut, il envoie les acheteurs vers un autre dossier." },
+  { picto: "dossier", titre: "Un dossier complet dès le premier envoi", texte: "Bail, avenants, quittances, taxe foncière, diagnostics, plans : un investisseur qui attend une pièce baisse son offre ou passe à autre chose." },
+  { picto: "calendrier", motif: "bail", titre: "L’échéance du bail anticipée", texte: "Un bail qui finit bientôt pèse sur le prix. Un renouvellement ou un nouveau bail signé avant la vente rassure les acheteurs." },
+  { picto: "travaux", motif: "travaux", titre: "Les travaux chiffrés", texte: "Toiture, façade, mises aux normes : un acheteur qui ne sait pas chiffrer des travaux se garde une marge. Un devis la remplace par un montant connu." },
+];
+
 export default async function MursCommerciaux() {
   const [toutes, ch] = await Promise.all([lesVentes(), lesChiffres()]);
   const ventesMurs = toutes.filter(estUneVenteDeMurs).slice(0, 3);
@@ -60,9 +70,9 @@ export default async function MursCommerciaux() {
         chiffres={ch}
         lead={
           <>
-            Notre spécialité : les murs loués. Local commercial en pied d’immeuble, local en retail park ou local
-            d’activité : nos acheteurs sont des investisseurs, nous savons ce qu’ils cherchent et ce qui les fait
-            renoncer. Nous vendons vos murs sans annonce, au rendement qu’ils acceptent.
+            L’investissement, c’est notre métier. Nous estimons vos murs comme nos acquéreurs, nous montrons votre
+            dossier sous son meilleur jour et nous le proposons aux investisseurs qui cherchent ce bien, pour obtenir
+            l’offre la plus haute.
           </>
         }
       >
@@ -105,47 +115,85 @@ export default async function MursCommerciaux() {
         </div>
       </section>
 
-      <SectionDemandeMurs
-        chiffres={ch}
-        types={["commerce", "retail", "activite"]}
-        fond="section--noir"
-        titre={<>Ce qu’ils recherchent, <span className="accent">et ce qui les fait renoncer</span></>}
-      />
-
       <section className="section section--creme">
         <div className="container">
           <Reveal className="section__head tete-2col">
-            <Eyebrow>Comment nous estimons</Eyebrow>
-            <h2>La valeur de vos murs, <span className="accent">lue comme un investisseur</span></h2>
+            <Eyebrow>Nos acquéreurs</Eyebrow>
+            <h2>Du particulier à l’institutionnel, <span className="accent">tous investisseurs</span></h2>
             <p className="lead">
-              Un local commercial se vend sur son loyer et sur la confiance qu’on a dans ce loyer. Nous
-              regardons quatre choses.
+              Nous ne louons pas de locaux et nous ne vendons pas à des utilisateurs. Les agences d’immobilier
+              d’entreprise organisées par secteur font surtout ce travail. Le nôtre, c’est l’investissement.
             </p>
           </Reveal>
-          <div className="grid grid--2 grid--ligne-mob">
-            <CarteMurs picto={PICTOS_MURS.rue} titre="L’emplacement">
-              La rue, son passage, les enseignes voisines et la commercialité du quartier.
+          <div className="grid grid--4 grid--ligne-mob">
+            <CarteMurs picto={PICTOS_MURS.particuliers} titre="Les particuliers">
+              Ils achètent un local loué pour son revenu, souvent une boutique en pied d’immeuble ou un petit
+              local d’activité.
             </CarteMurs>
-            <CarteMurs picto={PICTOS_MURS.bail} titre="Le locataire et le bail">
-              L’activité, l’ancienneté, la durée restante, le loyer face au marché, la taxe foncière
-              refacturée ou non.
+            <CarteMurs picto={PICTOS_MURS.mallette} titre="Les semi-professionnels">
+              Chefs d’entreprise et familles qui investissent par leur société, plusieurs fois par an, et savent lire
+              un bail.
             </CarteMurs>
-            <CarteMurs picto={PICTOS_MURS.local} titre="Le local">
-              Le linéaire de vitrine, le rez-de-chaussée et le sous-sol, l’extraction, la réserve, le
-              classement ERP.
+            <CarteMurs picto={PICTOS_MURS.rendement} titre="Les professionnels">
+              Sociétés d’investissement et marchands de biens, qui achètent vite quand le dossier est complet.
             </CarteMurs>
-            <CarteMurs picto={PICTOS_MURS.rendement} titre="Le rendement attendu">
-              Celui que les investisseurs demandent dans votre ville, pour ce locataire et ce bail. Un local
-              libre s’estime sur sa valeur locative.
+            <CarteMurs picto={PICTOS_MURS.institution} titre="Les foncières et institutionnels">
+              Pour les montants importants : un local loué à une grande enseigne, un retail park entier, plusieurs
+              murs en une fois.
             </CarteMurs>
           </div>
         </div>
       </section>
 
+      <section className="section section--noir-2">
+        <div className="container">
+          <Reveal className="section__head tete-2col">
+            <Eyebrow>Notre méthode</Eyebrow>
+            <h2>Comment obtenir <span className="accent">la meilleure offre</span> pour vos murs ?</h2>
+            <p className="lead">
+              Des méthodes, des outils et un suivi pensés pour l’investisseur, de l’estimation jusqu’à l’acte.
+            </p>
+          </Reveal>
+          <div className="grid grid--4 grid--ligne-mob">
+            <CarteMurs picto={PICTOS_MURS.pourcent} titre="Estimer comme un investisseur">
+              Le loyer, le bail, le locataire, l’emplacement et le local, lus avec le rendement que nos acquéreurs
+              acceptent aujourd’hui pour ce type de bien.
+            </CarteMurs>
+            <CarteMurs picto={PICTOS_MURS.dossier} titre="Préparer le dossier">
+              Bail et avenants, loyers, charges et taxe foncière refacturées, diagnostics, plans : les atouts de vos
+              murs mis en avant, les questions des acheteurs déjà réglées.
+            </CarteMurs>
+            <CarteMurs picto={PICTOS_MURS.cible} titre="Le proposer aux bons acquéreurs">
+              Les recherches de notre base, par ville, montant, type de bien, locataire et rendement : votre dossier
+              part à ceux qui cherchent ce bien.
+            </CarteMurs>
+            <CarteMurs picto={PICTOS_MURS.offre} titre="Obtenir l’offre la plus haute">
+              Les offres sont comparées et vérifiées, financement et conditions compris. Nous suivons la vente
+              jusqu’à l’acte avec votre notaire.
+            </CarteMurs>
+          </div>
+        </div>
+      </section>
+
+      <SectionDemandeMurs
+        chiffres={ch}
+        types={[...TYPES_PAGE]}
+        fond="section--noir"
+        titre={<>Ce que recherchent <span className="accent">nos investisseurs</span></>}
+      />
+
+      <SectionConseilsMurs
+        titre={<>Comment attirer plus d’acquéreurs, <span className="accent">et plus d’offres ?</span></>}
+        lead="Plus d’investisseurs intéressés, c’est plus d’offres, et souvent un meilleur prix. Ce qui pourrait en retenir certains se prépare avant la mise en vente."
+        colonnes={4}
+        cartes={ordonnerConseils(CONSEILS, ch, [...TYPES_PAGE])}
+        fond="section--creme"
+      />
+
       <SectionVenteMurs
         ventes={ventesMurs}
-        titre={<>Vendus <span className="accent">sans annonce</span>, à des investisseurs</>}
-        texte="Votre local n’est pas mis en ligne. Nous l’envoyons aux acheteurs dont la recherche correspond, avec un dossier complet : bail, loyers, taxe foncière, diagnostics. Votre locataire n’apprend pas la vente par une annonce."
+        titre={<>Des murs vendus <span className="accent">à des investisseurs</span></>}
+        texte="Boutiques, locaux d’activité, bureaux : chacune de ces ventes est partie d’un dossier préparé pour l’investisseur et proposé aux acquéreurs dont la recherche correspondait."
       />
 
       <SectionEstimationMurs

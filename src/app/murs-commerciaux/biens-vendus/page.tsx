@@ -15,7 +15,7 @@ import { chiffres as lesChiffres } from "@/lib/chiffres";
  */
 export const metadata: Metadata = {
   title: "Nos murs commerciaux vendus",
-  description: "Murs commerciaux, locaux d’activité et immeubles de bureaux vendus par France Immeuble à des investisseurs, sans annonce.",
+  description: "Murs commerciaux, locaux d’activité et immeubles de bureaux vendus par France Immeuble à des investisseurs, loués ou libres.",
   robots: { index: false, follow: false },
 };
 
@@ -27,7 +27,7 @@ export default async function MursVendus() {
       <HeroMurs
         surtitre="Nos biens · murs vendus"
         chiffres={ch}
-        lead={<>Boutiques, locaux d’activité et immeubles de bureaux que nous avons vendus à des investisseurs, sans annonce, loués ou libres.</>}
+        lead={<>Boutiques, locaux d’activité et immeubles de bureaux que nous avons vendus à des investisseurs, loués ou libres.</>}
       >
         Nos <span className="accent">murs commerciaux</span> vendus
       </HeroMurs>
