@@ -6352,3 +6352,17 @@ section.lex-groupe[id]{scroll-margin-top:12px;}
 .murs-note{max-width:70ch;margin:var(--space-m) auto 0;padding-left:14px;border-left:2px solid var(--color-bronze);font-size:.92rem;line-height:1.55;}
 .section--creme .murs-note{border-left-color:var(--color-bronze-profond);}
 .choices__aide{margin:-4px 0 8px;font-size:.8rem;color:var(--color-gris);}
+/* Murs : le bouton de fin de section (MAV, 31/12/2026), comme sur la page Paris. Sur ordinateur, la
+   section qui le porte se resserre (marges, cartes, texte des cartes) pour tenir encore sur un écran. */
+.murs-relance{margin-top:var(--space-m);}
+@media (min-width:1100px){
+  .section:has(.murs-relance){padding-block:34px;}
+  .section:has(.murs-relance) .section__head{margin-bottom:26px;}
+  .section:has(.murs-relance) .murs-carte{padding:24px 24px 22px;}
+  .section:has(.murs-relance) .murs-carte .card__picto{margin-bottom:10px;}
+  .section:has(.murs-relance) .murs-carte p{font-size:.94rem;line-height:1.5;}
+  .section:has(.murs-relance) .grid--4{gap:16px;}
+  .section:has(.murs-relance) .grid--2,.section:has(.murs-relance) .grid--3{gap:20px;}
+  .section:has(.murs-relance) .murs-note{margin-top:18px;}
+  .section:has(.murs-relance) .murs-relance{margin-top:22px;}
+}

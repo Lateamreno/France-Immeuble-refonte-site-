@@ -3,7 +3,7 @@ import { Eyebrow } from "@/components/Eyebrow";
 import { Reveal } from "@/components/Reveal";
 import { SectionFaq, type QR } from "@/components/SectionFaq";
 import { BoutonFixeMobile } from "@/components/BoutonFixeMobile";
-import { CarteMurs, HeroMurs, PICTOS_MURS, SectionConseilsMurs, SectionDemandeMurs, SectionEstimationMurs, SectionVenteMurs, demandeVisible, estUneVenteDeMurs, ordonnerConseils, type ConseilMurs, type PhotoMurs } from "./communs";
+import { CarteMurs, HeroMurs, PICTOS_MURS, RelanceMurs, SectionConseilsMurs, SectionDemandeMurs, SectionEstimationMurs, SectionVenteMurs, demandeVisible, estUneVenteDeMurs, ordonnerConseils, type ConseilMurs, type PhotoMurs } from "./communs";
 import { ventes as lesVentes } from "@/lib/biens";
 import { chiffres as lesChiffres, type TypeMurs } from "@/lib/chiffres";
 
@@ -72,6 +72,7 @@ export async function PageTypeMurs({ p }: { p: PageMursDef }) {
               ))}
             </div>
             {s.note && <p className="murs-note">{s.note}</p>}
+            <RelanceMurs />
           </div>
         </section>
       ))}

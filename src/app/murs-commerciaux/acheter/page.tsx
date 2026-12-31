@@ -8,7 +8,7 @@ import { SectionFaq, type QR } from "@/components/SectionFaq";
 import { RechercheForm } from "@/components/RechercheForm";
 import { CarteOffMarket, MURS_DESTINATIONS } from "@/components/biens/CarteOffMarket";
 import { MesureImpressions } from "@/components/biens/MesureAnnonces";
-import { CarteMurs, HeroMurs, PICTOS_MURS, estDesMurs } from "@/components/murs/communs";
+import { CarteMurs, HeroMurs, PICTOS_MURS, RelanceMurs, estDesMurs } from "@/components/murs/communs";
 import { biensAVendre } from "@/lib/biens";
 import { chiffres as lesChiffres } from "@/lib/chiffres";
 
@@ -74,6 +74,7 @@ export default async function AcheterDesMurs() {
               À Paris surtout, et ailleurs loués à de grandes sociétés, idéalement sur des baux fermes.
             </CarteMurs>
           </div>
+          <RelanceMurs href="#deposer" libelle="Déposer ma recherche" />
         </div>
       </section>
 
@@ -94,6 +95,7 @@ export default async function AcheterDesMurs() {
               Bail et avenants, loyers, charges et taxe foncière refacturées, diagnostics, état du local : de quoi décider vite.
             </CarteMurs>
           </div>
+          <RelanceMurs href="#deposer" libelle="Déposer ma recherche" />
         </div>
       </section>
 
@@ -113,6 +115,7 @@ export default async function AcheterDesMurs() {
             {murs.map((b, i) => <CarteBien key={b.id} b={b} rang={i + 3} />)}
           </LigneDefilante>
           <MesureImpressions biens={murs.map((b) => b.id)} />
+          <RelanceMurs href="#deposer" libelle="Déposer ma recherche" />
         </div>
       </section>
 

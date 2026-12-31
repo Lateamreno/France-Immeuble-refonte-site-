@@ -3,7 +3,7 @@ import { Eyebrow } from "@/components/Eyebrow";
 import { Reveal } from "@/components/Reveal";
 import { CarteVente } from "@/components/CarteVente";
 import { BoutonFixeMobile } from "@/components/BoutonFixeMobile";
-import { HeroMurs, SectionEstimationMurs, estUneVenteDeMurs } from "@/components/murs/communs";
+import { HeroMurs, RelanceMurs, SectionEstimationMurs, estUneVenteDeMurs } from "@/components/murs/communs";
 import { ventes as lesVentes } from "@/lib/biens";
 import { chiffres as lesChiffres } from "@/lib/chiffres";
 
@@ -52,6 +52,7 @@ export default async function MursVendus() {
           ) : (
             <p className="lead">Nos ventes de murs seront publiées ici.</p>
           )}
+          <RelanceMurs />
         </div>
       </section>
 

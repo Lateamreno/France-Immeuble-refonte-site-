@@ -6,7 +6,7 @@ import { BoutonFixeMobile } from "@/components/BoutonFixeMobile";
 import { CarteOffMarket, MURS_DESTINATIONS } from "@/components/biens/CarteOffMarket";
 import { MesureImpressions } from "@/components/biens/MesureAnnonces";
 import { RechercheForm } from "@/components/RechercheForm";
-import { HeroMurs, estDesMurs } from "@/components/murs/communs";
+import { HeroMurs, RelanceMurs, estDesMurs } from "@/components/murs/communs";
 import { biensAVendre } from "@/lib/biens";
 import { chiffres as lesChiffres } from "@/lib/chiffres";
 
@@ -56,6 +56,7 @@ export default async function MursAVendre() {
             {murs.map((b, i) => <li key={b.id}><CarteBien b={b} rang={i} /></li>)}
           </ul>
           <MesureImpressions biens={murs.map((b) => b.id)} />
+          <RelanceMurs href="#deposer" libelle="Déposer ma recherche" />
         </div>
       </section>
 

@@ -1304,6 +1304,13 @@ ne voit que ses lignes. Toujours du dépôt, jamais de la lecture.
   **Point de droit à trancher** : pour une boutique, une durée ferme n'est permise que si le bail dépasse neuf ans
   (L145-4 : bail de plus de neuf ans, bureaux, stockage, locaux monovalents) ; nos conseils disent « Conclure une durée
   ferme » sans cette précision.
+  **Sur la branche, en attente du go** (MAV, 31/12/2026 : « Le prix de vos murs commerciaux, estimé à leur juste valeur.
+  Oui bouton fin de section ») : titre de la page Estimer des murs ; **un bouton à la fin de chaque section** des douze
+  pages (`RelanceMurs` de `src/components/murs/communs.tsx` : « Estimer mes murs » vers `#estimer`, « Déposer ma
+  recherche » vers `#deposer` sur Acheter et Murs à vendre), 36 boutons ; au téléphone la pilule fixe les remplace
+  (`double-fixe`), rien n'y change. Sur ordinateur dès 1 100 px, la section qui porte le bouton se resserre
+  (`.section:has(.murs-relance)` : marges de 34 px, cartes à 24 px, texte des cartes à .94rem) : les sections de plus de
+  900 px passent de 13 à 4 (formulaire des bureaux et son avertissement, liste des murs vendus).
 - **Faux formulaires de robots** (MAV, 23/11/2026 : « je reçois des faux formulaires », puis « je veux pas que le
   formulaire devienne dur à remplir […] pas de code par email ») : **rien de visible pour le visiteur**, ni code, ni
   case à cocher, ni question. Trois couches (`src/lib/anti-robots.ts`, `src/components/antiRobots.tsx`) : champ piège

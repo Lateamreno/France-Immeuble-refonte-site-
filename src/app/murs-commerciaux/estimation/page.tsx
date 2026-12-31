@@ -3,7 +3,7 @@ import { Eyebrow } from "@/components/Eyebrow";
 import { Reveal } from "@/components/Reveal";
 import { SectionFaq, type QR } from "@/components/SectionFaq";
 import { BoutonFixeMobile } from "@/components/BoutonFixeMobile";
-import { CarteMurs, HeroMurs, PICTOS_MURS, SectionEstimationMurs } from "@/components/murs/communs";
+import { CarteMurs, HeroMurs, PICTOS_MURS, RelanceMurs, SectionEstimationMurs } from "@/components/murs/communs";
 import { chiffres as lesChiffres } from "@/lib/chiffres";
 
 /**
@@ -51,7 +51,7 @@ export default async function EstimerDesMurs() {
           </>
         }
       >
-        Le prix de vos <span className="accent">murs commerciaux</span>, vu par ceux qui les achètent
+        Le prix de vos <span className="accent">murs commerciaux</span>, estimé à leur juste valeur
       </HeroMurs>
 
       <section className="section section--noir-2">
@@ -82,6 +82,7 @@ export default async function EstimerDesMurs() {
               locataire.
             </CarteMurs>
           </div>
+          <RelanceMurs />
         </div>
       </section>
 

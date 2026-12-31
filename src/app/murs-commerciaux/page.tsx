@@ -3,7 +3,7 @@ import { Eyebrow } from "@/components/Eyebrow";
 import { Reveal } from "@/components/Reveal";
 import { SectionFaq, type QR } from "@/components/SectionFaq";
 import { BoutonFixeMobile } from "@/components/BoutonFixeMobile";
-import { CarteMurs, HeroMurs, PICTOS_MURS, SectionConseilsMurs, SectionDemandeMurs, SectionEstimationMurs, SectionVenteMurs, estUneVenteDeMurs, ordonnerConseils, type ConseilMurs } from "@/components/murs/communs";
+import { CarteMurs, HeroMurs, PICTOS_MURS, RelanceMurs, SectionConseilsMurs, SectionDemandeMurs, SectionEstimationMurs, SectionVenteMurs, estUneVenteDeMurs, ordonnerConseils, type ConseilMurs } from "@/components/murs/communs";
 import { ventes as lesVentes } from "@/lib/biens";
 import { chiffres as lesChiffres, type TypeMurs } from "@/lib/chiffres";
 
@@ -110,6 +110,7 @@ export default async function MursCommerciaux() {
               société sur un bail ferme.
             </CarteMurs>
           </div>
+          <RelanceMurs />
         </div>
       </section>
 
@@ -141,6 +142,7 @@ export default async function MursCommerciaux() {
               murs en une fois.
             </CarteMurs>
           </div>
+          <RelanceMurs />
         </div>
       </section>
 
@@ -171,6 +173,7 @@ export default async function MursCommerciaux() {
               jusqu’à l’acte avec votre notaire.
             </CarteMurs>
           </div>
+          <RelanceMurs />
         </div>
       </section>
 

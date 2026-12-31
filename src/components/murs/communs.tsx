@@ -13,7 +13,7 @@ import type { Chiffres, TypeMurs, MotifRefusMurs } from "@/lib/chiffres";
 import type { Vente } from "@/lib/biens";
 
 /**
- * Briques de la section des murs commerciaux (MAV, 20, 22 et 23/11/2026). Sur l'aperçu seulement :
+ * Briques de la section des murs commerciaux (MAV, 20, 22 et 23/11/2026) :
  * en production et ouvertes à Google le 31/12/2026 (MAV : « publie tel quel », « enlève le no index »).
  */
 
@@ -199,8 +199,22 @@ export function SectionDemandeMurs({ chiffres, types, titre, fond = "section--cr
             );
           })}
         </div>
+        <RelanceMurs />
       </div>
     </section>
+  );
+}
+
+/**
+ * Le bouton de fin de section (MAV, 31/12/2026 : « Oui bouton fin de section », comme sur la page
+ * Paris) : il mène au formulaire de la même page. Au téléphone, la pilule fixe le remplace
+ * (`double-fixe`, posé par `BoutonFixeMobile` sur tout bouton qui mène au même endroit qu'elle).
+ */
+export function RelanceMurs({ href = "#estimer", libelle = "Estimer mes murs" }: { href?: string; libelle?: string }) {
+  return (
+    <div className="btn-row murs-relance">
+      <Button href={href}>{libelle}</Button>
+    </div>
   );
 }
 
@@ -247,6 +261,7 @@ export function SectionConseilsMurs({ surtitre = "Nos conseils", titre, lead, ca
           ))}
         </div>
         {exemple && <p className="murs-note">{exemple}</p>}
+        <RelanceMurs />
       </div>
     </section>
   );
@@ -272,6 +287,7 @@ export function SectionVenteMurs({ titre, texte, ventes }: { titre: ReactNode; t
           </LigneDefilante>
         )}
         <div className="btn-row" style={{ marginTop: "var(--space-m)" }}>
+          <Button href="#estimer">Estimer mes murs</Button>
           <Button href="/murs-commerciaux/biens-vendus/" variant="outline">Voir nos murs vendus</Button>
         </div>
       </div>
