@@ -84,12 +84,17 @@ export function Header() {
     <header className={`site-header${murs ? " site-header--murs" : ""}${scrolled || ouvert ? " is-scrolled" : ""}`}>
       <div className="container site-header__inner">
         {murs ? (
-          <Link className="brand brand--murs" href={MURS} aria-label="France Immeuble, murs commerciaux">
-            <Logo titre={null} />
+          /* MAV, 01/12/2026 : « France Immeuble » mène aux immeubles, « Commerces » à l'accueil des murs. */
+          <div className="brand brand--murs">
+            <Link className="brand__logo" href="/" aria-label="France Immeuble, accueil des immeubles">
+              <Logo titre={null} />
+            </Link>
             <span className="brand__filet" aria-hidden="true" />
-            <span className="brand__section" aria-hidden="true">Commerces</span>
-            <span className="brand__section-mob" aria-hidden="true">Murs commerciaux</span>
-          </Link>
+            <Link className="brand__section" href={MURS} aria-label="Murs commerciaux, accueil">
+              <span className="brand__section-ordi">Commerces</span>
+              <span className="brand__section-mob">Murs commerciaux</span>
+            </Link>
+          </div>
         ) : (
         <Link className="brand" href="/" aria-label="France Immeuble — accueil">
           {/* `titre={null}` : le nom accessible vient du lien, inutile de le

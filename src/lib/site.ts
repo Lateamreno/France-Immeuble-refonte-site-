@@ -116,7 +116,7 @@ export const NAV: readonly LienNav[] = [
 
 /**
  * Section des murs commerciaux (MAV, 20 et 22/11/2026) : son propre en-tête sur toute adresse qui
- * commence par `/murs-commerciaux/`. Pas de bureaux au menu. Sous un filet, le retour vers les
+ * commence par `/murs-commerciaux/`. Bureaux au menu, centrés sur Paris (MAV, 24/11/2026). Sous un filet, le retour vers les
  * immeubles, pour basculer d'un côté à l'autre. Le logo mène à l'accueil des murs.
  */
 export const MURS = "/murs-commerciaux/";
@@ -127,9 +127,11 @@ export const NAV_MURS: readonly LienNav[] = [
     label: "Vendre",
     lien: true,
     enfants: [
+      // MAV, 24/11/2026 : bureaux au menu, centrés sur Paris ; le retail park est un ensemble, on y vend un local.
       { href: "/murs-commerciaux/local-commercial/", label: "Vendre un local commercial" },
+      { href: "/murs-commerciaux/retail-park/", label: "Vendre un local en retail park" },
       { href: "/murs-commerciaux/entrepot/", label: "Vendre un entrepôt" },
-      { href: "/murs-commerciaux/retail-park/", label: "Vendre un retail park" },
+      { href: "/murs-commerciaux/immeuble-de-bureaux/", label: "Vendre un immeuble de bureaux" },
       { href: "/vendre-un-immeuble/", label: "Vendre un immeuble", separe: "Côté immeubles" },
     ],
   },
@@ -138,9 +140,10 @@ export const NAV_MURS: readonly LienNav[] = [
     label: "Estimer",
     lien: true,
     enfants: [
-      { href: "/murs-commerciaux/estimation/?type=local-commercial#estimer", label: "Estimer un local commercial" },
-      { href: "/murs-commerciaux/estimation/?type=entrepot#estimer", label: "Estimer un entrepôt" },
-      { href: "/murs-commerciaux/estimation/?type=retail-park#estimer", label: "Estimer un retail park" },
+      // MAV, 01/12/2026 : une page par type ; le retail park n'en a pas, sa page Vendre porte la requête.
+      { href: "/murs-commerciaux/estimation/local-commercial/", label: "Estimer un local commercial" },
+      { href: "/murs-commerciaux/estimation/entrepot/", label: "Estimer un entrepôt" },
+      { href: "/murs-commerciaux/estimation/immeuble-de-bureaux/", label: "Estimer un immeuble de bureaux" },
       { href: "/estimer-un-immeuble/", label: "Estimer un immeuble", separe: "Côté immeubles" },
     ],
   },
@@ -162,12 +165,6 @@ export const NAV_MURS: readonly LienNav[] = [
 
 /** Les pages de la section qui ne sont pas encore écrites : une page d'attente, hors index. */
 export const MURS_A_VENIR: Record<string, { titre: string; accent: string; texte: string }> = {
-  "local-commercial": { titre: "Vendre un local commercial", accent: "local commercial", texte: "Boutique, restaurant ou agence en pied d’immeuble." },
-  entrepot: { titre: "Vendre un entrepôt", accent: "entrepôt", texte: "Entrepôt, atelier ou local d’activité." },
-  "retail-park": { titre: "Vendre un retail park", accent: "retail park", texte: "Ensemble de moyennes surfaces en périphérie." },
-  "biens-vendus": { titre: "Nos murs commerciaux vendus", accent: "vendus", texte: "Nos ventes de murs commerciaux et de locaux d’activité." },
-  "biens-a-vendre": { titre: "Nos murs commerciaux à vendre", accent: "à vendre", texte: "Les murs commerciaux que nous vendons en ce moment." },
-  acheter: { titre: "Acheter des murs commerciaux", accent: "murs commerciaux", texte: "Déposez votre recherche de murs commerciaux." },
 };
 
 /** Départements d'Île-de-France — sert au routage du tunnel d'estimation. */
@@ -193,6 +190,8 @@ export const PAGES_ANNONCES = [
   "/prix-immeuble-paris/",
   "/confier-son-immeuble-paris/",
 ] as const;
+/** Pages des murs sans formulaire d'estimation : le dépôt de recherche y tient la place. */
+const MURS_SANS_ESTIMATION = ["biens-a-vendre", "acheter", ...Object.keys(MURS_A_VENIR)];
 export const formulaireSurPlace = (chemin: string) =>
   chemin === "/vendre-un-immeuble/paris/" ||
-  chemin === MURS || chemin === "/murs-commerciaux/estimation/";
+  (estMurs(chemin) && !MURS_SANS_ESTIMATION.some((p) => chemin.startsWith(`${MURS}${p}/`)));

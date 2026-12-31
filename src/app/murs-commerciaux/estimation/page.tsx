@@ -9,13 +9,13 @@ import { chiffres as lesChiffres } from "@/lib/chiffres";
 /**
  * /murs-commerciaux/estimation/ : estimer des murs commerciaux (MAV, 20 et 22/11/2026). Le menu
  * « Estimer un local commercial », « un entrepôt », « un retail park » y mène avec le type déjà
- * choisi (`?type=`). Sur l'aperçu seulement : hors index et hors sitemap jusqu'à l'accord de MAV.
+ * choisi (`?type=`). Ouverte à Google le 31/12/2026 (MAV).
  */
 export const metadata: Metadata = {
   title: "Estimer des murs commerciaux gratuitement",
   description:
     "Estimation gratuite et confidentielle de vos murs commerciaux : local commercial, entrepôt ou retail park, loué ou libre, au rendement qu’attendent les investisseurs.",
-  robots: { index: false, follow: false },
+  alternates: { canonical: "https://www.france-immeuble.fr/murs-commerciaux/estimation/" },
 };
 
 const FAQ: QR[] = [

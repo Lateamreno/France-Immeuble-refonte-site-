@@ -72,13 +72,28 @@ const ECHEANCES = ["Dès maintenant", "Sous 6 mois", "Sous 12 mois", "Je me rens
  * les champs d'une estimation d'immeuble : le type de bien devient un lot du bon type, et il est écrit
  * en tête de la description. `murs` ne part pas au BO : le serveur le lit, puis le retire.
  */
-const TYPES_MURS = ["Local commercial", "Entrepôt", "Retail park", "Bureaux"] as const;
+const TYPES_MURS = ["Local commercial", "Entrepôt ou local d’activité", "Bureaux"] as const;
 const LOT_DU_TYPE: Record<string, "lotsCommerces" | "lotsActivite" | "lotsBureaux"> = {
-  "Local commercial": "lotsCommerces", "Retail park": "lotsCommerces", "Entrepôt": "lotsActivite", "Bureaux": "lotsBureaux",
+  "Local commercial": "lotsCommerces", "Entrepôt ou local d’activité": "lotsActivite", "Bureaux": "lotsBureaux",
 };
-/** `?type=entrepot` dans l'adresse (menu Estimer des murs) : le type déjà choisi. */
+/**
+ * MAV, 01/12/2026 : peu de questions (« au pire il arrivera sur l'état locatif »). Ni « en rue ou en
+ * retail park » (l'adresse le dit, et le BO n'a qu'un type « local commercial »), ni « immeuble entier
+ * ou étages » pour les bureaux : un avertissement dit ce que nous vendons, le vendeur choisit d'envoyer.
+ * À la deuxième partie : le nombre de lots à cette adresse, le locataire et le bail.
+ */
+const LIBRE = "Libre, sans locataire";
+const LOCATAIRES = ["Une enseigne ou une grande société", "Un indépendant ou une PME", LIBRE];
+const BAUX = ["Bail ferme", "Bail 3-6-9", "Bail précaire", "Je ne sais pas"];
+/** MAV, 01/12/2026 : phrases des bureaux, avant et après l'envoi, au mot près. */
+const BUREAUX_AVANT = "Hors de Paris, nous ne vendons les immeubles de bureaux que s’ils sont loués à de grandes sociétés avec idéalement des baux fermes. Nous pouvons tout de même étudier votre dossier s’il sort de ce cadre et revenir vers vous.";
+const BUREAUX_APRES = "Hors de Paris, nous ne vendons les immeubles de bureaux que s’ils sont loués à de grandes sociétés avec idéalement des baux fermes. Nous allons tout de même étudier rapidement votre dossier et revenir vers vous.";
+/** `?type=entrepot` dans l'adresse (menu Estimer des murs, pages des murs) : le type déjà choisi. */
 const TYPE_DE_L_ADRESSE: Record<string, string> = {
-  "local-commercial": "Local commercial", entrepot: "Entrepôt", "retail-park": "Retail park", bureaux: "Bureaux",
+  "local-commercial": "Local commercial",
+  "retail-park": "Local commercial",
+  entrepot: "Entrepôt ou local d’activité",
+  bureaux: "Bureaux",
 };
 /** Les pièces d'une vente de murs, à la place de l'état locatif d'un immeuble. */
 const ELEMENTS_MURS = [
@@ -94,6 +109,7 @@ type Phase = "saisie" | "complement" | "fin";
 
 export function EstimationForm({
   formulaire,
+  typeInitial,
   dansLeCompte = false,
   initial,
   refContact,
@@ -104,6 +120,8 @@ export function EstimationForm({
   formulaire: "vendre" | "estimer";
   /** Section des murs commerciaux : type de bien, libellés du local, pas d'état locatif. */
   murs?: boolean;
+  /** Murs : le type déjà choisi par la page (`local-commercial`, `retail-park`, `entrepot`, `bureaux`). */
+  typeInitial?: string;
   /** La phrase sous le titre du formulaire, quand la page en veut une autre (pages des annonces, lot 140). */
   chapeau?: ReactNode;
   /** Libellé du bouton d'envoi quand la page en veut un autre (page Paris : « Estimer mon immeuble »). */
@@ -120,11 +138,19 @@ export function EstimationForm({
   const [phase, setPhase] = useState<Phase>("saisie");
   const [d, setD] = useState<Data>(() => ({ ...VIDE, ...initial }));
   const [indicatif, setIndicatif] = useState("33");
-  const [typeMurs, setTypeMurs] = useState("");
+  const [typeMurs, setTypeMurs] = useState(() => (typeInitial && TYPE_DE_L_ADRESSE[typeInitial]) || "");
+  const [lotsMurs, setLotsMurs] = useState("1");
+  /* Plusieurs lots : plusieurs locataires et plusieurs baux peuvent être cochés ensemble (MAV, 01/12/2026). */
+  const [locataires, setLocataires] = useState<string[]>([]);
+  const [baux, setBaux] = useState<string[]>([]);
+  const plusieursLots = (Number(lotsMurs) || 1) > 1;
+  const choisir = (liste: string[], v: string) =>
+    liste.includes(v) ? liste.filter((x) => x !== v) : plusieursLots ? [...liste, v] : [v];
+  const toutLibre = locataires.length > 0 && locataires.every((l) => l === LIBRE);
   useEffect(() => {
     if (!murs) return;
-    const t = new URLSearchParams(window.location.search).get("type");
-    if (t && TYPE_DE_L_ADRESSE[t]) setTypeMurs(TYPE_DE_L_ADRESSE[t]);
+    const t = TYPE_DE_L_ADRESSE[new URLSearchParams(window.location.search).get("type") ?? ""];
+    if (t) setTypeMurs(t);
   }, [murs]);
   const [adresse, setAdresse] = useState<EtatAdresse>({ saisie: "", choisie: false, manuel: false });
   const [erreurs, setErreurs] = useState<Record<string, string>>({});
@@ -236,8 +262,14 @@ export function EstimationForm({
     // « +41 6 30 76 83 81 » ailleurs. L'indicatif est donc toujours lisible.
     o.telephone = lireTelephone(indicatif, donnees.telephone).affiche;
     if (murs && typeMurs) {
-      o[LOT_DU_TYPE[typeMurs]] = 1;
-      o.message = [`Murs commerciaux · ${typeMurs}`, donnees.message.trim()].filter(Boolean).join("\n");
+      const lots = Math.max(1, Number(lotsMurs) || 1);
+      o[LOT_DU_TYPE[typeMurs]] = lots;
+      o.message = [
+        ["Murs commerciaux", typeMurs, lots > 1 ? `${lots} lots à cette adresse` : ""].filter(Boolean).join(" · "),
+        locataires.length > 0 && `${locataires.length > 1 ? "Locataires" : "Locataire"} : ${locataires.join(", ")}`,
+        !toutLibre && baux.length > 0 && `${baux.length > 1 ? "Baux" : "Bail"} : ${baux.join(", ")}`,
+        donnees.message.trim(),
+      ].filter(Boolean).join("\n");
       o.murs = typeMurs;
     }
     return o;
@@ -359,6 +391,9 @@ export function EstimationForm({
               <Choix label="Type de bien" options={[...TYPES_MURS]} valeur={typeMurs}
                 onChange={(v) => { setTypeMurs(v); setErreurs((p) => ({ ...p, typeMurs: "" })); }} />
               {erreurs.typeMurs && <p className="field--full err" role="alert">{erreurs.typeMurs}</p>}
+              {typeMurs === "Bureaux" && (
+                <p className="field--full form-avert" role="note">{BUREAUX_AVANT}</p>
+              )}
             </>)}
             {identiteCachee ? (
               <p className="field--full identite-compte">
@@ -430,17 +465,27 @@ export function EstimationForm({
               </div>
             </fieldset>}
 
+            {/* MAV, 01/12/2026 : même en retail park, plusieurs lots peuvent être concernés à la même adresse. */}
+            {murs && (
+              <div className="field field--full lots--murs">
+                <Lot id={`${uid}-lm`} label="Lots concernés à cette adresse" valeur={lotsMurs} onChange={setLotsMurs} minimum={1} quoi="Un lot" />
+              </div>
+            )}
             <Champ id={`${uid}-surface`} label={murs ? "Surface (m²)" : "Surface habitable (m²)"} err={erreurs.surface}
-              hint={murs ? "Surface totale du local, réserves et sous-sol compris" : "Tous lots confondus"}>
+              hint={murs ? "Tous lots, réserves et sous-sol compris" : "Tous lots confondus"}>
               <input id={`${uid}-surface`} value={d.surface} onChange={(e) => set("surface", e.target.value)}
                 placeholder="Ex. : 420" inputMode="numeric" aria-invalid={!!erreurs.surface} />
             </Champ>
             <Champ id={`${uid}-loyer`} label="Loyer annuel HC (€)" err={erreurs.loyerAnnuel}
-              hint={murs ? "Hors charges et hors taxes. 0 si le local est libre" : "Tous lots, hors charges, encaissé sur un an"}>
+              hint={murs ? "Tous lots, hors charges et hors taxes. 0 si libre" : "Tous lots, hors charges, encaissé sur un an"}>
               <input id={`${uid}-loyer`} value={d.loyerAnnuel} onChange={(e) => set("loyerAnnuel", e.target.value)}
                 placeholder="Ex. : 180 000" inputMode="numeric" aria-invalid={!!erreurs.loyerAnnuel} />
             </Champ>
 
+            {murs && <ChoixPlusieurs label={plusieursLots ? "Le(s) locataire(s)" : "Le locataire"} options={LOCATAIRES}
+              valeurs={locataires} onChange={(v) => setLocataires((l) => choisir(l, v))} plusieurs={plusieursLots} />}
+            {murs && !toutLibre && <ChoixPlusieurs label={plusieursLots ? "Le bail (les baux)" : "Le bail"} options={BAUX}
+              valeurs={baux} onChange={(v) => setBaux((l) => choisir(l, v))} plusieurs={plusieursLots} />}
             <Choix label="Travaux à prévoir" options={TRAVAUX} valeur={d.travaux} onChange={(v) => set("travaux", v)} />
             <Choix label="Je veux vendre" options={ECHEANCES} valeur={d.echeance} onChange={(v) => set("echeance", v)} />
           </div>
@@ -455,6 +500,7 @@ export function EstimationForm({
 
       {phase === "fin" && (
         <Fin titre={titre} stocke={stocke} verdict={verdict} d={d} dansLeCompte={dansLeCompte || connecte} murs={murs}
+          bureauxHorsParis={murs && typeMurs === "Bureaux" && !d.codePostal.trim().startsWith("75")}
           cible={avecCompte ? ref.current : undefined} ouvrir={ouvrirDossier} />
       )}
     </div>
@@ -483,11 +529,16 @@ function Champ({ id, label, hint, err, full, children }: {
  * l'autre à droite de la case (retour #276, puis MAV, 05/11/2026 : « une flèche
  * haut et bas à droite dans la case »).
  */
-function Lot({ id, label, valeur, onChange }: {
+function Lot({ id, label, valeur, onChange, minimum = 0, quoi }: {
   id: string; label: string; valeur: string; onChange: (v: string) => void;
+  /** Murs : au moins un lot. */
+  minimum?: number;
+  /** Ce que comptent les flèches pour un lecteur d'écran (« Un lot de plus »). */
+  quoi?: string;
 }) {
   const n = Number(valeur) || 0;
-  const pas = (k: number) => onChange(String(Math.max(0, Math.min(999, n + k))));
+  const pas = (k: number) => onChange(String(Math.max(minimum, Math.min(999, n + k))));
+  const plus = quoi ?? `Un lot ${label.toLowerCase()}`;
   const fleche = (d: string) => (
     <svg viewBox="0 0 12 8" width="11" height="8" aria-hidden="true"><path d={d} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
   );
@@ -500,12 +551,30 @@ function Lot({ id, label, valeur, onChange }: {
           inputMode="numeric" placeholder="0" />
         <span className="lot__fleches">
           <button type="button" className="lot__fleche" onClick={() => pas(1)} tabIndex={-1}
-            aria-label={`Un lot ${label.toLowerCase()} de plus`}>{fleche("M1.5 6.5 6 2l4.5 4.5")}</button>
-          <button type="button" className="lot__fleche" onClick={() => pas(-1)} disabled={n <= 0} tabIndex={-1}
-            aria-label={`Un lot ${label.toLowerCase()} de moins`}>{fleche("M1.5 1.5 6 6l4.5-4.5")}</button>
+            aria-label={`${plus} de plus`}>{fleche("M1.5 6.5 6 2l4.5 4.5")}</button>
+          <button type="button" className="lot__fleche" onClick={() => pas(-1)} disabled={n <= minimum} tabIndex={-1}
+            aria-label={`${plus} de moins`}>{fleche("M1.5 1.5 6 6l4.5-4.5")}</button>
         </span>
       </div>
     </div>
+  );
+}
+
+/** Murs : plusieurs réponses à la fois quand plusieurs lots sont concernés. */
+function ChoixPlusieurs({ label, options, valeurs, onChange, plusieurs }: {
+  label: string; options: string[]; valeurs: string[]; onChange: (v: string) => void; plusieurs: boolean;
+}) {
+  return (
+    <fieldset className="field field--full">
+      <legend>{label}</legend>
+      {plusieurs && <p className="choices__aide">Plusieurs réponses possibles</p>}
+      <div className="choices">
+        {options.map((t) => (
+          <button key={t} type="button" className="choice" aria-pressed={valeurs.includes(t)}
+            onClick={() => onChange(t)}>{t}</button>
+        ))}
+      </div>
+    </fieldset>
   );
 }
 
@@ -861,9 +930,11 @@ function ChampAdresse({ uid, etat, setEtat, d, set, setPlusieurs, erreurs, libel
 /* Fin du parcours                                                     */
 /* ------------------------------------------------------------------ */
 
-function Fin({ titre, stocke, verdict, d, dansLeCompte, cible, ouvrir, murs = false }: {
+function Fin({ titre, stocke, verdict, d, dansLeCompte, cible, ouvrir, murs = false, bureauxHorsParis = false }: {
   /** Murs commerciaux : la liste des pièces d'une vente de murs, sans état locatif. */
   murs?: boolean;
+  /** Bureaux hors Paris (MAV, 24/11/2026) : nous ne les vendons que loués à une grande société sur un bail ferme. */
+  bureauxHorsParis?: boolean;
   titre: React.RefObject<HTMLHeadingElement | null>;
   /** false : la demande n'a pu être enregistrée nulle part. */
   stocke: boolean;
@@ -949,10 +1020,18 @@ function Fin({ titre, stocke, verdict, d, dansLeCompte, cible, ouvrir, murs = fa
   return (
     <>
       <div className="form-shell outcome fin">
-        <h3 ref={titre} tabIndex={-1}>C’est noté. Un agent vous appelle sous 48&nbsp;h.</h3>
+        {bureauxHorsParis ? (<>
+          {/* MAV, 01/12/2026 : pas de promesse d'appel pour des bureaux hors de Paris. */}
+          <h3 ref={titre} tabIndex={-1}>C’est noté. Nous étudions votre demande.</h3>
+          <p>{BUREAUX_APRES}</p>
+        </>) : (
+          <h3 ref={titre} tabIndex={-1}>C’est noté. Un agent vous appelle sous 48&nbsp;h.</h3>
+        )}
         <div className="pieces-attendues">
           <p className="pieces-attendues__intro">
-            Pour préparer l’entretien avec votre agent, voici les éléments dont nous aurons besoin&nbsp;:
+            {bureauxHorsParis
+              ? <>Si nous prenons votre dossier, voici les éléments dont nous aurons besoin&nbsp;:</>
+              : <>Pour préparer l’entretien avec votre agent, voici les éléments dont nous aurons besoin&nbsp;:</>}
           </p>
           <ul>
             {(murs ? ELEMENTS_MURS : ELEMENTS_ATTENDUS).map((e) => <li key={e}>{e}</li>)}

@@ -945,6 +945,38 @@ ne voit que ses lignes. Toujours du dépôt, jamais de la lecture.
 - **Lot 139** (MAV, 17/11/2026 : « Oui pour le fil d'Ariane »). Fil d'Ariane de `/ventes-immeubles-paris/` (données
   BreadcrumbList seulement, rien à l'écran) : « Accueil > Vendre à Paris > Prix des immeubles vendus », comme le lien
   du pied de page. **En production le 17/11/2026** (« GO », MAV).
+- **Lot 140** (MAV, 17/11/2026 : « Montre-moi quatre pages que tu utiliserais pour les ads et dis-moi pourquoi :
+  entre conversion et ux/ui, faut quand même réussir à les convaincre », et le budget pour « au moins un ou deux
+  immeubles par an »). **Sur la branche, en attente de l'accord de MAV, page par page.** Quatre pages des annonces
+  Google sur Paris, hors index, hors sitemap, hors menus (`PAGES_ANNONCES` de `src/lib/site.ts`), une par question
+  du propriétaire : **A** `/estimation-immeuble-paris/` refaite (la méthode : citation, « Ce qu'il nous faut, et ce
+  qui reste confidentiel », quatre lectures) ; **B** `/vendre-immeuble-paris/` (la page Paris en version annonces :
+  acheteurs d'abord, vente sans annonce, après l'offre, honoraires, trois avis) ; **C** `/prix-immeuble-paris/` et
+  `/prix-immeuble-paris/16e/` (vingt adresses, canonique sur la première : prix médian DVF de l'arrondissement,
+  « Et le vôtre ? », le tableau de la page Paris ; `OutilPrix` change d'arrondissement sur place pour ne pas
+  effacer le formulaire) ; **D** `/confier-son-immeuble-paris/` (cinq questions à poser à toute agence, « Qui nous
+  sommes », formulaire en fin de page ; sans mot-clé : lien annexe des annonces et lien envoyé par l'agent).
+  Premier écran commun `HeroAnnonce` (`src/components/annonces/`, styles `src/app/annonces.css`, préfixe `lp-`) :
+  formulaire dans l'écran sur A et B à toutes les tailles, « Confidentiel et sans engagement de vente. » sous son
+  titre (prop `chapeau` d'`EstimationForm`), note Google sans lien. **Sur une page d'annonces : aucun délai (« en
+  24 heures » retiré de la carte de la vente, `VENTE_ANNONCES`), aucune carte de vente, aucun lien de sortie hors
+  FAQ** (un seul vers les avis Google, sur D). Briques de la page Paris sorties dans des fichiers partagés, son
+  HTML inchangé : `arguments.tsx`, `TableauPrixParis.tsx`, `src/lib/arguments-paris.ts`, `prix-paris.ts`
+  (`donneesPrixParis`, avec tout Paris), `faq-paris.tsx` (`faqParis(vivants, intitules)`). **Défaut corrigé** : le
+  bouton « Estimer mon immeuble » de la barre de menu faisait quitter la page des annonces ; il mène au formulaire
+  de la page (`formulaireSurPlace`), menu du téléphone compris. **Mesure** : `form_submit_estimation` porte `zone`
+  (`paris`, `idf`, `autre`, d'après le code postal), `form_debut_estimation` au premier champ touché,
+  `choix_arrondissement` sur C. `next dev` double les effets (page qui défile seule au téléphone, pilule) : mesurer
+  sur la construction de production, et par `localhost`, pas `127.0.0.1` (sinon la page n'est pas hydratée).
+  **Budget** (hypothèses, aucun chiffre réel du compte vu) : une vente coûte environ 16 000 € de publicité au
+  scénario central (5 € le clic, 2,5 % de contacts, un sur deux un immeuble entier, 40 contacts qualifiés par
+  vente), de 2 700 à 96 000 € selon le scénario ; plafond de ventes par an au central : 0,15 à Paris seul, 1,1 sur
+  Paris et Île-de-France ; proposition : 600 € par mois jusqu'à 2 400 € dépensés, puis 1 000 à 1 400 € si le
+  contact qualifié coûte 400 € ou moins. **À trancher par MAV** : les quatre pages ; « rien à payer tant que la
+  vente n'est pas signée » face au barème (« à la charge de l'acquéreur ») ; le titre de B ; les retraits de A ;
+  la photo et « Notre histoire » sur D ; les coupes d'avis ; la quatrième page (réassurance ou succession) ; le
+  budget et l'accès au compte ; le consentement (pas de bandeau). Non fait : réglages du compte Google Ads, page
+  d'origine dans l'e-mail d'alerte et le BO, images de partage propres.
 - **Lot 141** (demande du BO, contrat §19 du 19/11/2026 : « Les statistiques d'une annonce », pour le rapport
   de commercialisation envoyé au propriétaire). **Table `annonce_stats_jour`** (migration 0028, **appliquée** le
   19/11/2026, vide tant que le code n'est pas en production) : par annonce (`bien_id` = `biens_a_vendre.id`) et par
@@ -976,11 +1008,314 @@ ne voit que ses lignes. Toujours du dépôt, jamais de la lecture.
   `data-marge-ancre` pour `AncreStable`), « Voir aussi » entre mots, « Lire aussi » vers un article ou une page,
   données `DefinedTermSet`, formulaire d'estimation et pilule en fin de page.
   Retours de MAV (19/11/2026) : **« Lexique » dans le pied de page**, colonne Vendre, sous « Nos honoraires » ;
-  **mandat semi-exclusif = exclusivité temporaire** (« Exclusivité temporaire »), deux à quatre semaines, puis
-  mandat simple ; honoraires « à la charge de l'acquéreur » chez France Immeuble ; **liens « Lire aussi » gardés
+  **mandat semi-exclusif = exclusivité temporaire** (« Exclusivité temporaire »), deux à quatre semaines (durée
+  confirmée par MAV le 20/11/2026 : « 2 à 4 semaines c'est bon »), puis mandat simple ; honoraires « à la charge de l'acquéreur » chez France Immeuble ; **liens « Lire aussi » gardés
   et chaque mot mène aussi à une page qui convertit** (« faut qu'il tombe sur des pages qui convertissent ») :
   Vendre, Estimer, Acheter, Découpe, Vendre à Paris ou le barème (`lire` est une liste). **En production le
   19/11/2026** (« Go prod », MAV).
+- **Encadrement des loyers prolongé** (rappel du 21/11/2026) : l'Assemblée nationale a adopté le 19/11/2026, sans
+  modification, la prolongation de deux ans votée par le Sénat le 21/10 (dossier législatif, T.A. n° 368) ; pas encore
+  promulguée, aucune date de fin écrite tant qu'un texte officiel ne la donne pas. Article « Comment vendre un immeuble
+  à Paris » (`revuLe` 21/11) et FAQ Paris mis à jour. **En production le 21/11/2026** (« Go prod pour l'encadrement
+  des loyers », MAV). **Logements classés G** : le projet de loi relance et décentralisation du logement n'est pas
+  adopté (vote solennel de l'Assemblée le 24/11/2026, puis CMP) ; la règle actuelle tient, FAQ DPE inchangée, à
+  revoir après la CMP.
+- **Search Console** (MAV, 20/11/2026) : compte de service en lecture seule, clé `GSC_CLE` dans Vercel (production,
+  aperçus, développement). Tâche quotidienne `/api/search-console/` (`src/lib/search-console.ts`), tables `gsc_pages` et
+  `gsc_requetes` (migration 0029, appliquée, RLS sans règle). Sur la branche, en attente de mise en production.
+- **Murs commerciaux, décisions de MAV (20/11/2026)** : section `/murs-commerciaux/` vendue aux seuls investisseurs
+  (valeur locative estimée, les locaux libres vendus libres). Menu de la section : Vendre (local commercial, entrepôt,
+  retail park, immeuble), Estimer (mêmes lignes), Nos biens (vendus, à vendre), Acheter (déposer une recherche) ; pas
+  de bureaux au menu ; bouton « Estimer mes murs » ; `local-commercial` plutôt que `pied-d-immeuble`. Rien ne passe
+  par Plein Bail. Les trois anciennes fiches (Paris 11e, Soisy, Hagondange) restent où elles sont pour l'instant
+  (Hagondange est une monopropriété, côté immeubles) ; les murs seuls sont encore dans `/immeubles-vendus/`, la liste,
+  les fiches et le sitemap. Blog des murs : sujets retenus, droit de préférence du locataire, murs loués ou libres,
+  rendement (ville, emplacement, locataire, bail, local : extraction, sous-sol, linéaire de vitrine, ERP), bail
+  commercial et prix (dont la taxe foncière refacturée) ; écartés : fonds de commerce, plus-value et TVA (« trop
+  complexe »), vente au locataire (« pas rentable pour nous »).
+  Aperçu avant code (22/11/2026, https://claude.ai/artifact/U6VHPJEVqgvx2UzwdMeonT, fait sur les feuilles de style
+  du site en ligne) puis décisions de MAV : le logo mène à l'accueil de sa partie (immeubles → `/`, murs →
+  `/murs-commerciaux/`) ; « Contact » au menu des murs ; les trois badges « Nouveau » côté immeubles restent (découpe
+  compris) ; Hagondange dans les ventes des immeubles **et** des murs. Proposés, en attente : H1 de la page mère
+  « Vendre vos murs commerciaux au bon investisseur » (« murs commerciaux » sur la page mère, « local commercial » sur
+  sa page) ; photo du haut tirée de Wikimedia Commons, sans marque connue, crédit en bas du hero (A : boulangerie rue
+  d'Alésia, CC BY-SA 3.0 ; B : vitrine 5 rue Jean-Jacques-Rousseau, CC BY 2.0) ; menu du téléphone en accordéon pour
+  les murs (sept lignes), celui des immeubles inchangé (#214).
+  Décisions de MAV (23/11/2026) : photo A pour avancer, dix autres à proposer ; « murs commerciaux » sur la page
+  mère et « local commercial » sur sa page ; accordéon du téléphone pour les murs seulement ; code sur la branche,
+  aperçu seulement. **Codé sur la branche** : en-tête de section (`estMurs`, `NAV_MURS` de `src/lib/site.ts`,
+  `Header`), entrées « Vendre des murs commerciaux » et Estimer déroulant côté immeubles, page mère
+  `/murs-commerciaux/`, `/murs-commerciaux/estimation/` (`?type=` choisit le type), pages d'attente pour les autres
+  entrées du menu (`MURS_A_VENIR`), tout en `noindex` et hors sitemap. Formulaire : `EstimationForm murs` envoie
+  au BO les champs d'une estimation d'immeuble (type de bien = un lot du bon type, écrit en tête de la
+  description) ; le repère `murs` est retiré par `/api/lead/`, jamais de Plein Bail, pas de compte ni d'état
+  locatif. Chiffre `acheteurs_murs` du BO affiché seulement s'il est déposé.
+- **Honoraires reformulés, sur la branche** (MAV, 23/11/2026 : « Ah tu veux dire qu'il paye jamais rien ? On peut
+  reformuler ») : « rien à payer tant que la vente n'est pas signée » devient « Honoraires à la charge de l'acquéreur,
+  dus à la signature » (page Paris, page B des annonces) et « en général à la charge de l'acquéreur » dans la carte,
+  les FAQ de Paris et de Vendre et le barème (exception du monolocataire). Touche des pages en ligne : en attente du
+  « go prod ». Google Ads : 600 € par mois validés ; pas de bandeau de cookies pour l'instant (MAV).
+- **Nos chiffres dans les articles, sur la branche** (MAV, 23/11/2026 : « oui tu peux me préparer cela ») : clics hors
+  accueil d'octobre 611 (2025) → 113 (2026), impressions −38 %. `src/lib/donnees-articles.ts` insère avant le dernier
+  intertitre d'« estimer » et de « vendre un immeuble de rapport » une section de chiffres sourcés et datés (DVF Paris
+  du baromètre, médianes de nos ventes par zone dès cinq ventes, recherches par profil), sans nombre de ventes.
+  Rapport : https://claude.ai/artifact/Nn9cni91QxdPfzz7xHWcGC.
+  Retours de MAV (23/11/2026) : **pas d'écart entre l'offre et notre estimation** dans les articles (« ça nous fait
+  passer pour des méchants sur les estimations ») ; **ni « la seule agence », ni « l'estimation la plus précise du
+  marché », ni « n°1 »** (« un peu prétentieux/mensonger ») : fins d'« estimer » et de « vendre un immeuble de
+  rapport » réécrites, « agence spécialisée ». **Menu du téléphone en accordéon pour les immeubles aussi** (« c'est un
+  peu trop là »), même règle que les murs. Sur la branche, rapport : https://claude.ai/artifact/LV7bWCbAsij23ru8cj2qhW.
+  **En production le 23/11/2026** (« GO prod », puis « Tout, murs compris », MAV) : section murs (hors index, hors
+  sitemap) et ses lignes au menu des immeubles, menu du téléphone en accordéon, honoraires reformulés, nos chiffres
+  dans les deux articles et leurs fins corrigées. **Les quatre pages des annonces (lot 140) restent sur la branche** ;
+  en production, `formulaireSurPlace` ne compte pas `PAGES_ANNONCES`. « Agence n°1 » gardé dans la meta de
+  l'accueil (MAV). Sur la branche, en attente du go : le menu du téléphone s'ouvre sur le groupe de la page
+  (`groupeDeLaPage` de `Header`, MAV : « pas idiot ») ; « Comment vendre un immeuble à Paris » sans « Seul un
+  intermédiaire ». Rapport : https://claude.ai/artifact/82b4pbiuVC6FxV5bp7ouyL.
+  **En production le 23/11/2026** (« Go prod pour le reste », MAV). **Mandats à Paris** (MAV, 23/11/2026 : « les
+  mandats sur Paris ne sont pas courts. Ce sont des mandats traditionnels de 12 mois et c'est l'exclusivité qui est
+  courte. On fait parfois des mandats courts ») : ne jamais écrire que nos mandats parisiens durent 2 à 4 semaines ;
+  mandat de 12 mois résiliable à tout moment, idéalement une exclusivité de deux à quatre semaines. Paragraphe de
+  « Comment vendre un immeuble à Paris » écrit par MAV (23/11/2026), sur la branche.
+- **Paris, 1er semestre 2026 et prix par arrondissement, sur la branche** (MAV, 23/11/2026 : « vois si t'as pas les
+  données du premier semestre 2026 », le tableau de la page Paris sur « Prix au m² à Paris » et « dans les biens vendus
+  avec un lien à chaque arrondissement […] avec écrit le nombre de vente », « le résumé de l'étude était top »). Le
+  S1 2026 n'existe que dans le fichier brut de l'État (`valeursfoncieres-2026-s1`, paru le 12/10/2026), pas dans
+  geo-dvf : conversion hors dépôt (mutation = lignes consécutives de même date, nature et prix ; position = centre de la
+  parcelle du cadastre Etalab), contrôlée sur 2025 (147 ventes sur 150 identiques, écarts dus au fichier plus récent).
+  **Tables à part** `marche_immeubles_semestre` et `ventes_immeubles_dvf_semestre` (migration 0031, appliquée, RLS
+  lecture) : le site en ligne ne les lit pas ; 64 ventes, Paris 6 706 € le m² (S1 2025 : 54 ventes, 6 852 €).
+  `ventesDvf` réunit les deux tables (`mois`, `libellePeriode`), la tâche mensuelle des ventes efface le semestre d'une
+  année qu'elle écrit entière ; loyer des ventes 2026 = dernière carte parue (`loyerAnnee`). Page des ventes : le
+  tableau de la page Paris (`TableauPrixParis` avec `ventes`) remplace les pastilles, liens `#arr-N` et colonne
+  « Ventes ». Baromètre : outil « votre arrondissement » (`OutilPrix` sans titre ni changement d'adresse) et tableau
+  avant le texte, ligne « 2026, 1er semestre, provisoire » dans le tableau de tout Paris, phrase au résumé et en bref.
+  Prix par arrondissement d'un semestre jamais publiés (0 à 11 ventes). Rapport :
+  https://claude.ai/artifact/UqApeYUw9qzz3aAnWhp1tJ. **Audit des 64 ventes** (deux relecteurs) : aucune erreur de calcul ;
+  retirées de la base sur décision de MAV (24/11/2026 : « On enlève les 7 cas ») 10 ventes : portefeuille de la rue de la
+  Harpe, rue de Crussol doublée d'un échange le même jour, et sept cas (identifiants de mutation 2026-B15200, B5346,
+  B13412, B3076, B4412, B8980, B17217, B19426, B19427). **S1 2026 : 54 ventes, Paris 6 615 € le m²** (S1 2025 : 54 ventes,
+  6 852 €, sans retraits à la main). Ces cas (portefeuille, échange le même jour, plus de la moitié de commerces) ne sont
+  pas encore des règles du calcul : à proposer avec leur effet sur 2023 à 2025. Partout « 2026 » sans « 1er semestre »
+  (MAV) ; colonne « Ventes » de la page des ventes = ventes de 2025, l'année des prix. Baromètre : **solution A** (outil
+  et tableau avant le texte, MAV, 24/11/2026). **En production le 24/11/2026** (« Go prod », MAV), sans les pages des
+  annonces (lot 140) ; résumé : https://claude.ai/artifact/VFxQrwpw4q1xyJs66wwAQL. Sur la branche, en attente du go :
+  « provisoire » qui ne se coupe plus au téléphone.
+- **Murs, retours de MAV (24/11/2026), sur la branche** : bureaux au menu (Vendre et Estimer : local commercial, local en
+  retail park, entrepôt, immeuble de bureaux) ; **le retail park n'est plus un type** (« un ensemble, pas un lot ») :
+  « Local commercial » ouvre « Où se trouve le local ? En rue ou en centre-ville · Dans un retail park » ; « Bureaux »
+  ouvre « Vous vendez : Un immeuble entier · Un ou plusieurs étages » ; deuxième partie : « Le locataire » (enseigne ou
+  grande société, indépendant ou PME, libre) et pour les bureaux « Le bail » (ferme, 3-6-9) ; tout part au BO dans la
+  description (« Murs commerciaux · Bureaux · Un immeuble entier », « Locataire : … »). **Bureaux centrés sur Paris** :
+  immeuble entier ou à transformer en hôtel ou en logements ; hors Paris, seulement loué à une grande société sur un bail
+  ferme ; le lead hors Paris part quand même, l'écran de fin le dit. Page mère : quatre cartes « chacun ses
+  investisseurs ». Page d'attente `/murs-commerciaux/bureaux-paris/`. Proposition des quatre pages filles :
+  https://claude.ai/artifact/XkKTboSSXTYMeLQscTzAsU (à trancher : étages de bureaux, enseignes citées, adresse de la
+  page bureaux, types de recherche au BO).
+- **Murs, pages filles, sur la branche** (MAV, 01/12/2026 : « Tu peux construire les pages je modifierai au besoin »).
+  Quatre pages Vendre (`/murs-commerciaux/local-commercial/`, `retail-park/`, `entrepot/`, **`immeuble-de-bureaux/`**,
+  qui remplace `bureaux-paris/`) et trois pages Estimer (`/murs-commerciaux/estimation/local-commercial/`, `entrepot/`,
+  `immeuble-de-bureaux/`) ; **pas de page Estimer pour le retail park** (sa page Vendre porte la requête). Gabarit
+  `PageTypeMurs` (`src/components/murs/`), textes dans `src/lib/murs-pages.tsx` : local commercial jugé sur
+  l'emplacement, le locataire, le local et le bail ; loué au rendement, libre sur son potentiel ; **droit de
+  préférence** : l'offre d'un investisseur notifiée au locataire, honoraires à la charge du vendeur **réduits de
+  20 % si le locataire achète** ; retail park : un lot ou le parc entier, du petit porteur aux investisseurs de
+  plusieurs centaines de millions ; entrepôts : petits (privés et pros) et grands (pros seulement), réversibilité ;
+  bureaux : pas d'étages, un avertissement. Aucune enseigne citée. **Logo en deux liens** : « France Immeuble » vers
+  `/`, « Commerces » vers `/murs-commerciaux/`. **Formulaire** : ni « en rue ou en retail park » ni « immeuble entier
+  ou étages » ; avertissement sous « Bureaux » ; deuxième partie : lots concernés à cette adresse (dans le champ du
+  type), locataire, bail pour tous (sauf libre) ; fin des bureaux hors Paris : « Nous étudions votre demande »,
+  sans « sous 48 h ». **BO** : rien à demander, local commercial, entrepôt et bureaux existent déjà (MAV).
+  **Bouton du menu du téléphone** : 16 → 54 px de haut, toute la largeur (immeubles compris). Section toujours hors
+  index. Rapport : https://claude.ai/artifact/TvreZvEW5uFEP5CeRDX1mv.
+- **Murs, retours de MAV (01/12/2026, suite), sur la branche** : plusieurs lots à l'adresse → « Le(s) locataire(s) » et
+  « Les baux » à choix multiples (`ChoixPlusieurs`), « Bail précaire » ajouté ; le BO reçoit « Locataires : … » et
+  « Baux : … ». **Phrases des bureaux au mot près** (`BUREAUX_AVANT`, `BUREAUX_APRES`, `BUREAUX_HORS_PARIS`) ; Estimer un
+  immeuble de bureaux : hors de Paris, « rendements plutôt de l'ordre de 8 à 10 % ». **Nos biens** : `biens-vendus/`
+  (ventes du BO filtrées par `estDesMurs` : murs, local commercial ou d'activité, entrepôt, bureaux, sans mixte ni
+  immeuble de rapport ; 4 ventes) et `biens-a-vendre/` (annonces du BO filtrées pareil ; aucune aujourd'hui), vignette
+  off-market sans chiffre (`CarteOffMarket murs`). **Acheter** `/murs-commerciaux/acheter/` : quatre types, comment ça
+  marche, ligne des murs à vendre, dépôt de recherche avec Commerce, Bureau et Logistique cochés (`destinations` de
+  `RechercheForm`, `MURS_DESTINATIONS`). Retail park : pas de page Estimer (MAV ok) ; aucune enseigne citée (MAV ok).
+  **Photos** : une par type, libres **sans crédit à afficher** (MAV : « ça fait pas sérieux ») ; depuis le
+  03/12/2026, cinq photos Unsplash et Pexels (`PHOTOS_MURS` de `src/components/murs/communs.tsx`, `public/media/murs/`,
+  prop `photo` de `HeroMurs`) : page mère, local commercial, retail park, entrepôt, bureaux ; Acheter, Nos biens et
+  Estimer prennent celle de la page mère. Trouvées par les API officielles avec les clés du compte (rangées en
+  « sensible » dans Vercel, illisibles ailleurs que sur le serveur) : adresse temporaire `/api/photos-temp/` sur
+  l'aperçu seulement, retirée au commit suivant (MAV : « option 2 »). Les pages publiques d'Unsplash et de Pexels
+  refusent les robots : ne pas tenter de passer leur protection. Boulangerie CC BY-SA et crédit retirés. Pas
+  dans Google tant que les textes ne sont pas relus par MAV dans l'aperçu. **Audit SEO** (01/12/2026, Search Console,
+  autocomplétion, concurrents ; aucun volume public) : bureaux = seule demande mesurée (« vendre un immeuble de
+  bureaux », position 8,2) ; Estimer des bureaux se cherche « valorisation » ; local commercial « loué / occupé » ;
+  entrepôt : viser « local d'activité » (« vente entrepôt » = déstockage). Titles proposés, en attente de MAV. Rapport :
+  https://claude.ai/artifact/R7d8DXumQE8i9jc9gBJzJW.
+  Même jour : « Le bail (les baux) » avec plusieurs lots (MAV). **Volumes de recherche** : 14 outils gratuits essayés,
+  aucun ne donne la France sans compte ni captcha ; à obtenir par le Planificateur de mots-clés de Google Ads de MAV
+  (liste de 74 formulations) ou Google Trends. Rapport : https://claude.ai/artifact/TtZrVXonysEvZUhwPC2yGo.
+- **Pages des annonces, point du 24/11/2026** : https://claude.ai/artifact/VECUTTfriftn1fjP95kYhz. Conseil donné pour
+  600 € par mois : A (estimer) et B (vendre), D en lien annexe, C plus tard. En attente du choix de MAV, puis mise en
+  production des pages choisies, puis document des liens pour la campagne.
+- **Search Console en production le 22/11/2026** (« Oui pour quotidien », MAV) : tâche chaque matin à 7 h 37 ; 16 mois
+  déjà relevés (23/07/2025 au 18/11/2026). Rapport chaque lundi à 7 h 47 (tâche planifiée de la session, mise à jour de
+  https://claude.ai/artifact/SV1PFZcJe2dSPfM1AvJXK4). Le taux de clic de l'accueil se suit **sans la requête
+  « immeuble »** (Google montre l'accueil sur ce mot seul, presque sans clic). Redirection 301 de
+  `/droit-de-preemption-lors-de-vente-dun-immeuble-en-bloc/` (sans « la ») vers l'article, en production le même jour.
+  **Position d'une requête = notre meilleure page** (26/11/2026, un « 11 → 24 » avait inquiété MAV à tort) : comme
+  l'onglet Requêtes de Google, pour chaque jour la plus petite position parmi nos pages. Ne jamais faire la moyenne de
+  toutes nos pages qui sortent sur une requête : une page à nous montrée en 40e la fait monter sans que rien ne bouge.
+  « Vendre immeuble de rapport » : l'article est 1er ou 2e chaque jour (1,3 à 1,6). La position d'un article se lit sans
+  le mot seul « immeuble » (jusqu'à 940 impressions par semaine sans clic, presque plus montrées depuis le 16/11).
+  À suivre : l'article « Comment vendre un immeuble de rapport » sans ce mot, 7 à 9 en octobre, 11,5 du 16 au 22/11.
+  Vérification : https://claude.ai/artifact/2TQ8xQwJ6Y1VshkHrqvgPH. Le rapport du lundi applique cette méthode.
+- **Plan SEO du 26/11, go de MAV le 30/11/2026** (« GO 1,2,3 et le titre de la page d'accueil »), sur la branche :
+  article « Quelle agence choisir pour vendre un immeuble » réécrit (adresse, title et H1 gardés : agence de vente
+  d'immeubles contre agence de quartier, cinq questions à lui poser, ce qu'elle doit demander pour estimer) ; intertitres
+  « L'estimation du prix d'un immeuble » (article « estimer ») et « Comment se préparer à la vente d'un immeuble de
+  rapport ? » (article « vendre ») ; liens entre articles. **Title de l'accueil changé** (le gel est levé par MAV) :
+  « Agence de vente d'immeubles de rapport, Paris et France | France Immeuble », meta et H1 inchangés. **Page
+  d'origine dans l'e-mail d'alerte** (MAV : « tu peux voir de quelle page il venait ») : `/api/lead/` lit l'en-tête
+  Referer (`pageOrigine`), seulement dans l'alerte, rien de plus au BO. Avant cela, la page d'un formulaire ne se
+  lisait que dans Google Analytics. Page Île-de-France à faire avec les pages des communes (MAV). Liens externes : pas
+  encore. Quatre favoris du 05/11 bloqués dans `leads_outbox` (BO 503), à trancher. Rapport :
+  https://claude.ai/artifact/CBiSV9oH2DK63PNgXgt14i. **En production le 01/12/2026** (« Go prod », MAV) : article agence,
+  intertitres et liens, title de l'accueil, page d'origine dans l'alerte ; IndexNow envoyé. Les quatre favoris en file :
+  question au BO dans `docs/PROMPT-BO-FAVORIS-503.md` (le contrat du 31/10 disait « 503 tant que vous ne le lisez pas » ;
+  aucun favori n'a jamais été accepté, les autres dépôts passent).
+- **Alerte « Bien concerné » pour les envois du compte, sur la branche** (MAV, 09/12/2026 : un « Prix proposé par un
+  propriétaire » arrivait sans dire de quel immeuble). `immeubleEnClair` de `src/lib/compte/immeubles.ts` (type, rue
+  sans numéro, ville, lots ; « Estimation en cours · … » avant le dépôt du BO) passe par `Contexte.immeuble` dans la
+  ligne « Bien concerné » de l'alerte : prix proposé, pièce déposée, rendez-vous et message liés à un immeuble. Rien de
+  plus au BO. En attente du go. Rapport : https://claude.ai/artifact/Mg3BPTigcQaLfxMnAZM9zt.
+- **Annonces vendues ou archivées encore en ligne** (MAV, 11/12/2026 : Montereau 274 680 € et Melun archivés au BO,
+  toujours sur le site). Le site n'affiche que `biens_a_vendre`, déposée par le BO ; les deux lignes n'avaient plus
+  bougé depuis le 03/11 alors que le BO dépose encore : il ne supprime pas ce qui sort de la vente (contrat
+  `PROMPT-BO-DIFFUSION-ET-LEADS.md` §2 et §7 non appliqués). Demande au BO : `docs/PROMPT-BO-RETRAIT-ANNONCES.md`
+  (retrait au changement de statut, mandat expiré en plus, rapprochement de la nuit, témoins `annonces_rapprochees_le`
+  et `annonces_en_ligne` dans `chiffres`, contrôle des 14 annonces). Le site relit la table toutes les 10 minutes.
+  MAV : le site ne retire rien lui-même, les 12 autres annonces sont en vente. **Réponse du BO (11/12/2026)** :
+  Montereau et Melun supprimés au plus tard à 17 h ; retrait dans l'action qui change le statut (vendu,
+  archivé, retiré, case décochée, « 5 – Commercialisé (A/B) », mandat annulé ou échu), rattrapé chaque heure ;
+  fin de mandat = `date_fin` du mandat de vente, retrait dans l'heure ; rapprochement chaque nuit à 3 h avec
+  les deux témoins, première nuit du 11 au 12/12.
+  **Vérifié le 12/12/2026** : Montereau et Melun retirés avec leurs lots, 12 annonces en ligne, témoins écrits à 3 h 00
+  (`annonces_en_ligne` = 12). **Alerte des 36 heures, sur la branche** (MAV, 12/12/2026 : « prépare l'alerte des 36
+  heures ») : `/api/annonces/temoin/` chaque soir à 17 h 47 UTC (vercel.json), `lireTemoin` et `courrielTemoin` de
+  `src/lib/temoin-annonces.ts` (seuil `SEUIL_HEURES` = 36 ; le soir un contrôle normal a ~16 h, une nuit manquée
+  ~40 h), e-mail par `alerterEquipe` de `src/lib/notifications.ts` (destinataires habituels sauf contact@, donc
+  ma.voci@) ; témoin en retard, disparu ou illisible ; l'e-mail repart chaque soir tant que rien ne bouge.
+  `dev.france-immeuble.fr` : plus aucun enregistrement DNS (réponse NXDOMAIN d'OVH), 47 impressions Google jusqu'au
+  15/04/2026 : rien à rediriger.
+- **GEO, audit de Referencia (11/12/2026)** (MAV : « Fais-moi tout le reste et refais un point GEO ») : France Immeuble
+  cité 11 fois sur 14 par ChatGPT et Gemini, absent sur « vendre en bloc à Paris, à qui m'adresser », la découpe sur
+  Gemini et les murs commerciaux loués en Île-de-France. **Sur la branche, en attente du go** : question « À qui
+  s'adresser pour vendre un immeuble en bloc à Paris ? » dans la FAQ Paris (`content/paris.json`) et en intertitre de
+  l'article « Quelle agence choisir » (notaire, agence de quartier, grands réseaux, agence spécialisée, sans nommer de
+  concurrent) ; title de la découpe « Vendre un immeuble à la découpe à Paris et en Île-de-France » et question « Quels
+  professionnels… » ; murs : title « loués à Paris et en Île-de-France » et question « Quelle agence… » (section
+  toujours en `noindex`, MAV n'a pas relu les textes) ; `hasOfferCatalog` de cinq services dans `organisation()` ;
+  `/llms.txt` avec des réponses courtes ; **`/llms-full.txt`** (route, FAQ Paris et sept guides en texte brut).
+  Clés d'API OpenAI refusées par MAV : pas de mesure par API. Point GEO refait avec la recherche web de la session
+  (famille de Claude) : site indexé, mais aucune des sept questions ne le fait sortir ; sortent Vaneau,
+  Immeuble.paris, Montclair, Trackstone et des blogs tiers qui les citent. Bing Webmaster Tools fait par MAV
+  (à confirmer), Bing Places à faire. L'ancien sous-domaine `vente.france-immeuble.fr` (Bubble) est encore indexé.
+  **Go prod de MAV le 11/12/2026** (« Go prod, redirige vente et oui pour chaque lundi »), **en production le même
+  jour** (vérifié en ligne, IndexNow envoyé) : commit de production à
+  part (`e8f1110`, sans la page murs, qui reste celle de la production, avec `src/lib/faq-paris.tsx` repris pour
+  `/llms-full.txt`). **Redirection de `vente.france-immeuble.fr`** vers `/immeubles-a-vendre/` (règle `has: host`
+  de `next.config.mjs`, 301 ; sous-domaine ajouté au projet Vercel le 11/12) : il reste à MAV à remplacer chez OVH
+  le CNAME `vente` → `app.bubble.io.` par `cname.vercel-dns.com.`. **Point GEO chaque lundi** dans le rapport Search
+  Console (sept questions de l'audit par WebSearch). **Brouillons Gmail** de MAV pour obtenir des citations (8) :
+  ynspir.com, paris-friendly.fr, finance-heros.fr, investissement-locatif.com (presse@), cpim.fr, homeselect.paris,
+  et deux sans destinataire (rédaction de SeLoger, presse de PAP : adresses non lisibles par robot), chiffres du
+  baromètre 2025 libres de reprise avec la source.
+- **Dossier de presse, données brutes du BO** (MAV, 21/12/2026 : « demander au BO toutes les infos […] l'évolution
+  des prix […] des rendements attendus, des offres, des estimations, des ventes, du nombre de casse […] établir des
+  corrélations »). Demande : `docs/PROMPT-BO-DOSSIER-PRESSE.md` (six tableaux anonymisés : dossiers, offres, étapes et
+  casses, propositions et retours d'acquéreurs, recherches, visites). **Export en fichiers dans un Drive privé, jamais
+  dans la base du site** (§2). Seuls des agrégats validés par MAV sont publiés. Plan GEO du même jour :
+  https://claude.ai/artifact/SGhgHWkKBrc8TjAN4rHvnv.
+- **Murs : l'axe « murs loués », sur la branche** (MAV, 30/12/2026, après l'audit SEO
+  https://claude.ai/artifact/7E432X4XXC1SkaTYEpprP6 : « pour les titres OK, on publie rien pour l'instant, on se préoccupe
+  pas des bureaux c'est mort en ce moment, on veut des murs loués pieds d'immeubles et retail. Locaux d'activité aussi […].
+  On met l'accent aussi sur la partie local loué à une grande enseigne […]. Je veux qu'on axe nos pages sur le fait qu'on
+  est spécialisés en biens loués car ce sont nos investisseurs »). **Rien en production, section toujours en `noindex`.**
+  Titles validés : « Vendre un local commercial loué ou occupé à un investisseur », « Estimer un local commercial loué ou
+  libre, gratuitement », « Vendre un local d'activité ou un entrepôt loué », « Valorisation et estimation d'un immeuble de
+  bureaux à Paris » ; au-delà de 65 signes avec « | France Immeuble », le title perd ce suffixe (`titreMurs`). Page mère :
+  H1 « Vendre vos murs commerciaux loués au bon investisseur », « Notre spécialité : les murs loués », question « Pourquoi
+  êtes-vous spécialisés dans les murs loués ? ». Local commercial : H1 « … loué … », section **« Loué à une grande
+  enseigne »** (qui signe, durée ferme, loyer face au marché, ce qui est refacturé ; note « vous allez signer avec une
+  enseigne ? parlez-nous-en avant »). Entrepôt : « local d'activité » devant. Droit de préférence relu : locaux à usage
+  commercial ou artisanal seulement, ni local industriel ou entrepôt, ni vente d'un ensemble entier. Bureaux : rien de plus
+  (MAV). **Bloc « Ce que cherchent nos investisseurs »** (`SectionDemandeMurs`, `demandeMurs` de `src/lib/chiffres.ts`) :
+  par type (`commerce`, `retail`, `activite`, `bureaux`), acheteurs, rendement minimum et budget médians, trois premiers
+  motifs de refus ; un type à partir de 10 acheteurs, ses refus à partir de 30 ; invisible tant que le BO n'a rien déposé.
+  Demande au BO : `docs/PROMPT-BO-MURS-INVESTISSEURS.md` (agrégats dans `chiffres`, export des retours sur les propositions
+  de murs dans un Drive privé). Article à venir (MAV, « probablement ») : optimiser le bail à la signature (mesures
+  d'accompagnement, travaux, révisions, durée).
+  **Retours de MAV (31/12/2026), sur la branche** : **ne plus écrire « sans annonce »** dans les murs ; le ton de toute la
+  section est l'investissement (« c'est notre métier ») : estimer comme l'investisseur, présenter le dossier sous son
+  meilleur jour, le proposer aux bons acquéreurs, obtenir l'offre la plus haute ; nos acquéreurs vont du particulier aux
+  semi-professionnels, professionnels, foncières et institutionnels ; **100 % investissement**, à la différence des agences
+  sectorisées qui louent ou vendent à des utilisateurs. Page mère : sections « Nos acquéreurs » et « Notre méthode »
+  (« Comment obtenir la meilleure offre pour vos murs ? »), « Comment nous estimons » retirée. Le bail d'enseigne devient
+  **« Que regardent les investisseurs dans un bail commercial ? »** (mêmes sous-titres, enseigne ou commerçant). **Plus aucun
+  motif de refus à l'écran** (« trop négatif ») : « Ce que recherchent nos investisseurs », puis une section de **conseils**
+  pour attirer plus d'acquéreurs (`SectionConseilsMurs`, `conseils` de `PageMursDef`), quatre cartes par page, rédigées
+  différemment sur chaque page ; les refus du BO, dès 30, rangent seulement ces cartes (`ordonnerConseils`).
+  **Suite (MAV, 31/12/2026)** : ne pas écrire « l'investissement, c'est notre métier » (« il fait pitié ») ni « estimer
+  comme un investisseur » (« on montre qu'on est côté acquéreur pas vendeur », « ça peut faire fuir le vendeur ») : dire
+  que nous sommes **spécialisés dans l'investissement**, donc que nous savons estimer, présenter et vendre, grâce à notre
+  réseau ; carte « Estimer à la juste valeur ». Bail : **« La durée du bail »**, et non « la durée ferme restante » : la
+  part ferme, le temps avant l'échéance quand le loyer est bas, et la tacite prolongation (au-delà de douze ans, loyer
+  déplafonné au renouvellement, L145-34). Conseils : surtitre « Nos conseils », titre **« Bien préparer la vente de… »**,
+  textes positifs. Recherches : **budgets « de X à Y », médiane en plus, et rendement « à partir de »** (clés
+  `murs_<type>_budget_min`, `_budget_max`, `_budget_median`, `_rendement_min` ; déciles demandés au BO).
+  **Troisième passe (MAV, 31/12/2026)** : les marchands de biens sont bien des professionnels (carte gardée). Carte de la
+  durée, au ton de MAV : « Fermeté, prochaine échéance, tacite prolongation : selon le niveau du loyer et la qualité du
+  locataire, les acquéreurs sont très attentifs à la durée. Elle détermine le risque, donc le prix. » **« Bien préparer la
+  vente », ce sont des conseils au propriétaire pour anticiper** (« le dossier c'est nous, préparer c'est eux ») :
+  remettre le loyer au marché, conclure une durée ferme, refacturer taxe foncière et charges, faire chiffrer les travaux ;
+  ne plus écrire « voici ce que nous préparons avec vous » ni parler de pièces à réunir dans ces sections. **Exemple du
+  blog** sous les cartes (`exemple` de `SectionConseilsMurs`, tiré de « Comment vendre un immeuble plus cher ») : immeuble
+  commercial d'environ 800 m² loué 90 000 € par an, loyer renégocié et bail ferme avant la vente, 1 280 000 € puis vendu
+  1 580 000 € ; **Orsay et « une école » sont dits, le nom de l'école jamais** (MAV, 31/12/2026).
+  **Quatrième passe (MAV, 31/12/2026)** : les mêmes quatre conseils sur les quatre pages, avec les mots de chaque type :
+  remettre le loyer au marché, négocier une durée ferme, refacturer taxe foncière et charges, **ne pas trop spécialiser
+  le local pour l'occupant actuel, ou prévoir une clause de remise en état**. À ne plus écrire dans les conseils : des
+  travaux (« y a pas de travaux en général », « tout ce qui est travaux on oublie »), renouveler le bail avant
+  l'échéance, choisir le prochain locataire (« on vend du loué »), mettre le local en règle (« c'est le locataire »),
+  les baux ou cellules des voisins et « un lot ou l'ensemble » en retail park (« difficile si on a qu'un lot »).
+  Pas de « Clarifier qui paie quoi » (MAV : « j'aime pas ») : « Refacturer charges et taxe foncière ». Les mots changent
+  d'une page à l'autre pour que Google n'y voie pas un texte copié, pas le fond.
+  **Gardés tels quels** (MAV, 31/12/2026 : « on garde ») : sur la page retail park, « Du local seul au parc entier », la
+  carte « Le parc » et la question « Faut-il vendre le parc entier ou lot par lot ? » ; sur la page local d'activité, la
+  section « Ce qui fait le prix » (toiture, état technique). **Demande au BO collée par MAV le 31/12/2026**
+  (`docs/PROMPT-BO-MURS-INVESTISSEURS.md`, fourchette en déciles) : réponse attendue.
+  **Murs en production et ouverts à Google le 31/12/2026** (MAV : « Publie tel quel […] Enlève le no index sur les pages
+  pour qu'elles s'indexent ») : commit de production à part (`origin/main` plus les seuls fichiers des murs : pages,
+  `src/components/murs/`, `murs-pages.tsx`, `chiffres.ts`, formulaire, en-tête, `site.ts`, styles, photos), sans les
+  pages des annonces (lot 140), l'alerte des 36 heures, l'alerte « Bien concerné » ni « provisoire ». Plus de `noindex`,
+  adresse canonique sur chaque page, onze pages au sitemap ; **« Murs à vendre » reste en `noindex` et hors sitemap tant
+  qu'aucun bien n'y est en vente** (`generateMetadata`). Boutons vérifiés par script sur les douze pages, ordinateur et
+  téléphone : bouton du hero, bouton de la barre de menu et pilule du téléphone mènent au formulaire de la même page
+  (dépôt de recherche sur Acheter et Murs à vendre, où le bouton du menu « Estimer mes murs » mène à la page Estimer).
+  **Article à écrire** : le bail commercial à la signature, plan chez MAV (https://claude.ai/artifact/3WGMaqHfPQGRepV9DytmK5).
+  **Point de droit à trancher** : pour une boutique, une durée ferme n'est permise que si le bail dépasse neuf ans
+  (L145-4 : bail de plus de neuf ans, bureaux, stockage, locaux monovalents) ; nos conseils disent « Conclure une durée
+  ferme » sans cette précision.
+- **Faux formulaires de robots** (MAV, 23/11/2026 : « je reçois des faux formulaires », puis « je veux pas que le
+  formulaire devienne dur à remplir […] pas de code par email ») : **rien de visible pour le visiteur**, ni code, ni
+  case à cocher, ni question. Trois couches (`src/lib/anti-robots.ts`, `src/components/antiRobots.tsx`) : champ piège
+  hors de l'écran (`.champ-piege`), jeton signé demandé à l'ouverture du formulaire (`/api/lead/jeton/`, envoi refusé
+  avant 3 s ou après 24 h, redemandé s'il manque), charabia (deux indices : deux champs en lettres au hasard, ou un
+  champ et une adresse Gmail à quatre points ou plus). Un envoi douteux n'est **jamais jeté** : `leads_suspects`
+  (migration 0030, appliquée, RLS sans règle), sans alerte ni dépôt au BO, effacé après 30 jours ; si la base ne le
+  prend pas, il suit le chemin normal. Le robot reçoit la même réponse qu'un humain. Testé sur l'aperçu : envoi sans
+  jeton et envoi en charabia mis à part. Côté BO (suppression qui ne retire pas la fiche, liste des motifs, trois faux
+  contacts) : `docs/PROMPT-BO-SUPPRESSION-CONTACT.md`. Rapport avant/après :
+  https://claude.ai/artifact/TECDHPgCTQMeSusCTJBEnk. **En production le 23/11/2026** (« Go prod pour l'antispam », MAV) :
+  jeton servi et champ piège présent en ligne, vérifiés.
 
 ### Garde-fous non négociables
 
@@ -1634,7 +1969,16 @@ dans la réponse. MAV l'a rappelé le 21/10/2026 : « il faut que tu le fasses s
 - **Ce qui reste à trancher** en fin de document, explicitement.
 - **Toujours la version mobile à côté de l'ordinateur** (MAV, 26/10/2026) : rapports, maquettes
   et propositions montrent les deux formats, sans attendre qu'on le demande.
+- **Toute proposition a son rapport avant/après** (MAV, 23/11/2026 : « je veux l'artefact et que tu le
+  fasses à chaque fois que tu me proposes quelque chose avec les avant après ») : même un changement
+  invisible (protection, tâche, réglage) se présente avec ses captures avant/après, ordinateur et
+  téléphone, et ses mesures, avant de demander le feu vert.
 - Une page neuve n'a pas d'« avant » : le dire, et montrer l'état réel, y compris vide.
+- **Un résumé visuel à la fin de chaque tâche, sans exception** (MAV, 24/11/2026 : « à chaque fois que t'as fini des
+  tâches un résumé visuel comme pour les avant après […] tu le fais plus depuis quelque temps c'est pénible ») : mise
+  en production, audit, correction de données, réglage invisible compris. Un artefact publié avec captures avant/après
+  (ordinateur et téléphone), mesures, ce qui est en ligne, ce qui est sur l'aperçu, ce qui reste à trancher. Jamais
+  une fin de tâche en texte seul.
 
 ---
 

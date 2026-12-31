@@ -28,6 +28,18 @@ const PAGES: Entree[] = [
   { chemin: "/blog/", priorite: 0.6, frequence: "weekly" },
   { chemin: "/nos-honoraires/", priorite: 0.5, frequence: "yearly" },
   { chemin: "/lexique/", priorite: 0.5, frequence: "monthly" },
+  // Murs commerciaux, ouverts à Google le 31/12/2026 (MAV : « enlève le no index »).
+  { chemin: "/murs-commerciaux/", priorite: 0.8, frequence: "monthly" },
+  { chemin: "/murs-commerciaux/local-commercial/", priorite: 0.7, frequence: "monthly" },
+  { chemin: "/murs-commerciaux/retail-park/", priorite: 0.7, frequence: "monthly" },
+  { chemin: "/murs-commerciaux/entrepot/", priorite: 0.7, frequence: "monthly" },
+  { chemin: "/murs-commerciaux/immeuble-de-bureaux/", priorite: 0.6, frequence: "monthly" },
+  { chemin: "/murs-commerciaux/estimation/", priorite: 0.6, frequence: "monthly" },
+  { chemin: "/murs-commerciaux/estimation/local-commercial/", priorite: 0.6, frequence: "monthly" },
+  { chemin: "/murs-commerciaux/estimation/entrepot/", priorite: 0.6, frequence: "monthly" },
+  { chemin: "/murs-commerciaux/estimation/immeuble-de-bureaux/", priorite: 0.6, frequence: "monthly" },
+  { chemin: "/murs-commerciaux/acheter/", priorite: 0.6, frequence: "monthly" },
+  { chemin: "/murs-commerciaux/biens-vendus/", priorite: 0.5, frequence: "monthly" },
 ];
 
 /** Les fiches arrivent du BO : le sitemap se régénère avec elles. */
@@ -68,5 +80,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.6,
   }));
 
-  return [...pages, ...articles, ...fichesBiens, ...fichesVentes];
+  /* Murs à vendre : dans le sitemap seulement quand la page a des biens (elle est en noindex vide). */
+  const mursAVendre = biens.some((b) => /murs|local d.activit|local commercial|entrep|bureau/i.test(b.type ?? "") && !/mixte|de rapport/i.test(b.type ?? ""))
+    ? [{ url: `${SITE.url}/murs-commerciaux/biens-a-vendre/`, lastModified: maintenant, changeFrequency: "weekly" as const, priority: 0.6 }]
+    : [];
+
+  return [...pages, ...mursAVendre, ...articles, ...fichesBiens, ...fichesVentes];
 }
