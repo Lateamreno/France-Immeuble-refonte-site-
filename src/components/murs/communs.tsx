@@ -160,9 +160,9 @@ const TYPE_LIBELLE: Record<TypeMurs, { titre: string; cherchent: string; picto: 
   activite: { titre: "Locaux d’activité et entrepôts", cherchent: "cherchent un local d’activité ou un entrepôt", picto: "entrepot" },
   bureaux: { titre: "Bureaux", cherchent: "cherchent des bureaux loués", picto: "bureaux" },
 };
-const pourcent = (x: number) => `${x.toLocaleString("fr-FR", { maximumFractionDigits: 1 })} %`;
+const pourcent = (x: number) => `${x.toLocaleString("fr-FR", { maximumFractionDigits: 1 })}\u00a0%`;
 const montant = (x: number) =>
-  x >= 1_000_000 ? `${(x / 1_000_000).toLocaleString("fr-FR", { maximumFractionDigits: 1 })} M€` : `${nombre(Math.round(x / 1000) * 1000)} €`;
+  x >= 1_000_000 ? `${(x / 1_000_000).toLocaleString("fr-FR", { maximumFractionDigits: 1 })}\u00a0M€` : `${nombre(Math.round(x / 1000) * 1000)}\u00a0€`;
 
 export function SectionDemandeMurs({ chiffres, types, titre, fond = "section--creme" }: {
   chiffres: Chiffres; types: TypeMurs[]; titre: ReactNode; fond?: string;
@@ -186,8 +186,15 @@ export function SectionDemandeMurs({ chiffres, types, titre, fond = "section--cr
                 <span className="card__picto">{PICTOS_MURS[l.picto]}</span>
                 <h3>{l.titre}</h3>
                 <p><strong className="murs-demande__chiffre">{nombre(d.acheteurs as number)}</strong> investisseurs {l.cherchent}.</p>
-                {d.rendementMin != null && <p>Rendement minimum demandé : {pourcent(d.rendementMin)} en médiane.</p>}
-                {d.budgetMedian != null && <p>Budget médian : {montant(d.budgetMedian)}.</p>}
+                {d.budgetMin != null && d.budgetMax != null && d.budgetMax > d.budgetMin ? (
+                  <p>
+                    Budgets : de {montant(d.budgetMin)} à {montant(d.budgetMax)}
+                    {d.budgetMedian != null && <>, {montant(d.budgetMedian)} en médiane</>}.
+                  </p>
+                ) : (
+                  d.budgetMedian != null && <p>Budget médian : {montant(d.budgetMedian)}.</p>
+                )}
+                {d.rendementMin != null && <p>Rendement : à partir de {pourcent(d.rendementMin)}.</p>}
               </article>
             );
           })}

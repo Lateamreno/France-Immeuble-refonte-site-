@@ -56,16 +56,19 @@ export type MotifRefusMurs = (typeof MOTIFS_REFUS_MURS)[number];
 export type DemandeMurs = {
   /** `acheteurs_murs_<type>` : acquéreurs distincts dont une recherche active vise ce type. */
   acheteurs: number | null;
-  /** `murs_<type>_rendement_min` : rendement minimum médian demandé dans ces recherches, en %. */
+  /** `murs_<type>_rendement_min` : le rendement minimum le plus bas demandé dans ces recherches, en %. */
   rendementMin: number | null;
-  /** `murs_<type>_budget_median` : budget maximum médian de ces recherches, en €. */
+  /** `murs_<type>_budget_min` et `_max` : du plus petit au plus gros budget de ces recherches, en €. */
+  budgetMin: number | null;
+  budgetMax: number | null;
+  /** `murs_<type>_budget_median` : budget maximum médian de ces recherches, en € (affiché en plus, s'il est déposé). */
   budgetMedian: number | null;
   /** `murs_<type>_refus_total` : propositions refusées sur douze mois, avec un motif. */
   refusTotal: number | null;
   /** `murs_<type>_refus_<motif>` : part de ces refus, en %, du plus fréquent au moins fréquent. */
   refus: { motif: MotifRefusMurs; part: number }[];
 };
-const DEMANDE_VIDE: DemandeMurs = { acheteurs: null, rendementMin: null, budgetMedian: null, refusTotal: null, refus: [] };
+const DEMANDE_VIDE: DemandeMurs = { acheteurs: null, rendementMin: null, budgetMin: null, budgetMax: null, budgetMedian: null, refusTotal: null, refus: [] };
 
 /** Dernières valeurs publiées sur le site, avant le premier dépôt du BO. */
 const REPLI: Chiffres = {
@@ -128,6 +131,8 @@ export async function chiffres(): Promise<Chiffres> {
           {
             acheteurs: depose(`acheteurs_murs_${t}`),
             rendementMin: depose(`murs_${t}_rendement_min`),
+            budgetMin: depose(`murs_${t}_budget_min`),
+            budgetMax: depose(`murs_${t}_budget_max`),
             budgetMedian: depose(`murs_${t}_budget_median`),
             refusTotal: depose(`murs_${t}_refus_total`),
             refus: MOTIFS_REFUS_MURS.map((m) => ({ motif: m, part: depose(`murs_${t}_refus_${m}`) ?? 0 }))

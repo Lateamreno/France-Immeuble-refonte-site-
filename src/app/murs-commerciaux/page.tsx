@@ -18,7 +18,7 @@ export const metadata: Metadata = {
      commerciaux loués en Île-de-France ». La zone entre dans le title et la description. */
   title: { absolute: "Vendre des murs commerciaux loués à Paris et en Île-de-France" },
   description:
-    "Local commercial en pied d’immeuble, en retail park ou local d’activité, loué : l’investissement est notre métier, nous vendons vos murs au meilleur prix.",
+    "Local commercial en pied d’immeuble, en retail park ou local d’activité, loué : spécialisés dans l’investissement, nous vendons vos murs au meilleur prix.",
   robots: { index: false, follow: false },
 };
 
@@ -26,12 +26,12 @@ const FAQ: QR[] = [
   {
     question: "Pourquoi êtes-vous spécialisés dans les murs loués ?",
     texte:
-      "Parce que l’investissement est notre seul métier. Nous ne louons pas de locaux et nous ne cherchons pas d’utilisateurs : nos acquéreurs sont tous des investisseurs, du particulier aux institutionnels. Ils achètent un loyer, et la confiance qu’ils peuvent avoir dans ce loyer. Nous connaissons leurs recherches (villes, montants, types de locataires, rendements demandés) et leurs réponses aux dossiers que nous leur envoyons. C’est ce qui nous permet d’estimer vos murs comme eux et de les proposer à ceux qui feront la meilleure offre.",
+      "Parce que nous sommes spécialisés dans l’immobilier d’investissement. Nous ne louons pas de locaux et nous ne cherchons pas d’utilisateurs : notre réseau ne compte que des investisseurs, du particulier aux institutionnels. Ils achètent un loyer, et la confiance qu’ils peuvent avoir dans ce loyer. Nous connaissons leurs recherches : villes, montants, types de locataires, rendements demandés. C’est ce qui nous permet d’estimer vos murs à leur juste valeur, de bien les présenter et de les vendre à celui qui fait la meilleure offre.",
   },
   {
     question: "Quelle agence pour vendre des murs commerciaux loués en Île-de-France ?",
     texte:
-      "Une agence dont le métier est l’investissement. France Immeuble vend des immeubles de rapport et des murs commerciaux loués à Paris et en Île-de-France depuis 2018, à des investisseurs : particuliers, semi-professionnels, professionnels, foncières et institutionnels. Nous estimons vos murs comme eux (le loyer, le bail, le locataire et l’emplacement), nous préparons un dossier complet et nous le proposons aux acquéreurs de notre base dont la recherche correspond. Les agences d’immobilier d’entreprise organisées par secteur font surtout de la location ou vendent à des utilisateurs : ce n’est pas le même travail. L’estimation est gratuite et confidentielle.",
+      "Une agence spécialisée dans l’investissement. France Immeuble vend des immeubles de rapport et des murs commerciaux loués à Paris et en Île-de-France depuis 2018. Cette spécialité veut dire trois choses : nous savons estimer vos murs (le loyer, le bail, le locataire, l’emplacement), nous savons présenter votre dossier, et nous avons le réseau pour le vendre : particuliers, semi-professionnels, professionnels, foncières et institutionnels. Les agences d’immobilier d’entreprise organisées par secteur louent surtout des locaux ou les vendent à des utilisateurs : ce n’est pas le même travail. L’estimation est gratuite et confidentielle.",
   },
   {
     question: "Faut-il proposer les murs à son locataire avant de les vendre ?",
@@ -54,10 +54,10 @@ const TYPES_PAGE = ["commerce", "retail", "activite"] as const satisfies readonl
 
 /** Conseils de la page mère (MAV, 31/12/2026) : rédigés autrement que ceux des pages filles. */
 const CONSEILS: ConseilMurs[] = [
-  { picto: "pourcent", motif: "prix", titre: "Le bon prix de départ", texte: "Un prix calé sur le rendement que nos investisseurs acceptent attire plusieurs offres, et la concurrence fait monter le prix. Trop haut, il envoie les acheteurs vers un autre dossier." },
-  { picto: "dossier", titre: "Un dossier complet dès le premier envoi", texte: "Bail, avenants, quittances, taxe foncière, diagnostics, plans : un investisseur qui attend une pièce baisse son offre ou passe à autre chose." },
-  { picto: "calendrier", motif: "bail", titre: "L’échéance du bail anticipée", texte: "Un bail qui finit bientôt pèse sur le prix. Un renouvellement ou un nouveau bail signé avant la vente rassure les acheteurs." },
-  { picto: "travaux", motif: "travaux", titre: "Les travaux chiffrés", texte: "Toiture, façade, mises aux normes : un acheteur qui ne sait pas chiffrer des travaux se garde une marge. Un devis la remplace par un montant connu." },
+  { picto: "pourcent", motif: "prix", titre: "Le bon prix de départ", texte: "Un prix calé sur les rendements du marché attire plusieurs offres, et la concurrence entre acquéreurs fait monter le prix." },
+  { picto: "dossier", titre: "Un dossier complet dès le premier envoi", texte: "Bail, avenants, quittances, taxe foncière, diagnostics, plans : un investisseur qui a tout en main se décide plus vite." },
+  { picto: "calendrier", motif: "bail", titre: "L’échéance du bail anticipée", texte: "Un renouvellement ou un nouveau bail signé avant la vente rassure les acheteurs et soutient le prix." },
+  { picto: "travaux", motif: "travaux", titre: "Les travaux chiffrés", texte: "Toiture, façade, mises aux normes : avec un devis, l’acheteur compte un montant connu, sans marge de précaution." },
 ];
 
 export default async function MursCommerciaux() {
@@ -70,9 +70,8 @@ export default async function MursCommerciaux() {
         chiffres={ch}
         lead={
           <>
-            L’investissement, c’est notre métier. Nous estimons vos murs comme nos acquéreurs, nous montrons votre
-            dossier sous son meilleur jour et nous le proposons aux investisseurs qui cherchent ce bien, pour obtenir
-            l’offre la plus haute.
+            Nous sommes spécialisés dans l’investissement. Nous savons estimer vos murs, les présenter et les vendre
+            au meilleur prix, grâce à un réseau d’investisseurs qui va du particulier à l’institutionnel.
           </>
         }
       >
@@ -121,8 +120,9 @@ export default async function MursCommerciaux() {
             <Eyebrow>Nos acquéreurs</Eyebrow>
             <h2>Du particulier à l’institutionnel, <span className="accent">tous investisseurs</span></h2>
             <p className="lead">
-              Nous ne louons pas de locaux et nous ne vendons pas à des utilisateurs. Les agences d’immobilier
-              d’entreprise organisées par secteur font surtout ce travail. Le nôtre, c’est l’investissement.
+              Les agences d’immobilier d’entreprise organisées par secteur louent des locaux ou les vendent à des
+              utilisateurs. Nous sommes spécialisés dans l’investissement : notre réseau ne compte que des
+              investisseurs.
             </p>
           </Reveal>
           <div className="grid grid--4 grid--ligne-mob">
@@ -151,13 +151,13 @@ export default async function MursCommerciaux() {
             <Eyebrow>Notre méthode</Eyebrow>
             <h2>Comment obtenir <span className="accent">la meilleure offre</span> pour vos murs ?</h2>
             <p className="lead">
-              Des méthodes, des outils et un suivi pensés pour l’investisseur, de l’estimation jusqu’à l’acte.
+              Une méthode, des outils et un suivi, de l’estimation jusqu’à l’acte.
             </p>
           </Reveal>
           <div className="grid grid--4 grid--ligne-mob">
-            <CarteMurs picto={PICTOS_MURS.pourcent} titre="Estimer comme un investisseur">
-              Le loyer, le bail, le locataire, l’emplacement et le local, lus avec le rendement que nos acquéreurs
-              acceptent aujourd’hui pour ce type de bien.
+            <CarteMurs picto={PICTOS_MURS.pourcent} titre="Estimer à la juste valeur">
+              Loyer, bail, locataire, emplacement, local : nous savons à quels rendements les murs comme les vôtres se
+              vendent aujourd’hui, et ce qui fait monter leur prix.
             </CarteMurs>
             <CarteMurs picto={PICTOS_MURS.dossier} titre="Préparer le dossier">
               Bail et avenants, loyers, charges et taxe foncière refacturées, diagnostics, plans : les atouts de vos
@@ -183,8 +183,8 @@ export default async function MursCommerciaux() {
       />
 
       <SectionConseilsMurs
-        titre={<>Comment attirer plus d’acquéreurs, <span className="accent">et plus d’offres ?</span></>}
-        lead="Plus d’investisseurs intéressés, c’est plus d’offres, et souvent un meilleur prix. Ce qui pourrait en retenir certains se prépare avant la mise en vente."
+        titre={<>Bien préparer <span className="accent">la vente de vos murs</span></>}
+        lead="Un dossier bien préparé attire plus d’acquéreurs, donc plus d’offres. Voici ce que nous préparons avec vous."
         colonnes={4}
         cartes={ordonnerConseils(CONSEILS, ch, [...TYPES_PAGE])}
         fond="section--creme"

@@ -31,8 +31,15 @@ Si le BO ne distingue pas `retail` de `commerce`, déposer seulement `commerce` 
 | Clé | Valeur |
 |---|---|
 | `acheteurs_murs_<type>` | nombre d'acquéreurs distincts qui ont au moins une recherche active visant ce type |
-| `murs_<type>_rendement_min` | rendement minimum demandé dans ces recherches, en médiane, en % (ex. `6.5`) ; seulement les recherches qui en indiquent un |
-| `murs_<type>_budget_median` | budget maximum de ces recherches, en médiane, en € |
+| `murs_<type>_budget_min` | le plus petit budget de ces recherches, en € : le 1er décile des budgets maximum (un dixième des recherches sont en dessous), pour écarter les saisies aberrantes |
+| `murs_<type>_budget_max` | le plus gros budget de ces recherches, en € : le 9e décile des budgets maximum ; les recherches « sans limite » ne comptent pas |
+| `murs_<type>_budget_median` | budget maximum de ces recherches, en médiane, en € (affiché en plus de la fourchette) |
+| `murs_<type>_rendement_min` | le rendement minimum le plus bas demandé dans ces recherches, en % (ex. `5.5`) : le 1er décile des rendements minimum, parmi les recherches qui en indiquent un au-dessus de zéro |
+
+MAV, 31/12/2026 : « tu mets min et max prix et juste min rendement pas médiane. Ou alors médiane en plus
+des min/max ». Le site écrit « Budgets : de X à Y, Z en médiane » et « Rendement : à partir de R % ».
+Les déciles évitent qu'une seule recherche à 0 € ou à 100 M€ fasse la fourchette ; si le BO préfère le
+vrai minimum et le vrai maximum, le dire.
 | `murs_<type>_refus_total` | nombre de propositions de murs de ce type refusées par un acquéreur sur les douze derniers mois, avec un motif connu |
 | `murs_<type>_refus_<motif>` | part de ces refus dont c'est le motif principal, en % (de 0 à 100) |
 
@@ -43,7 +50,7 @@ ranger dans ces catégories, ou lesquelles vous avez vraiment.
 
 Le site n'affiche un type qu'à partir de 10 acheteurs. Les motifs de refus ne sont jamais affichés
 (MAV, 31/12/2026 : « c'est trop négatif ») : à partir de 30 refus, ils rangent seulement les conseils
-qui suivent (« Comment attirer plus d'acquéreurs »), le plus fréquent en premier.
+qui suivent (« Bien préparer la vente de vos murs »), le plus fréquent en premier.
 
 ## 2. Export ponctuel des retours des acquéreurs sur les murs
 

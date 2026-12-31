@@ -1263,6 +1263,14 @@ ne voit que ses lignes. Toujours du dépôt, jamais de la lecture.
   motif de refus à l'écran** (« trop négatif ») : « Ce que recherchent nos investisseurs », puis une section de **conseils**
   pour attirer plus d'acquéreurs (`SectionConseilsMurs`, `conseils` de `PageMursDef`), quatre cartes par page, rédigées
   différemment sur chaque page ; les refus du BO, dès 30, rangent seulement ces cartes (`ordonnerConseils`).
+  **Suite (MAV, 31/12/2026)** : ne pas écrire « l'investissement, c'est notre métier » (« il fait pitié ») ni « estimer
+  comme un investisseur » (« on montre qu'on est côté acquéreur pas vendeur », « ça peut faire fuir le vendeur ») : dire
+  que nous sommes **spécialisés dans l'investissement**, donc que nous savons estimer, présenter et vendre, grâce à notre
+  réseau ; carte « Estimer à la juste valeur ». Bail : **« La durée du bail »**, et non « la durée ferme restante » : la
+  part ferme, le temps avant l'échéance quand le loyer est bas, et la tacite prolongation (au-delà de douze ans, loyer
+  déplafonné au renouvellement, L145-34). Conseils : surtitre « Nos conseils », titre **« Bien préparer la vente de… »**,
+  textes positifs. Recherches : **budgets « de X à Y », médiane en plus, et rendement « à partir de »** (clés
+  `murs_<type>_budget_min`, `_budget_max`, `_budget_median`, `_rendement_min` ; déciles demandés au BO).
 - **Faux formulaires de robots** (MAV, 23/11/2026 : « je reçois des faux formulaires », puis « je veux pas que le
   formulaire devienne dur à remplir […] pas de code par email ») : **rien de visible pour le visiteur**, ni code, ni
   case à cocher, ni question. Trois couches (`src/lib/anti-robots.ts`, `src/components/antiRobots.tsx`) : champ piège

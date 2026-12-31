@@ -33,15 +33,15 @@ export const PAGES_VENDRE_MURS: Record<string, PageMursDef> = {
     metaDesc: "Boutique, restaurant ou agence en pied d’immeuble, loué à un commerçant ou à une grande enseigne : nous le vendons à l’investisseur qui en offre le plus.",
     surtitre: "Vendre un local commercial loué",
     h1: <>Vendre un <span className="accent">local commercial loué</span> à un investisseur</>,
-    lead: <>Boutique, restaurant ou agence en pied d’immeuble, loué à un commerçant ou à une grande enseigne. Nous l’estimons comme nos investisseurs, nous montrons son dossier sous son meilleur jour et nous le proposons à ceux qui cherchent ce local. Nous vendons aussi les locaux libres.</>,
+    lead: <>Boutique, restaurant ou agence en pied d’immeuble, loué à un commerçant ou à une grande enseigne. Spécialisés dans l’investissement, nous savons l’estimer, le présenter et le vendre au meilleur prix à notre réseau d’investisseurs. Nous vendons aussi les locaux libres.</>,
     type: "local-commercial",
     demande: { type: "commerce", titre: <>Ce que nos investisseurs recherchent <span className="accent">en local commercial</span></> },
     conseils: {
-      titre: <>Comment attirer plus d’investisseurs <span className="accent">sur votre local ?</span></>,
-      lead: "Plus d’acquéreurs intéressés, c’est plus d’offres. Voici ce qui se prépare avant la mise en vente.",
+      titre: <>Bien préparer la vente <span className="accent">de votre local commercial</span></>,
+      lead: "Un local bien présenté reçoit plus d’offres. Voici ce que nous préparons avec vous.",
       colonnes: 4,
       cartes: [
-        { picto: "dossier", titre: "Les pièces du bail réunies", texte: "Bail, avenants, dernière révision du loyer, quittances, avis de taxe foncière, attestation ERP : envoyées d’un coup, elles évitent les allers-retours qui refroidissent un acheteur." },
+        { picto: "dossier", titre: "Les pièces du bail réunies", texte: "Bail, avenants, dernière révision du loyer, quittances, avis de taxe foncière, attestation ERP : envoyées d’un coup, elles permettent à l’acheteur de se décider vite." },
         { picto: "rendement", motif: "rendement", titre: "Le loyer situé dans sa rue", texte: "Nous comparons votre loyer à ceux de la rue. Bas, il laisse à l’acheteur une marge pour l’avenir. Haut, il s’explique par l’ancienneté du locataire et la qualité de l’emplacement." },
         { picto: "calendrier", motif: "bail", titre: "Une fin de bail préparée", texte: "Quand l’échéance approche, un renouvellement négocié avant la vente peut changer le rendement demandé, donc le prix." },
         { picto: "local", motif: "emplacement", titre: "Les atouts du local montrés", texte: "Linéaire de vitrine, extraction, sous-sol, hauteur sous plafond : des photos et un plan coté montrent qu’il se relouerait sans peine." },
@@ -67,11 +67,11 @@ export const PAGES_VENDRE_MURS: Record<string, PageMursDef> = {
         colonnes: 4,
         cartes: [
           { picto: "locataire", titre: "Qui signe le bail", texte: "Société mère, filiale ou commerçant en nom propre : l’investisseur regarde la solidité de celui qui paie le loyer et la garantie donnée, pas le nom sur la vitrine." },
-          { picto: "bail", titre: "La durée ferme restante", texte: "Six, neuf ou douze ans fermes rassurent plus qu’un bail que le locataire peut quitter à la prochaine échéance triennale." },
+          { picto: "calendrier", titre: "La durée du bail", texte: "La durée ferme, pendant laquelle le locataire ne peut pas partir. Le temps qui reste avant l’échéance, quand le loyer est sous le marché. Et la tacite prolongation : passé douze ans, le loyer peut être déplafonné." },
           { picto: "rendement", titre: "Le loyer face au marché", texte: "Au niveau du marché ou en dessous, il rassure. Au-dessus, il inquiète pour la suite. Les franchises et les travaux offerts à l’entrée comptent aussi." },
           { picto: "pourcent", titre: "Ce qui est refacturé", texte: "Taxe foncière, charges, assurance : ce que le bail fait payer au locataire. L’investisseur achète le loyer net de ces frais." },
         ],
-        note: "Vous allez signer un nouveau bail, avec une enseigne ou un commerçant ? La durée ferme, les mesures d’accompagnement, les travaux et l’indexation décidés à la signature feront votre prix de revente. Parlez-nous-en avant de signer.",
+        note: "Vous allez signer un nouveau bail, avec une enseigne ou un commerçant ? La durée, les mesures d’accompagnement, les travaux et l’indexation décidés à la signature feront votre prix de revente. Parlez-nous-en avant de signer.",
       },
       {
         surtitre: "Loué ou libre",
@@ -103,7 +103,7 @@ export const PAGES_VENDRE_MURS: Record<string, PageMursDef> = {
     faqTitre: <>Vendre un local commercial : <span className="accent">vos questions</span></>,
     faq: [
       { question: "Combien vaut mon local commercial ?", texte: "S’il est loué, son prix part du loyer annuel, hors charges et hors taxes, et du rendement que les investisseurs demandent pour ce locataire, ce bail et cet emplacement. Par exemple, 36 000 € de loyer par an sur un rendement de 6 % donnent 600 000 €, hors frais d’acquisition. S’il est libre, nous partons du loyer qu’un commerçant paierait aujourd’hui pour ce local." },
-      { question: "Comment valoriser un local loué à une grande enseigne ?", texte: "En présentant ce que l’investisseur achète : qui signe le bail et quelle garantie le couvre, la durée ferme restante, le loyer face à ceux de la rue, ce qui est refacturé au locataire. Un dossier complet dès le premier envoi (bail, avenants, dernières quittances, taxe foncière) évite qu’un acheteur baisse son offre faute de réponse. Et si le bail n’est pas encore signé, ses conditions se préparent en pensant à la revente." },
+      { question: "Comment valoriser un local loué à une grande enseigne ?", texte: "En présentant ce que l’investisseur achète : qui signe le bail et quelle garantie le couvre, la durée du bail et sa part ferme, le loyer face à ceux de la rue, ce qui est refacturé au locataire. Un dossier complet dès le premier envoi (bail, avenants, dernières quittances, taxe foncière) évite qu’un acheteur baisse son offre faute de réponse. Et si le bail n’est pas encore signé, ses conditions se préparent en pensant à la revente." },
       { question: "Mon locataire peut-il acheter les murs ?", texte: "Oui, si le local est à usage commercial ou artisanal. Quand il est vendu seul, le locataire a un droit de préférence : il reçoit l’offre en premier et a un mois pour l’accepter. Il y a des exceptions, par exemple la vente de l’immeuble entier ou de plusieurs locaux d’un ensemble commercial en une fois. Votre notaire vérifie votre cas." },
       { question: "Faut-il prévenir le locataire avant de chercher un acheteur ?", texte: "Non. Nous cherchons d’abord un investisseur. Son offre est ensuite notifiée au locataire, qui peut acheter au même prix et aux mêmes conditions." },
       { question: "Vendez-vous les locaux en retail park ?", texte: "Oui, un local seul, plusieurs lots du même ensemble ou le retail park entier. Nos acquéreurs vont de l’investisseur privé aux sociétés capables d’acheter un ensemble entier." },
@@ -119,14 +119,14 @@ export const PAGES_VENDRE_MURS: Record<string, PageMursDef> = {
     type: "retail-park",
     demande: { type: "retail", titre: <>Ce que nos investisseurs recherchent <span className="accent">en retail park</span></> },
     conseils: {
-      titre: <>Comment toucher plus d’acheteurs <span className="accent">en retail park ?</span></>,
-      lead: "L’acheteur d’un local regarde aussi le parc autour. Ce qu’il voudra savoir se prépare avant la mise en vente.",
+      titre: <>Bien préparer la vente <span className="accent">de vos murs en retail park</span></>,
+      lead: "L’acheteur d’un local regarde aussi le parc autour. Voici ce que nous préparons avec vous.",
       colonnes: 4,
       cartes: [
         { picto: "parc", motif: "emplacement", titre: "Le parc décrit en entier", texte: "Les enseignes présentes, les cellules vides, la fréquentation quand elle est connue, le parking : la santé du parc rassure l’acheteur d’un seul lot." },
-        { picto: "pourcent", motif: "bail", titre: "Les charges du parc expliquées", texte: "Le budget de charges, la part refacturée aux enseignes, les travaux votés : des chiffres clairs évitent qu’un acheteur se garde une marge par prudence." },
+        { picto: "pourcent", motif: "bail", titre: "Les charges du parc expliquées", texte: "Le budget de charges, la part refacturée aux enseignes, les travaux votés : des chiffres clairs donnent confiance dans le loyer net." },
         { picto: "lots", motif: "taille", titre: "Le lot et l’ensemble proposés", texte: "Quand vous détenez plusieurs lots, les présenter un par un et ensemble touche à la fois les acheteurs de lots et ceux qui veulent l’ensemble." },
-        { picto: "travaux", motif: "travaux", titre: "L’état du bâtiment documenté", texte: "Toiture, étanchéité, parking, mises aux normes : un état récent et des devis répondent aux questions avant qu’elles ne pèsent sur l’offre." },
+        { picto: "travaux", motif: "travaux", titre: "L’état du bâtiment documenté", texte: "Toiture, étanchéité, parking, mises aux normes : un état récent et des devis répondent d’avance aux questions des acheteurs." },
       ],
     },
     sections: [
@@ -177,12 +177,12 @@ export const PAGES_VENDRE_MURS: Record<string, PageMursDef> = {
     type: "entrepot",
     demande: { type: "activite", titre: <>Ce que nos investisseurs recherchent <span className="accent">en locaux d’activité</span></> },
     conseils: {
-      titre: <>Comment intéresser plus d’investisseurs <span className="accent">à votre bâtiment ?</span></>,
-      lead: "Un acheteur de local d’activité pense à la suite : ce que coûterait le bâtiment, et à qui il pourrait le relouer. Les réponses se préparent.",
+      titre: <>Bien préparer la vente <span className="accent">de votre local d’activité</span></>,
+      lead: "Un acheteur pense à la suite : l’entretien du bâtiment, et à qui il pourrait le relouer. Voici ce que nous préparons avec vous.",
       colonnes: 4,
       cartes: [
         { picto: "entrepot", titre: "Une fiche technique précise", texte: "Hauteur libre, quais et portes, charge au sol, puissance électrique, part de bureaux : ce sont les premières questions d’un acheteur." },
-        { picto: "travaux", motif: "travaux", titre: "Les travaux à venir chiffrés", texte: "Toiture, amiante, sprinklage, mises aux normes : avec des devis, ils restent un montant connu au lieu d’une inquiétude que l’acheteur déduit de son offre." },
+        { picto: "travaux", motif: "travaux", titre: "Les travaux à venir chiffrés", texte: "Toiture, amiante, sprinklage, mises aux normes : avec des devis, l’acheteur compte un montant connu, sans marge de précaution." },
         { picto: "bail", motif: "bail", titre: "Un bail clair sur qui paie quoi", texte: "Gros travaux, taxe foncière, entretien : un bail net sur ces points rassure l’investisseur sur le loyer qu’il touchera vraiment." },
         { picto: "reversible", motif: "locataire", titre: "La réversibilité démontrée", texte: "Plans, divisions possibles, autres activités envisageables : montrer qu’un autre locataire pourrait s’y installer rassure sur la suite." },
       ],
@@ -250,7 +250,7 @@ export const PAGES_VENDRE_MURS: Record<string, PageMursDef> = {
         colonnes: 2,
         cartes: [
           { picto: "rue", titre: "L’adresse", texte: "Le quartier, les transports, l’image de la rue. À Paris, elle pèse plus que tout le reste." },
-          { picto: "bail", titre: "Le locataire et le bail", texte: "La solidité du locataire, la durée ferme restante, le loyer face au marché." },
+          { picto: "bail", titre: "Le locataire et le bail", texte: "La solidité du locataire, la durée du bail, le loyer face au marché." },
           { picto: "bureaux", titre: "L’immeuble", texte: "L’état, les plateaux et leur division, la performance énergétique, et les obligations de baisse de consommation des bureaux de plus de 1 000 m²." },
           { picto: "transformation", titre: "La transformation", texte: "Ce que le PLU permet, la lumière et la profondeur des plateaux, le coût des travaux pour en faire des logements ou un hôtel." },
         ],
@@ -277,7 +277,7 @@ export const PAGES_ESTIMER_MURS: Record<string, PageMursDef> = {
     metaDesc: "Estimation gratuite d’un local commercial loué ou libre : loyer, bail, emplacement et rendement attendu par les investisseurs. Confidentielle.",
     surtitre: "Estimer un local commercial",
     h1: <>Estimer un <span className="accent">local commercial</span>, loué ou libre</>,
-    lead: <>Nous estimons votre local comme un investisseur l’achèterait : sur son loyer, ou sur le loyer qu’il pourrait obtenir s’il est libre. L’estimation est gratuite et confidentielle.</>,
+    lead: <>Loué, votre local s’estime sur son loyer et sur le rendement auquel ces murs se vendent aujourd’hui. Libre, sur le loyer qu’il pourrait obtenir. L’estimation est gratuite et confidentielle.</>,
     type: "local-commercial",
     sections: [
       {
