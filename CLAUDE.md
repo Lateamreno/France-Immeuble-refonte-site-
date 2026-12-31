@@ -1292,6 +1292,18 @@ ne voit que ses lignes. Toujours du dépôt, jamais de la lecture.
   carte « Le parc » et la question « Faut-il vendre le parc entier ou lot par lot ? » ; sur la page local d'activité, la
   section « Ce qui fait le prix » (toiture, état technique). **Demande au BO collée par MAV le 31/12/2026**
   (`docs/PROMPT-BO-MURS-INVESTISSEURS.md`, fourchette en déciles) : réponse attendue.
+  **Murs en production et ouverts à Google le 31/12/2026** (MAV : « Publie tel quel […] Enlève le no index sur les pages
+  pour qu'elles s'indexent ») : commit de production à part (`origin/main` plus les seuls fichiers des murs : pages,
+  `src/components/murs/`, `murs-pages.tsx`, `chiffres.ts`, formulaire, en-tête, `site.ts`, styles, photos), sans les
+  pages des annonces (lot 140), l'alerte des 36 heures, l'alerte « Bien concerné » ni « provisoire ». Plus de `noindex`,
+  adresse canonique sur chaque page, onze pages au sitemap ; **« Murs à vendre » reste en `noindex` et hors sitemap tant
+  qu'aucun bien n'y est en vente** (`generateMetadata`). Boutons vérifiés par script sur les douze pages, ordinateur et
+  téléphone : bouton du hero, bouton de la barre de menu et pilule du téléphone mènent au formulaire de la même page
+  (dépôt de recherche sur Acheter et Murs à vendre, où le bouton du menu « Estimer mes murs » mène à la page Estimer).
+  **Article à écrire** : le bail commercial à la signature, plan chez MAV (https://claude.ai/artifact/3WGMaqHfPQGRepV9DytmK5).
+  **Point de droit à trancher** : pour une boutique, une durée ferme n'est permise que si le bail dépasse neuf ans
+  (L145-4 : bail de plus de neuf ans, bureaux, stockage, locaux monovalents) ; nos conseils disent « Conclure une durée
+  ferme » sans cette précision.
 - **Faux formulaires de robots** (MAV, 23/11/2026 : « je reçois des faux formulaires », puis « je veux pas que le
   formulaire devienne dur à remplir […] pas de code par email ») : **rien de visible pour le visiteur**, ni code, ni
   case à cocher, ni question. Trois couches (`src/lib/anti-robots.ts`, `src/components/antiRobots.tsx`) : champ piège
