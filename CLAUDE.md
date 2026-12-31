@@ -1286,6 +1286,8 @@ ne voit que ses lignes. Toujours du dépôt, jamais de la lecture.
   travaux (« y a pas de travaux en général », « tout ce qui est travaux on oublie »), renouveler le bail avant
   l'échéance, choisir le prochain locataire (« on vend du loué »), mettre le local en règle (« c'est le locataire »),
   les baux ou cellules des voisins et « un lot ou l'ensemble » en retail park (« difficile si on a qu'un lot »).
+  Pas de « Clarifier qui paie quoi » (MAV : « j'aime pas ») : « Refacturer charges et taxe foncière ». Les mots changent
+  d'une page à l'autre pour que Google n'y voie pas un texte copié, pas le fond.
 - **Faux formulaires de robots** (MAV, 23/11/2026 : « je reçois des faux formulaires », puis « je veux pas que le
   formulaire devienne dur à remplir […] pas de code par email ») : **rien de visible pour le visiteur**, ni code, ni
   case à cocher, ni question. Trois couches (`src/lib/anti-robots.ts`, `src/components/antiRobots.tsx`) : champ piège

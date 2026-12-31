@@ -184,7 +184,7 @@ export const PAGES_VENDRE_MURS: Record<string, PageMursDef> = {
       cartes: [
         { picto: "rendement", motif: "rendement", titre: "Revoir un loyer resté bas", texte: "Il se renégocie avec le locataire avant de vendre : le prix du bâtiment suit le loyer." },
         { picto: "calendrier", motif: "bail", titre: "Sécuriser le locataire en place", texte: "Une durée ferme signée avant la vente donne à l’acquéreur de la visibilité sur son loyer." },
-        { picto: "pourcent", titre: "Clarifier qui paie quoi", texte: "Taxe foncière, charges, entretien : un avenant qui le précise lève les doutes d’un investisseur." },
+        { picto: "pourcent", titre: "Refacturer charges et taxe foncière", texte: "Taxe foncière, charges, entretien : ce que le bail met à la charge du locataire augmente le loyer net, celui que l’acquéreur achète." },
         { picto: "reversible", motif: "locataire", titre: "Garder un bâtiment facile à relouer", texte: "Éviter les aménagements propres à un seul métier, ou prévoir leur remise en état dans le bail : un bâtiment polyvalent attire plus d’acquéreurs." },
       ],
     },
