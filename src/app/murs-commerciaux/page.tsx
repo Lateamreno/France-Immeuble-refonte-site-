@@ -57,7 +57,7 @@ const CONSEILS: ConseilMurs[] = [
   { picto: "rendement", motif: "rendement", titre: "Remettre le loyer au niveau du marché", texte: "Un loyer resté bas se renégocie avec le locataire avant de vendre. Le prix de vos murs part du loyer : chaque euro de loyer compte." },
   { picto: "calendrier", motif: "bail", titre: "Conclure une durée ferme", texte: "Un locataire engagé pour plusieurs années rassure les acquéreurs. La durée ferme se négocie souvent en même temps que le loyer." },
   { picto: "pourcent", titre: "Refacturer la taxe foncière et les charges", texte: "Ce que le bail fait payer au locataire augmente le loyer net, celui que l’acquéreur achète. Un renouvellement est le bon moment pour le prévoir." },
-  { picto: "travaux", motif: "travaux", titre: "Faire chiffrer les travaux", texte: "Toiture, façade, mises aux normes : avec un devis, l’acquéreur compte un montant connu au lieu de se garder une marge." },
+  { picto: "reversible", motif: "locataire", titre: "Garder un local facile à relouer", texte: "Un local trop aménagé pour son occupant actuel peut gêner s’il part. Préférez des aménagements réversibles, ou une clause de remise en état." },
 ];
 
 export default async function MursCommerciaux() {

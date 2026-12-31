@@ -42,10 +42,10 @@ export const PAGES_VENDRE_MURS: Record<string, PageMursDef> = {
       colonnes: 4,
       exemple: "Un exemple : à Orsay, en renégociant le loyer et en signant un bail ferme avec l’école locataire avant de vendre, une de nos clientes a vendu son immeuble 300\u00a0000\u00a0€ plus cher.",
       cartes: [
-        { picto: "calendrier", motif: "bail", titre: "Renouveler le bail avant l’échéance", texte: "Quand l’échéance approche, un renouvellement signé avant la vente donne à l’acquéreur de la visibilité sur son loyer." },
-        { picto: "rendement", motif: "rendement", titre: "Revoir un loyer resté bas", texte: "Un loyer sous le marché se rediscute avec le locataire, par exemple contre une durée ferme. Le prix de vos murs suit le loyer." },
-        { picto: "locataire", motif: "locataire", titre: "Bien choisir le prochain locataire", texte: "Si le local se libère, le choix du preneur compte : une enseigne ou un commerçant solide, sur un bail bien rédigé, valorise vos murs." },
-        { picto: "travaux", motif: "travaux", titre: "Mettre le local en règle", texte: "Extraction, accessibilité, diagnostics : ce qui est réglé avant la vente ne se discute plus pendant." },
+        { picto: "rendement", motif: "rendement", titre: "Remettre le loyer au marché", texte: "Un loyer resté bas se rediscute avec votre locataire avant de vendre, par exemple contre une durée ferme. Le prix de vos murs suit le loyer." },
+        { picto: "calendrier", motif: "bail", titre: "Négocier une durée ferme", texte: "Un commerçant ou une enseigne engagés pour plusieurs années : c’est ce qui rassure le plus un acquéreur." },
+        { picto: "pourcent", titre: "Refacturer la taxe foncière", texte: "Si le bail ne la met pas à la charge du locataire, un avenant peut le prévoir. Le loyer net monte, et le prix avec lui." },
+        { picto: "reversible", motif: "locataire", titre: "Ne pas trop spécialiser le local", texte: "Des aménagements faits pour un seul commerce peuvent gêner si le locataire part. Préférez le réversible, ou une clause de remise en état." },
       ],
     },
     sections: [
@@ -121,13 +121,13 @@ export const PAGES_VENDRE_MURS: Record<string, PageMursDef> = {
     demande: { type: "retail", titre: <>Ce que nos investisseurs recherchent <span className="accent">en retail park</span></> },
     conseils: {
       titre: <>Bien préparer la vente <span className="accent">de vos murs en retail park</span></>,
-      lead: "En retail park, le prix d’un lot dépend aussi des baux voisins et de l’état du parc. Quelques conseils pour anticiper.",
+      lead: "Ce que vous décidez avec l’enseigne locataire avant de vendre fait une partie du prix. Quelques conseils pour anticiper.",
       colonnes: 4,
       cartes: [
-        { picto: "bail", motif: "bail", titre: "Allonger les baux des enseignes", texte: "Une durée ferme renégociée avec l’enseigne avant la vente rassure l’acquéreur sur son loyer." },
-        { picto: "parc", motif: "emplacement", titre: "Relouer les cellules vides", texte: "Un parc plein se vend mieux qu’un parc aux vitrines vides, même pour l’acheteur d’un seul lot." },
-        { picto: "lots", motif: "taille", titre: "Décider : un lot ou l’ensemble", texte: "Vendre lot par lot ou en une fois ne touche pas les mêmes acquéreurs. Le choix se fait avant la mise en vente." },
-        { picto: "travaux", motif: "travaux", titre: "Programmer les gros travaux", texte: "Toiture, étanchéité, parking : faits ou chiffrés avant la vente, ils ne pèsent plus sur les offres." },
+        { picto: "rendement", motif: "rendement", titre: "Aligner le loyer sur le marché", texte: "Un loyer sous celui de locaux comparables se renégocie avec l’enseigne avant de vendre. Le prix part du loyer." },
+        { picto: "calendrier", motif: "bail", titre: "Allonger la durée ferme", texte: "Une enseigne engagée pour plusieurs années rassure l’acquéreur sur son loyer. Cela se négocie souvent en même temps que le loyer." },
+        { picto: "pourcent", titre: "Faire refacturer taxe foncière et charges", texte: "Ce que l’enseigne prend à sa charge augmente le loyer net, celui que l’acquéreur achète." },
+        { picto: "reversible", motif: "locataire", titre: "Garder un local facile à relouer", texte: "Un local aménagé au seul concept de l’enseigne peut gêner si elle part. Une clause de remise en état dans le bail protège la valeur de vos murs." },
       ],
     },
     sections: [
@@ -182,10 +182,10 @@ export const PAGES_VENDRE_MURS: Record<string, PageMursDef> = {
       lead: "Un acquéreur regarde le bail en place et la facilité de relouer. Les deux se travaillent avant la vente. Quelques conseils pour anticiper.",
       colonnes: 4,
       cartes: [
-        { picto: "bail", motif: "bail", titre: "Sécuriser le locataire en place", texte: "Un renouvellement ou une durée ferme signés avant la vente donnent de la visibilité sur le loyer." },
-        { picto: "pourcent", titre: "Clarifier qui paie quoi", texte: "Gros travaux, taxe foncière, entretien : un avenant qui le précise lève les doutes d’un investisseur." },
-        { picto: "travaux", motif: "travaux", titre: "Traiter la toiture et les mises aux normes", texte: "Faits ou chiffrés par devis avant la vente, ces travaux deviennent un montant connu." },
-        { picto: "reversible", motif: "locataire", titre: "Garder un bâtiment facile à relouer", texte: "Éviter les aménagements propres à un seul métier, ou prévoir leur remise en état : un bâtiment polyvalent attire plus d’acquéreurs." },
+        { picto: "rendement", motif: "rendement", titre: "Revoir un loyer resté bas", texte: "Il se renégocie avec le locataire avant de vendre : le prix du bâtiment suit le loyer." },
+        { picto: "calendrier", motif: "bail", titre: "Sécuriser le locataire en place", texte: "Une durée ferme signée avant la vente donne à l’acquéreur de la visibilité sur son loyer." },
+        { picto: "pourcent", titre: "Clarifier qui paie quoi", texte: "Taxe foncière, charges, entretien : un avenant qui le précise lève les doutes d’un investisseur." },
+        { picto: "reversible", motif: "locataire", titre: "Garder un bâtiment facile à relouer", texte: "Éviter les aménagements propres à un seul métier, ou prévoir leur remise en état dans le bail : un bâtiment polyvalent attire plus d’acquéreurs." },
       ],
     },
     sections: [

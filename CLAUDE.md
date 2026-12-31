@@ -1280,6 +1280,12 @@ ne voit que ses lignes. Toujours du dépôt, jamais de la lecture.
   blog** sous les cartes (`exemple` de `SectionConseilsMurs`, tiré de « Comment vendre un immeuble plus cher ») : immeuble
   commercial d'environ 800 m² loué 90 000 € par an, loyer renégocié et bail ferme avant la vente, 1 280 000 € puis vendu
   1 580 000 € ; **Orsay et « une école » sont dits, le nom de l'école jamais** (MAV, 31/12/2026).
+  **Quatrième passe (MAV, 31/12/2026)** : les mêmes quatre conseils sur les quatre pages, avec les mots de chaque type :
+  remettre le loyer au marché, négocier une durée ferme, refacturer taxe foncière et charges, **ne pas trop spécialiser
+  le local pour l'occupant actuel, ou prévoir une clause de remise en état**. À ne plus écrire dans les conseils : des
+  travaux (« y a pas de travaux en général », « tout ce qui est travaux on oublie »), renouveler le bail avant
+  l'échéance, choisir le prochain locataire (« on vend du loué »), mettre le local en règle (« c'est le locataire »),
+  les baux ou cellules des voisins et « un lot ou l'ensemble » en retail park (« difficile si on a qu'un lot »).
 - **Faux formulaires de robots** (MAV, 23/11/2026 : « je reçois des faux formulaires », puis « je veux pas que le
   formulaire devienne dur à remplir […] pas de code par email ») : **rien de visible pour le visiteur**, ni code, ni
   case à cocher, ni question. Trois couches (`src/lib/anti-robots.ts`, `src/components/antiRobots.tsx`) : champ piège
