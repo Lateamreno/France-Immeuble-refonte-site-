@@ -10,8 +10,7 @@ import { chiffres as lesChiffres, type TypeMurs } from "@/lib/chiffres";
 /**
  * Gabarit des pages filles des murs commerciaux (MAV, 01/12/2026 : « Tu peux construire les pages je
  * modifierai au besoin »). Un même ordre pour être simple à lire, un contenu propre à chaque page
- * (`src/lib/murs-pages.tsx`) : Google ne doit pas y voir des pages copiées. Hors index tant que MAV
- * n'a pas ouvert la section.
+ * (`src/lib/murs-pages.tsx`) : Google ne doit pas y voir des pages copiées. Ouvertes à Google le 31/12/2026 (MAV).
  */
 export type CarteDef = { picto: keyof typeof PICTOS_MURS; titre: string; texte: ReactNode };
 export type SectionDef = {

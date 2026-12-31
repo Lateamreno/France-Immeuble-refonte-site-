@@ -11,7 +11,7 @@ import { PAGES_VENDRE_MURS, titreMurs } from "@/lib/murs-pages";
 /**
  * Pages de la section des murs : les quatre pages Vendre (MAV, 01/12/2026), et une page d'attente
  * hors index pour celles qui ne sont pas encore écrites (Nos biens, Acheter), pour que le menu ne
- * mène pas à une erreur. Toute la section reste hors index jusqu'à l'accord de MAV.
+ * mène pas à une erreur. Les pages Vendre sont ouvertes à Google depuis le 31/12/2026 (MAV).
  */
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -21,7 +21,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ page: string }> }): Promise<Metadata> {
   const { page } = await params;
   const v = PAGES_VENDRE_MURS[page];
-  if (v) return { title: titreMurs(v.metaTitre), description: v.metaDesc, robots: { index: false, follow: false } };
+  if (v) return { title: titreMurs(v.metaTitre), description: v.metaDesc, alternates: { canonical: `https://www.france-immeuble.fr/murs-commerciaux/${page}/` } };
   return { title: MURS_A_VENIR[page]?.titre ?? "Murs commerciaux", robots: { index: false, follow: false } };
 }
 

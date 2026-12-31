@@ -11,12 +11,12 @@ import { chiffres as lesChiffres } from "@/lib/chiffres";
  * /murs-commerciaux/biens-vendus/ : nos ventes de murs (MAV, 01/12/2026 : « les biens poussés par le BO
  * quitte à ce qu'ils soient en doublon et qui ne concernent que les biens commerciaux, entrepôts etc. »).
  * Les mêmes fiches que dans /immeubles-vendus/, filtrées : murs, local commercial ou d'activité,
- * entrepôt, bureaux. Hors index comme toute la section.
+ * entrepôt, bureaux. Ouverte à Google le 31/12/2026 (MAV).
  */
 export const metadata: Metadata = {
   title: "Nos murs commerciaux vendus",
   description: "Murs commerciaux, locaux d’activité et immeubles de bureaux vendus par France Immeuble à des investisseurs, loués ou libres.",
-  robots: { index: false, follow: false },
+  alternates: { canonical: "https://www.france-immeuble.fr/murs-commerciaux/biens-vendus/" },
 };
 
 export default async function MursVendus() {

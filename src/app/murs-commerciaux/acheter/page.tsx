@@ -16,12 +16,12 @@ import { chiffres as lesChiffres } from "@/lib/chiffres";
  * /murs-commerciaux/acheter/ : acheter des murs commerciaux loués (MAV, 01/12/2026 : « acheter des
  * commerces loués ou murs de boutique […] un texte un peu comme la page acheter avec les off-market que
  * nous avons actuellement cachés, le lien pour créer une recherche »). Le dépôt de recherche arrive avec
- * Commerce, Bureau et Logistique déjà cochés, les destinations du BO. Hors index comme toute la section.
+ * Commerce, Bureau et Logistique déjà cochés, les destinations du BO. Ouverte à Google le 31/12/2026 (MAV).
  */
 export const metadata: Metadata = {
   title: "Acheter des murs commerciaux loués",
   description: "Murs de boutique, locaux en retail park, entrepôts et bureaux loués : déposez votre recherche et recevez nos dossiers avant leur diffusion.",
-  robots: { index: false, follow: false },
+  alternates: { canonical: "https://www.france-immeuble.fr/murs-commerciaux/acheter/" },
 };
 
 const FAQ: QR[] = [

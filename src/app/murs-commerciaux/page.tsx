@@ -10,8 +10,7 @@ import { chiffres as lesChiffres, type TypeMurs } from "@/lib/chiffres";
 /**
  * /murs-commerciaux/ : la page mère de la section (MAV, 20 et 22/11/2026). Elle vise « murs
  * commerciaux » et « vendre des murs commerciaux » ; « local commercial » aura sa propre page.
- * Sur l'aperçu seulement (MAV, 23/11/2026 : « pour l'instant juste en preview ») : hors index et
- * hors sitemap jusqu'à son accord.
+ * Ouverte à Google et au sitemap le 31/12/2026 (MAV : « enlève le no index sur les pages »).
  */
 export const metadata: Metadata = {
   /* Audit GEO de Referencia (11/12/2026) : ni ChatGPT ni Gemini ne citaient l'agence sur « murs
@@ -19,7 +18,7 @@ export const metadata: Metadata = {
   title: { absolute: "Vendre des murs commerciaux loués à Paris et en Île-de-France" },
   description:
     "Local commercial en pied d’immeuble, en retail park ou local d’activité, loué : spécialisés dans l’investissement, nous vendons vos murs au meilleur prix.",
-  robots: { index: false, follow: false },
+  alternates: { canonical: "https://www.france-immeuble.fr/murs-commerciaux/" },
 };
 
 const FAQ: QR[] = [

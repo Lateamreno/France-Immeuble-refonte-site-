@@ -5,7 +5,7 @@ import { PAGES_ESTIMER_MURS, titreMurs } from "@/lib/murs-pages";
 
 /**
  * Estimer, une page par type de murs (MAV, 01/12/2026) : local commercial, entrepôt, immeuble de
- * bureaux. Le retail park n'a pas de page Estimer : sa page Vendre porte la requête. Hors index.
+ * bureaux. Le retail park n'a pas de page Estimer : sa page Vendre porte la requête. Ouvertes à Google le 31/12/2026 (MAV).
  */
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -13,8 +13,9 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ type: string }> }): Promise<Metadata> {
-  const p = PAGES_ESTIMER_MURS[(await params).type];
-  return p ? { title: titreMurs(p.metaTitre), description: p.metaDesc, robots: { index: false, follow: false } } : {};
+  const { type } = await params;
+  const p = PAGES_ESTIMER_MURS[type];
+  return p ? { title: titreMurs(p.metaTitre), description: p.metaDesc, alternates: { canonical: `https://www.france-immeuble.fr/murs-commerciaux/estimation/${type}/` } } : {};
 }
 
 export default async function EstimerUnTypeDeMurs({ params }: { params: Promise<{ type: string }> }) {

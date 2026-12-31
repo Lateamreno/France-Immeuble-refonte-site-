@@ -13,13 +13,18 @@ import { chiffres as lesChiffres } from "@/lib/chiffres";
 /**
  * /murs-commerciaux/biens-a-vendre/ : les annonces du BO qui sont des murs (MAV, 01/12/2026), les mêmes
  * fiches que dans /immeubles-a-vendre/, filtrées sur leur type. La vignette off-market d'abord, sans
- * chiffre : le BO ne compte pas l'off-market par type de bien. Hors index comme toute la section.
+ * chiffre : le BO ne compte pas l'off-market par type de bien. Hors index tant qu'elle est vide.
  */
-export const metadata: Metadata = {
-  title: "Murs commerciaux à vendre",
-  description: "Locaux commerciaux, entrepôts et bureaux loués à vendre, et nos murs off-market réservés aux investisseurs qui ont déposé leur recherche.",
-  robots: { index: false, follow: false },
-};
+/** Ouverte à Google seulement quand au moins un bien y est en vente : vide, la page n'apprend rien à personne. */
+export async function generateMetadata(): Promise<Metadata> {
+  const vide = (await biensAVendre()).filter((b) => estDesMurs(b.type)).length === 0;
+  return {
+    title: "Murs commerciaux à vendre",
+    description: "Locaux commerciaux, entrepôts et bureaux loués à vendre, et nos murs off-market réservés aux investisseurs qui ont déposé leur recherche.",
+    alternates: { canonical: "https://www.france-immeuble.fr/murs-commerciaux/biens-a-vendre/" },
+    ...(vide ? { robots: { index: false, follow: true } } : {}),
+  };
+}
 
 export default async function MursAVendre() {
   const [biens, ch] = await Promise.all([biensAVendre(), lesChiffres()]);

@@ -14,7 +14,7 @@ import type { Vente } from "@/lib/biens";
 
 /**
  * Briques de la section des murs commerciaux (MAV, 20, 22 et 23/11/2026). Sur l'aperçu seulement :
- * pages hors index, hors sitemap, en attente de l'accord de MAV pour la production.
+ * en production et ouvertes à Google le 31/12/2026 (MAV : « publie tel quel », « enlève le no index »).
  */
 
 /**
